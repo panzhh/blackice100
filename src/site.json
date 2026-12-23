@@ -1,0 +1,433 @@
+{
+  "name": "Blackice100",
+  "email": "hello@blackice100.example",
+  "social": [],
+  "portrait": {
+    "id": "behind-the-camera",
+    "alt": "A photographer in a dark cardigan holding a twin-lens reflex camera",
+    "width": 2400,
+    "height": 1600,
+    "credit": "Jennifer Trovato"
+  },
+  "strip": [
+    "orchard-bride",
+    "dad-hug",
+    "party-pups",
+    "running-late",
+    "caps-up",
+    "sunny-smile",
+    "under-the-blossom",
+    "first-week",
+    "boxer-grin",
+    "beach-steps"
+  ],
+  "about": [
+    "I photograph people on the days they’ll want to remember, and on a few ordinary ones that turn out to matter just as much.",
+    "You don’t need to know how to pose. Kids can run, dogs can sniff the camera and grandparents can sit down whenever they like. I’ll keep things moving, and the good pictures tend to happen in between."
+  ],
+  "values": [
+    {
+      "name": "Patience",
+      "text": "Babies set the schedule. We feed, change and nap as needed."
+    },
+    {
+      "name": "Play",
+      "text": "Games work better than “say cheese”, for grown-ups too."
+    },
+    {
+      "name": "Honesty",
+      "text": "Light editing. You’ll still look like yourselves."
+    }
+  ],
+  "process": [
+    {
+      "name": "Say hello",
+      "text": "Tell me what you’re celebrating, where and roughly when."
+    },
+    {
+      "name": "Make a plan",
+      "text": "We settle the place, time, outfits and a fixed price."
+    },
+    {
+      "name": "Have fun",
+      "text": "Turn up as you are. I’ll look after the rest."
+    },
+    {
+      "name": "Get your photos",
+      "text": "Choose your favourites from an online gallery."
+    }
+  ],
+  "series": [
+    {
+      "id": "weddings",
+      "name": "Weddings",
+      "cover": "orchard-bride",
+      "text": "From getting ready to the last dance, photographed as it happens, with a little time set aside for the two of you.",
+      "includes": [
+        "Ceremony and reception",
+        "Couple and family portraits",
+        "Tea ceremonies and other traditions"
+      ]
+    },
+    {
+      "id": "newborn",
+      "name": "Newborn",
+      "cover": "swaddled",
+      "text": "Calm sessions at home in the first few weeks, while they’re still curled up and sleepy.",
+      "includes": [
+        "At home, at your pace",
+        "Parents and siblings welcome",
+        "Warm, safe and unhurried"
+      ]
+    },
+    {
+      "id": "hundred-days",
+      "name": "100 days",
+      "cover": "sunny-smile",
+      "text": "A hundred days old is worth a party. By now there are smiles, cheeks and plenty of opinions.",
+      "includes": [
+        "Baby portraits",
+        "Family and grandparents",
+        "Your celebration table and outfits"
+      ]
+    },
+    {
+      "id": "birthdays",
+      "name": "Birthdays",
+      "cover": "pink-cake",
+      "text": "First cakes, big parties and milestone years, including the bit where everyone sings.",
+      "includes": [
+        "Parties at home or a venue",
+        "Cake and candle moments",
+        "Group photos that don’t take all day"
+      ]
+    },
+    {
+      "id": "graduation",
+      "name": "Graduation",
+      "cover": "caps-up",
+      "text": "Cap, gown, proud parents and a walk around the places you’ll miss.",
+      "includes": [
+        "On campus or nearby",
+        "Solo, friends and family",
+        "Time for an outfit change"
+      ]
+    },
+    {
+      "id": "pets",
+      "name": "Pets",
+      "cover": "boxer-grin",
+      "text": "Good dogs, aloof cats and everyone in between. Treats are encouraged.",
+      "includes": [
+        "At home or a favourite walk",
+        "Pets with their people",
+        "Breaks whenever they’re needed"
+      ]
+    },
+    {
+      "id": "families",
+      "name": "Families",
+      "cover": "reeds",
+      "text": "Everyone together, outdoors or at home, doing something you’d do anyway.",
+      "includes": [
+        "All ages and generations",
+        "Beach, park or living room",
+        "Together and one by one"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "id": "orchard-bride",
+      "series": "weddings",
+      "title": "Bouquet",
+      "alt": "A bride in an off-shoulder dress looking down at her bouquet",
+      "width": 1920,
+      "height": 2876,
+      "credit": "chuttersnap"
+    },
+    {
+      "id": "running-late",
+      "series": "weddings",
+      "title": "Running late",
+      "alt": "A laughing bride and groom running hand in hand outdoors",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Chiến Phạm"
+    },
+    {
+      "id": "lilac-season",
+      "series": "weddings",
+      "title": "Lilac season",
+      "alt": "A bride seen from behind among blossoming purple trees",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Anne Edgar"
+    },
+    {
+      "id": "white-kimono",
+      "series": "weddings",
+      "title": "White kimono",
+      "alt": "A smiling bride in a white kimono with a flower in her hair",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Alexandre Chambon"
+    },
+    {
+      "id": "golden-hour",
+      "series": "weddings",
+      "title": "Golden hour",
+      "alt": "A bride and groom embracing in a field at sunset",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Brooke Cagle"
+    },
+    {
+      "id": "on-the-steps",
+      "series": "weddings",
+      "title": "On the steps",
+      "alt": "A bride and groom holding hands on stone steps, seen from the waist down",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Anne Edgar"
+    },
+    {
+      "id": "by-the-lake",
+      "series": "weddings",
+      "title": "By the lake",
+      "alt": "A couple sitting close together beside a lake at sunset",
+      "width": 1920,
+      "height": 1280,
+      "credit": "freestocks.org"
+    },
+    {
+      "id": "swaddled",
+      "series": "newborn",
+      "title": "Wide awake",
+      "alt": "A newborn wrapped in a knitted blanket looking at the camera",
+      "width": 1920,
+      "height": 1372,
+      "credit": "Mindy Olson P"
+    },
+    {
+      "id": "first-week",
+      "series": "newborn",
+      "title": "Big yawn",
+      "alt": "A newborn in a white blanket yawning",
+      "width": 1920,
+      "height": 1272,
+      "credit": "Tim Bish"
+    },
+    {
+      "id": "new-dad",
+      "series": "newborn",
+      "title": "New dad",
+      "alt": "A father cradling a sleeping newborn on a bed",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Andrew Branch"
+    },
+    {
+      "id": "ten-toes",
+      "series": "newborn",
+      "title": "Ten toes",
+      "alt": "The tiny feet of a newborn baby",
+      "width": 1920,
+      "height": 1482,
+      "credit": "Janko Ferlič"
+    },
+    {
+      "id": "sunny-smile",
+      "series": "hundred-days",
+      "title": "Sunny smile",
+      "alt": "A smiling baby in a yellow outfit held on a lap",
+      "width": 683,
+      "height": 1024
+    },
+    {
+      "id": "yellow-top",
+      "series": "hundred-days",
+      "title": "Garden explorer",
+      "alt": "A baby in a yellow top leaning over a wooden sandpit",
+      "width": 1920,
+      "height": 1281,
+      "credit": "Alexander Dummer"
+    },
+    {
+      "id": "pink-cake",
+      "series": "birthdays",
+      "title": "Fifteen",
+      "alt": "A pink birthday cake with a number fifteen on top, surrounded by roses",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Hanna Pedroza"
+    },
+    {
+      "id": "turning-three",
+      "series": "birthdays",
+      "title": "Turning three",
+      "alt": "A colourful birthday cake with a lit number three candle",
+      "width": 1920,
+      "height": 1278,
+      "credit": "Annie Spratt"
+    },
+    {
+      "id": "make-a-wish",
+      "series": "birthdays",
+      "title": "Make a wish",
+      "alt": "A woman being handed a cake with lit candles in front of fairy lights",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Sergei Solovev"
+    },
+    {
+      "id": "chocolate-ring",
+      "series": "birthdays",
+      "title": "Chocolate ring",
+      "alt": "A chocolate ring cake with colourful candles",
+      "width": 1920,
+      "height": 2880,
+      "credit": "Markus Spiske"
+    },
+    {
+      "id": "caps-up",
+      "series": "graduation",
+      "title": "Caps up",
+      "alt": "Three graduates in blue gowns throwing their caps in the air",
+      "width": 681,
+      "height": 1024
+    },
+    {
+      "id": "the-procession",
+      "series": "graduation",
+      "title": "The procession",
+      "alt": "Graduates in black and red gowns walking in procession",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "id": "sea-of-caps",
+      "series": "graduation",
+      "title": "Sea of caps",
+      "alt": "A crowd of graduates in blue caps and gold sashes, seen from above",
+      "width": 1024,
+      "height": 682
+    },
+    {
+      "id": "boxer-grin",
+      "series": "pets",
+      "title": "Good boy",
+      "alt": "A boxer dog with its tongue out in long grass",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Anita Peeples"
+    },
+    {
+      "id": "party-pups",
+      "series": "pets",
+      "title": "Party pups",
+      "alt": "Two dogs with party hats and paper plates on a pink background",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "id": "sunday-drive",
+      "series": "pets",
+      "title": "Sunday drive",
+      "alt": "Two shaggy dogs riding in an open-top car",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Tim Mossholder"
+    },
+    {
+      "id": "backlit",
+      "series": "pets",
+      "title": "Backlit",
+      "alt": "A pale golden dog looking at the camera in warm light",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Samantha Scholl"
+    },
+    {
+      "id": "log-walk",
+      "series": "pets",
+      "title": "Log walk",
+      "alt": "A shiba inu balancing on a fallen log in the woods",
+      "width": 1920,
+      "height": 2880,
+      "credit": "Christal Yuen"
+    },
+    {
+      "id": "after-the-swim",
+      "series": "pets",
+      "title": "After the swim",
+      "alt": "A wet golden retriever sitting in a field",
+      "width": 1920,
+      "height": 1181,
+      "credit": "Overture Creations"
+    },
+    {
+      "id": "dad-hug",
+      "series": "families",
+      "title": "Dad hug",
+      "alt": "A bearded father laughing as his daughter hugs him",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Caroline Hernandez"
+    },
+    {
+      "id": "reeds",
+      "series": "families",
+      "title": "In the reeds",
+      "alt": "A mother crouching with her toddler among tall golden reeds",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Shelby Deeter"
+    },
+    {
+      "id": "under-the-blossom",
+      "series": "families",
+      "title": "Under the blossom",
+      "alt": "A little girl reaching up to pink cherry blossom",
+      "width": 1920,
+      "height": 2880,
+      "credit": "Karl Fredrickson"
+    },
+    {
+      "id": "beach-steps",
+      "series": "families",
+      "title": "Beach steps",
+      "alt": "A toddler in a striped top held up by a parent on the beach",
+      "width": 1920,
+      "height": 1280,
+      "credit": "David Straight"
+    },
+    {
+      "id": "first-waves",
+      "series": "families",
+      "title": "First waves",
+      "alt": "A family of three holding hands at the edge of the sea",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Natalya Zaritskaya"
+    },
+    {
+      "id": "best-seat",
+      "series": "families",
+      "title": "Best seat",
+      "alt": "A family and their dog sitting together looking out at the beach",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Alvin Balemesa"
+    },
+    {
+      "id": "wagon-ride",
+      "series": "families",
+      "title": "Wagon ride",
+      "alt": "A small child and a dog sharing a garden wagon, in black and white",
+      "width": 1920,
+      "height": 1280,
+      "credit": "Amy Treasure"
+    }
+  ]
+}
