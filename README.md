@@ -12,7 +12,7 @@ npm run dev      # work on it at http://localhost:5173
 npm run build    # write the finished site to dist/
 ```
 
-Upload the contents of `dist/` to any static host at the root of a domain (Netlify, Cloudflare Pages, Vercel or ordinary web hosting).
+Every push to `main` publishes the site to https://blackice100.com through GitHub Pages (`.github/workflows/deploy.yml`).
 
 To look at the built site without Node.js: `python3 -m http.server 8000 -d dist`, then open http://localhost:8000.
 
