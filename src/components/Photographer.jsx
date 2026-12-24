@@ -1,28 +1,30 @@
-import { useSearchParams } from 'react-router-dom'
-import { useTitle } from '../site.js'
-import Shape from '../components/Shape.jsx'
-import WorkIcon from '../components/WorkIcon.jsx'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import Shape from './Shape.jsx'
+import WorkIcon from './WorkIcon.jsx'
 import content from '../photographer.json'
 
 export default function Photographer() {
-  // The language is in the URL, so the Chinese page can be shared: /photographer/?lang=zh
-  const [params, setParams] = useSearchParams()
+  // The language is in the URL, so the Chinese page can be shared: /about/?lang=zh#photographer
+  const [params] = useSearchParams()
+  const { hash } = useLocation()
+  const navigate = useNavigate()
   const lang = params.get('lang') === 'zh' ? 'zh' : 'en'
   const t = content[lang]
-  useTitle(t.title)
+  // Keeping the hash stops the page from jumping when the language changes.
+  const switchLang = () => navigate({ search: lang === 'zh' ? '' : '?lang=zh', hash }, { replace: true, preventScrollReset: true })
 
   return (
-    <article className="person" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+    <article id="photographer" className="person" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
       <section className="who">
         <div className="name" lang="zh-CN" aria-hidden="true">
           <Shape type="blob" className="honey" />
           <span>岩熔黑</span>
         </div>
         <div>
-          <button lang={lang === 'zh' ? 'en' : 'zh-CN'} onClick={() => setParams(lang === 'zh' ? {} : { lang: 'zh' }, { replace: true, preventScrollReset: true })}>
+          <button lang={lang === 'zh' ? 'en' : 'zh-CN'} onClick={switchLang}>
             {t.switch}
           </button>
-          <h1>{t.title}</h1>
+          <h2>{t.title}</h2>
           <p className="alias">{t.alias}</p>
           {t.intro.map((p) => <p key={p}>{p}</p>)}
           <p className="tribute">{t.note}</p>

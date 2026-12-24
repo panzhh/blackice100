@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
@@ -7,11 +7,10 @@ import Gallery from './pages/Gallery.jsx'
 import Services from './pages/Services.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
-import Photographer from './pages/Photographer.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
-  const { pathname, hash } = useLocation()
+  const { pathname, search, hash } = useLocation()
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1))
     if (target) target.scrollIntoView()
@@ -28,7 +27,7 @@ export default function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
-          <Route path="/photographer" element={<Photographer />} />
+          <Route path="/photographer" element={<Navigate replace to={`/about${search}#photographer`} />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

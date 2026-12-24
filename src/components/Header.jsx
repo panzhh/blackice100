@@ -5,7 +5,6 @@ import Logo from './Logo.jsx'
 export const LINKS = [
   ['/', 'Home'],
   ['/about', 'About'],
-  ['/photographer', 'Inspiration'],
   ['/gallery', 'Gallery'],
   ['/services', 'Services'],
   ['/contact', 'Contact'],
