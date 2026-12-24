@@ -119,11 +119,11 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .alias { font-size: 20px; font-weight: 600; }
 .works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
 .works h2 { text-align: center; }
-.works ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(20px, 3vw, 40px); max-width: 1240px; margin: 44px auto 0; }
-.works li { display: grid; gap: 8px; align-content: start; justify-items: start; }
-.works img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; margin-bottom: 8px; background: #fff; }
+/* Every advert in rows, smaller than the gallery because the files are small. */
+.wall { margin-top: 44px; gap: 10px; }
+.grid.wall li { --base: calc(var(--ratio) * clamp(110px, 16vw, 250px)); position: relative; flex: var(--ratio) 1 var(--base); max-width: calc(var(--base) * 1.7); }
+.wall li:hover span { opacity: 1; }
 .works-note { text-align: center; margin-top: 12px; }
-.kind { font: 600 15px/1.4 var(--caps); color: var(--clay); }
 .saying { margin: 0; background: var(--petal); padding: clamp(56px, 7vw, 104px) var(--gutter); text-align: center; }
 .saying blockquote { margin: 0 auto 20px; max-width: 22em; font: 400 clamp(26px, 3.4vw, 44px)/1.35 var(--display); color: var(--clay); text-wrap: balance; }
 
@@ -172,9 +172,9 @@ input, select, textarea { display: block; width: 100%; min-height: 50px; padding
 }
 @media (max-width: 640px) {
   .grid li { flex-basis: 100%; max-width: none; }
-  .works ul { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .values ul { grid-template-columns: minmax(0, 1fr); gap: 28px; } .values li { border: 0; }
   .caps, .button, .arrow { letter-spacing: .09em; }
 }
 @media (hover: none) { .grid span { opacity: 1; } }
+@media (hover: none) and (max-width: 640px) { .wall span { padding: 2px 8px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
