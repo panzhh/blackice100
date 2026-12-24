@@ -188,10 +188,6 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .works a { padding-block: 8px; }
 .saying { margin: 0; background: var(--petal); padding: clamp(56px, 7vw, 104px) var(--gutter); text-align: center; }
 .saying blockquote { margin: 0 auto 20px; max-width: 22em; font: 400 clamp(26px, 3.4vw, 44px)/1.35 var(--display); color: var(--clay); text-wrap: balance; }
-.sources { background: #fff; padding: 40px var(--gutter); }
-.sources h2 { font-size: 24px; margin-bottom: 10px; }
-.sources ul { display: flex; flex-wrap: wrap; gap: 4px 32px; }
-.sources a { display: inline-block; padding-block: 8px; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 2fr 3fr; background: var(--cream); }

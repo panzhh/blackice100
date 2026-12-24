@@ -63,11 +63,6 @@ export default function Photographer() {
         <h2>{t.beliefTitle}</h2>
         <ul>{t.beliefs.map((b) => <li key={b.name}><h3>{b.name}</h3><p>{b.text}</p></li>)}</ul>
       </section>
-
-      <section className="sources">
-        <h2>{t.sources}</h2>
-        <ul lang="zh-CN">{content.links.map((l) => <li key={l.url}><a href={l.url}>{l.name}</a></li>)}</ul>
-      </section>
     </article>
   )
 }

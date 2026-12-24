@@ -52,7 +52,6 @@
         "text": "In his classes, taking pictures should be relaxed and happy, for the photographer and the model."
       }
     ],
-    "sources": "Sources",
     "worksTitle": "Selected works",
     "see": "See the photos",
     "works": [
@@ -153,7 +152,6 @@
         "text": "在他的课程里，拍照应当轻松快乐，摄影师和模特都能乐在其中。"
       }
     ],
-    "sources": "资料来源",
     "worksTitle": "代表作品",
     "see": "查看原作",
     "works": [
@@ -200,23 +198,5 @@
         "url": "https://qicai.fengniao.com/533/5331539_all.html"
       }
     ]
-  },
-  "links": [
-    {
-      "name": "蜂鸟网访谈（第5、6页）",
-      "url": "https://qicai.fengniao.com/533/5331539_all.html"
-    },
-    {
-      "name": "蜂鸟网“疯狂摄影”课程",
-      "url": "https://academy.fengniao.com/406/4062315_all.html"
-    },
-    {
-      "name": "中国摄影在线：岩熔黑摄影作品欣赏",
-      "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm"
-    },
-    {
-      "name": "畏冰：影像亦修行",
-      "url": "https://sheying.sioe.cn/yanlun/9508.html"
-    }
-  ]
+  }
 }
