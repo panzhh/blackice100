@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import { useTitle } from '../site.js'
 import Shape from '../components/Shape.jsx'
+import WorkIcon from '../components/WorkIcon.jsx'
 import content from '../photographer.json'
 
 export default function Photographer() {
@@ -35,6 +36,21 @@ export default function Photographer() {
             <li key={s.when}><b>{s.when}</b><div><h3>{s.name}</h3><p>{s.text}</p></div></li>
           ))}
         </ol>
+      </section>
+
+      <section className="works">
+        <h2><mark>{t.worksTitle}</mark></h2>
+        <ul>
+          {t.works.map((w) => (
+            <li key={w.icon}>
+              <WorkIcon name={w.icon} />
+              <p className="kind">{w.kind}</p>
+              <h3>{w.name}</h3>
+              <p>{w.text}</p>
+              <a href={w.url} aria-label={`${t.see}: ${w.name}`}>{t.see}</a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <figure className="saying">

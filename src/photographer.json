@@ -9,21 +9,96 @@
     ],
     "storyTitle": "The story so far",
     "story": [
-      { "when": "1995", "name": "Black Ice", "text": "He starts the studio with Wei Bing (畏冰) in a tiny Beijing shop. With no room to shoot, they take clients outdoors, and build wooden cabins at the Old Summer Palace as a set." },
-      { "when": "1990s", "name": "Into advertising", "text": "He moves from portraits to commercial work, with campaigns for Beijing Jeep and McDonald’s, and later builds up his own advertising studio, BLACK100." },
-      { "when": "2001", "name": "A bet on sport", "text": "Back from more than a year in the United States, he sees Beijing win the Olympic bid and decides to specialise in sports photography." },
-      { "when": "2008", "name": "The Beijing Games", "text": "After years of work for Chinese sports brands, he photographs official posters for the Beijing Olympics and Paralympics." },
-      { "when": "Since 2010", "name": "Outdoors and home", "text": "His work shifts to outdoor brands. He teaches younger photographers and, by his own account, makes more time for his children." }
+      {
+        "when": "1995",
+        "name": "Black Ice",
+        "text": "He starts the studio with Wei Bing (畏冰) in a tiny Beijing shop. With no room to shoot, they take clients outdoors, and build wooden cabins at the Old Summer Palace as a set."
+      },
+      {
+        "when": "1990s",
+        "name": "Into advertising",
+        "text": "He moves from portraits to commercial work, with campaigns for Beijing Jeep and McDonald’s, and later builds up his own advertising studio, BLACK100."
+      },
+      {
+        "when": "2001",
+        "name": "A bet on sport",
+        "text": "Back from more than a year in the United States, he sees Beijing win the Olympic bid and decides to specialise in sports photography."
+      },
+      {
+        "when": "2008",
+        "name": "The Beijing Games",
+        "text": "After years of work for Chinese sports brands, he photographs official posters for the Beijing Olympics and Paralympics."
+      },
+      {
+        "when": "Since 2010",
+        "name": "Outdoors and home",
+        "text": "His work shifts to outdoor brands. He teaches younger photographers and, by his own account, makes more time for his children."
+      }
     ],
     "quote": "Photography isn’t simply lights, cameras and props. It’s the thinking and the idea behind the picture.",
     "quoteBy": "Yan Ronghei, translated from Chinese",
     "beliefTitle": "What he values",
     "beliefs": [
-      { "name": "Craft", "text": "He admires people who do one small thing well and aren’t distracted by the noise around them." },
-      { "name": "Openness", "text": "He calls digital photography “democratic”, because a camera no longer depends on your job or your family’s money." },
-      { "name": "Enjoyment", "text": "In his classes, taking pictures should be relaxed and happy, for the photographer and the model." }
+      {
+        "name": "Craft",
+        "text": "He admires people who do one small thing well and aren’t distracted by the noise around them."
+      },
+      {
+        "name": "Openness",
+        "text": "He calls digital photography “democratic”, because a camera no longer depends on your job or your family’s money."
+      },
+      {
+        "name": "Enjoyment",
+        "text": "In his classes, taking pictures should be relaxed and happy, for the photographer and the model."
+      }
     ],
-    "sources": "Sources"
+    "sources": "Sources",
+    "worksTitle": "Selected works",
+    "see": "See the photos",
+    "works": [
+      {
+        "icon": "glasses",
+        "kind": "Advertising, 1990s",
+        "name": "Ma Sanli, rock star",
+        "text": "The veteran crosstalk comedian on stage in dark glasses and a studded leather jacket, for a brand campaign.",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "jeep",
+        "kind": "Advertising, 1995",
+        "name": "Beijing Jeep 2020",
+        "text": "A red jeep on the rocky banks of the Yellow River, photographed at Hukou Waterfall.",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "softbox",
+        "kind": "Advertising, 1990s",
+        "name": "McDonald’s",
+        "text": "An advertising shoot from his early years in commercial photography.",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "guitar",
+        "kind": "Music portrait",
+        "name": "Overload",
+        "text": "A black-and-white group portrait of the Beijing rock band Overload (超载).",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "plane",
+        "kind": "Fashion",
+        "name": "Menswear at the airport",
+        "text": "Aircraft for a backdrop, a cigar and an umbrella for props, and hard light at Beijing Capital Airport.",
+        "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm"
+      },
+      {
+        "icon": "athlete",
+        "kind": "Poster, 2008",
+        "name": "Beijing 2008 Paralympics",
+        "text": "A blindfolded athlete stretches out with a ball, under the words “Transcendence, Integration, Equality”.",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      }
+    ]
   },
   "zh": {
     "switch": "English",
@@ -35,26 +110,113 @@
     ],
     "storyTitle": "一路走来",
     "story": [
-      { "when": "1995", "name": "创办黑冰", "text": "与畏冰在北京一间很小的店面里创办黑冰摄影工作室。影棚太小，他们就带顾客去拍外景，还在圆明园搭起了小木屋。" },
-      { "when": "1990年代", "name": "转向广告", "text": "从人像转向商业摄影，为北京吉普、麦当劳等品牌拍摄广告，后来经营自己的 BLACK100 摄影广告公司。" },
-      { "when": "2001", "name": "选择体育", "text": "旅居美国一年多后，北京申奥成功，他由此认定了体育摄影这个方向。" },
-      { "when": "2008", "name": "北京奥运", "text": "为国内体育品牌拍摄多年之后，他参与拍摄了北京奥运会和残奥会的官方海报。" },
-      { "when": "2010年以后", "name": "户外与家人", "text": "工作重心转向户外品牌，同时培养年轻摄影师，也留出更多时间陪伴孩子。" }
+      {
+        "when": "1995",
+        "name": "创办黑冰",
+        "text": "与畏冰在北京一间很小的店面里创办黑冰摄影工作室。影棚太小，他们就带顾客去拍外景，还在圆明园搭起了小木屋。"
+      },
+      {
+        "when": "1990年代",
+        "name": "转向广告",
+        "text": "从人像转向商业摄影，为北京吉普、麦当劳等品牌拍摄广告，后来经营自己的 BLACK100 摄影广告公司。"
+      },
+      {
+        "when": "2001",
+        "name": "选择体育",
+        "text": "旅居美国一年多后，北京申奥成功，他由此认定了体育摄影这个方向。"
+      },
+      {
+        "when": "2008",
+        "name": "北京奥运",
+        "text": "为国内体育品牌拍摄多年之后，他参与拍摄了北京奥运会和残奥会的官方海报。"
+      },
+      {
+        "when": "2010年以后",
+        "name": "户外与家人",
+        "text": "工作重心转向户外品牌，同时培养年轻摄影师，也留出更多时间陪伴孩子。"
+      }
     ],
     "quote": "摄影不单纯是灯光、相机、道具，而是拍摄的思想与概念。",
     "quoteBy": "岩熔黑",
     "beliefTitle": "他看重什么",
     "beliefs": [
-      { "name": "匠人气质", "text": "他欣赏专心做好一件小事、不为周围的浮躁所动的人。" },
-      { "name": "摄影的民主", "text": "他把数码带来的变化称为“民主”：能不能拿起相机，不再取决于工作单位和家境。" },
-      { "name": "享受拍摄", "text": "在他的课程里，拍照应当轻松快乐，摄影师和模特都能乐在其中。" }
+      {
+        "name": "匠人气质",
+        "text": "他欣赏专心做好一件小事、不为周围的浮躁所动的人。"
+      },
+      {
+        "name": "摄影的民主",
+        "text": "他把数码带来的变化称为“民主”：能不能拿起相机，不再取决于工作单位和家境。"
+      },
+      {
+        "name": "享受拍摄",
+        "text": "在他的课程里，拍照应当轻松快乐，摄影师和模特都能乐在其中。"
+      }
     ],
-    "sources": "资料来源"
+    "sources": "资料来源",
+    "worksTitle": "代表作品",
+    "see": "查看原作",
+    "works": [
+      {
+        "icon": "glasses",
+        "kind": "广告，1990年代",
+        "name": "摇滚马三立",
+        "text": "相声大师马三立戴上墨镜、穿上铆钉皮衣，以摇滚扮相出现在品牌广告里。",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "jeep",
+        "kind": "广告，1995年",
+        "name": "北京吉普2020",
+        "text": "在黄河壶口瀑布，一辆红色吉普停在河岸的岩石上。",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "softbox",
+        "kind": "广告，1990年代",
+        "name": "麦当劳",
+        "text": "他早期从事商业摄影时拍摄的广告。",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "guitar",
+        "kind": "音乐人像",
+        "name": "超载乐队",
+        "text": "北京摇滚乐队“超载”的黑白群像。",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      },
+      {
+        "icon": "plane",
+        "kind": "时装",
+        "name": "机场男装",
+        "text": "在首都机场实景拍摄，以飞机为背景，雪茄和雨伞为道具，用光硬朗。",
+        "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm"
+      },
+      {
+        "icon": "athlete",
+        "kind": "海报，2008年",
+        "name": "北京残奥会海报",
+        "text": "蒙着眼罩的运动员持球舒展身体，画面上写着“超越·融合·共享”。",
+        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+      }
+    ]
   },
   "links": [
-    { "name": "蜂鸟网访谈（第5、6页）", "url": "https://qicai.fengniao.com/533/5331539_all.html" },
-    { "name": "蜂鸟网“疯狂摄影”课程", "url": "https://academy.fengniao.com/406/4062315_all.html" },
-    { "name": "中国摄影在线：岩熔黑摄影作品欣赏", "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm" },
-    { "name": "畏冰：影像亦修行", "url": "https://sheying.sioe.cn/yanlun/9508.html" }
+    {
+      "name": "蜂鸟网访谈（第5、6页）",
+      "url": "https://qicai.fengniao.com/533/5331539_all.html"
+    },
+    {
+      "name": "蜂鸟网“疯狂摄影”课程",
+      "url": "https://academy.fengniao.com/406/4062315_all.html"
+    },
+    {
+      "name": "中国摄影在线：岩熔黑摄影作品欣赏",
+      "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm"
+    },
+    {
+      "name": "畏冰：影像亦修行",
+      "url": "https://sheying.sioe.cn/yanlun/9508.html"
+    }
   ]
 }

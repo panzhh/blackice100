@@ -178,6 +178,14 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .person:lang(zh) .story b { font-family: var(--han); font-weight: 900; }
 .story h3 { margin-bottom: 6px; }
 .p1 { width: 190px; right: 4vw; top: 48px; color: #8c955e; }
+.works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
+.works h2 { text-align: center; }
+.works ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(20px, 3vw, 40px); max-width: 1240px; margin: 44px auto 0; }
+.works li { display: grid; gap: 8px; align-content: start; justify-items: start; }
+.works svg { width: 100%; padding: 12% 20%; margin-bottom: 8px; background: var(--mint); }
+.works li:nth-child(3n + 2) svg { background: var(--blush); } .works li:nth-child(3n) svg { background: #dcd9b8; }
+.kind { font: 600 15px/1.4 var(--caps); color: var(--clay); }
+.works a { padding-block: 8px; }
 .saying { margin: 0; background: var(--petal); padding: clamp(56px, 7vw, 104px) var(--gutter); text-align: center; }
 .saying blockquote { margin: 0 auto 20px; max-width: 22em; font: 400 clamp(26px, 3.4vw, 44px)/1.35 var(--display); color: var(--clay); text-wrap: balance; }
 .sources { background: #fff; padding: 40px var(--gutter); }
@@ -237,6 +245,7 @@ input, select, textarea { display: block; width: 100%; min-height: 50px; padding
 }
 @media (max-width: 640px) {
   .grid li { flex-basis: 100%; max-width: none; }
+  .works ul { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .story li { grid-template-columns: minmax(0, 1fr); }
   .p1 { display: none; }
   .values ul { grid-template-columns: minmax(0, 1fr); gap: 28px; } .values li { border: 0; }
