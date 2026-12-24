@@ -7,6 +7,7 @@ import Gallery from './pages/Gallery.jsx'
 import Services from './pages/Services.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import Photographer from './pages/Photographer.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
+          <Route path="/photographer" element={<Photographer />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
