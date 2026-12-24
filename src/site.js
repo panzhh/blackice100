@@ -16,5 +16,11 @@ export function useTitle(title) {
 export function useLang() {
   const [params, setParams] = useSearchParams()
   const zh = params.get('lang') === 'zh'
-  return [zh, () => setParams(zh ? {} : { lang: 'zh' }, { replace: true, preventScrollReset: true })]
+  const switchLang = () => setParams((old) => {
+    const next = new URLSearchParams(old)
+    if (zh) next.delete('lang')
+    else next.set('lang', 'zh')
+    return next
+  }, { replace: true, preventScrollReset: true })
+  return [zh, switchLang]
 }
