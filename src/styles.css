@@ -119,9 +119,9 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .alias { font-size: 20px; font-weight: 600; }
 .works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
 .works h2 { text-align: center; }
-/* Every advert in rows, smaller than the gallery because the files are small. */
-.wall { margin-top: 44px; gap: 10px; }
-.grid.wall li { --base: calc(var(--ratio) * clamp(110px, 16vw, 250px)); position: relative; flex: var(--ratio) 1 var(--base); max-width: calc(var(--base) * 1.7); }
+/* Adverts in roomy rows, capped in size because the files are small. */
+.wall { max-width: 1240px; margin: 56px auto 0; gap: clamp(14px, 2.2vw, 30px); }
+.grid.wall li { --base: calc(var(--ratio) * clamp(140px, 20vw, 270px)); position: relative; flex: var(--ratio) 1 var(--base); max-width: calc(var(--base) * 1.7); }
 .wall li:hover span { opacity: 1; }
 .works-note { text-align: center; margin-top: 12px; }
 .saying { margin: 0; background: var(--petal); padding: clamp(56px, 7vw, 104px) var(--gutter); text-align: center; }
@@ -172,6 +172,7 @@ input, select, textarea { display: block; width: 100%; min-height: 50px; padding
 }
 @media (max-width: 640px) {
   .grid li { flex-basis: 100%; max-width: none; }
+  .grid.wall li { max-width: none; }
   .values ul { grid-template-columns: minmax(0, 1fr); gap: 28px; } .values li { border: 0; }
   .caps, .button, .arrow { letter-spacing: .09em; }
 }
