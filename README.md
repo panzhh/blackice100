@@ -18,7 +18,7 @@ To look at the built site without Node.js: `python3 -m http.server 8000 -d dist`
 
 ## Change the content
 
-Sessions, process, About text, email, social links and the photo list are in `src/site.json`. Social links look like `{"name": "Instagram", "url": "https://..."}`. The photographer introduction on the About page (English and Chinese) is in `src/photographer.json`. Home page wording is in `src/pages/Home.jsx`. Colours and fonts are at the top of `src/styles.css`.
+Sessions, process, email, social links and the photo list are in `src/site.json`. Social links look like `{"name": "Instagram", "url": "https://..."}`. The photographer introduction on the About page (English and Chinese) is in `src/photographer.json`. Home page wording is in `src/pages/Home.jsx`. Colours and fonts are at the top of `src/styles.css`.
 
 Add a photo (it is resized and its metadata removed):
 
@@ -27,7 +27,7 @@ npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series weddings \
   --title "First dance" --alt "A couple dancing under string lights"
 ```
 
-Reusing an `--id` replaces that photo everywhere it appears. For the About portrait, replace the two `behind-the-camera` files in `public/photos` and update `portrait` in `src/site.json`.
+Reusing an `--id` replaces that photo everywhere it appears.
 
 ## Contact form
 

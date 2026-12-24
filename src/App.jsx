@@ -27,7 +27,7 @@ export default function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
-          <Route path="/photographer" element={<Navigate replace to={`/about${search}#photographer`} />} />
+          <Route path="/photographer" element={<Navigate replace to={`/about${search}`} />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

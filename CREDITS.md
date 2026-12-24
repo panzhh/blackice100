@@ -37,4 +37,3 @@ These photographs are stand-ins released as CC0 or public domain. They are not t
 | first-waves | Natalya Zaritskaya | CC0 | https://commons.wikimedia.org/wiki/File:Summer_in_Paphos_(Unsplash).jpg |
 | best-seat | Alvin Balemesa | CC0 | https://commons.wikimedia.org/wiki/File:Family_at_Cottesloe_beach_(Unsplash).jpg |
 | wagon-ride | Amy Treasure | CC0 | https://commons.wikimedia.org/wiki/File:Thornbury_toddler_and_dog_(Unsplash).jpg |
-| behind-the-camera (About page) | Jennifer Trovato | Unsplash | https://picsum.photos/id/91/info |
