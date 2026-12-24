@@ -28,16 +28,6 @@ export default function Photographer() {
         </div>
       </section>
 
-      <section className="story">
-        <Shape type="waves" className="p1" />
-        <h2>{t.storyTitle}</h2>
-        <ol>
-          {t.story.map((s) => (
-            <li key={s.when}><b>{s.when}</b><div><h3>{s.name}</h3><p>{s.text}</p></div></li>
-          ))}
-        </ol>
-      </section>
-
       <section className="works">
         <h2><mark>{t.worksTitle}</mark></h2>
         <ul>
