@@ -5,7 +5,8 @@
     "alias": "岩熔黑, born Yan Ronghui (严蓉晖)",
     "intro": [
       "Yan Ronghei is a Beijing photographer who helped found Black Ice (黑冰), a portrait studio of the 1990s, and went on to make advertising pictures for more than twenty years.",
-      "He was born in Beijing in the late 1960s and trained in printmaking as a child. Around 1984 he picked up an East German Praktica and taught himself to use it. In 1987 his brother gave him a Nikon F3, which cost about a year of a very good salary."
+      "He was born in Beijing in the late 1960s and trained in printmaking as a child. Around 1984 he picked up an East German Praktica and taught himself to use it. In 1987 his brother gave him a Nikon F3, which cost about a year of a very good salary.",
+      "In 2003 he set up Black100 Vision Studio (正黑视觉), a team of commercial photographers whose clients have included Samsung, Panasonic, Nike, Li-Ning, Nokia and China Unicom."
     ],
     "quote": "Photography isn’t simply lights, cameras and props. It’s the thinking and the idea behind the picture.",
     "quoteBy": "Yan Ronghei, translated from Chinese",
@@ -25,52 +26,83 @@
       }
     ],
     "worksTitle": "Selected works",
-    "see": "See the photos",
     "works": [
       {
-        "icon": "glasses",
-        "kind": "Advertising, 1990s",
-        "name": "Ma Sanli, rock star",
-        "text": "The veteran crosstalk comedian on stage in dark glasses and a studded leather jacket, for a brand campaign.",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "li-ning-basics",
+        "kind": "Li-Ning",
+        "name": "Basics",
+        "text": "Shaquille O’Neal three times over on one court, in black and white with a red ball.",
+        "width": 486,
+        "height": 486
       },
       {
-        "icon": "jeep",
-        "kind": "Advertising, 1995",
-        "name": "Beijing Jeep 2020",
-        "text": "A red jeep on the rocky banks of the Yellow River, photographed at Hukou Waterfall.",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "unicom",
+        "kind": "China Unicom",
+        "name": "Yao Ming plays Yao Ming",
+        "text": "One player fills the whole court, for the company he represented from 2003 to 2006.",
+        "width": 614,
+        "height": 404
       },
       {
-        "icon": "softbox",
-        "kind": "Advertising, 1990s",
-        "name": "McDonald’s",
-        "text": "An advertising shoot from his early years in commercial photography.",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "nike",
+        "kind": "Nike",
+        "name": "Sneakers, close up",
+        "text": "Coloured light turns a shoe and its sole into something closer to a machine.",
+        "width": 720,
+        "height": 428
       },
       {
-        "icon": "guitar",
-        "kind": "Music portrait",
-        "name": "Overload",
-        "text": "A black-and-white group portrait of the Beijing rock band Overload (超载).",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "li-ning-peaks",
+        "kind": "Li-Ning",
+        "name": "Peaks",
+        "text": "A runner strides over mountains and a sea of cloud.",
+        "width": 628,
+        "height": 297
       },
       {
-        "icon": "plane",
-        "kind": "Fashion",
-        "name": "Menswear at the airport",
-        "text": "Aircraft for a backdrop, a cigar and an umbrella for props, and hard light at Beijing Capital Airport.",
-        "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm"
+        "id": "ge-skating",
+        "kind": "GE",
+        "name": "Water on ice",
+        "text": "Figure skaters leave ripples instead of tracks, for GE’s water purification campaign.",
+        "width": 622,
+        "height": 423
       },
       {
-        "icon": "athlete",
-        "kind": "Poster, 2008",
-        "name": "Beijing 2008 Paralympics",
-        "text": "A blindfolded athlete stretches out with a ball, under the words “Transcendence, Integration, Equality”.",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "toread",
+        "kind": "Toread",
+        "name": "Earth Song",
+        "text": "Hikers, horses and tall grass at sunset for the outdoor brand.",
+        "width": 698,
+        "height": 434
+      },
+      {
+        "id": "kappa",
+        "kind": "Kappa",
+        "name": "Hanging sneakers",
+        "text": "Seven shoes hang by their laces in front of bright mosaics.",
+        "width": 720,
+        "height": 470
+      },
+      {
+        "id": "wahaha-tea",
+        "kind": "Wahaha",
+        "name": "“Who else?”",
+        "text": "A comic scene in period costume for a bottle of green tea.",
+        "width": 718,
+        "height": 490
+      },
+      {
+        "id": "outdoor",
+        "kind": "Outdoor Products",
+        "name": "Los Angeles",
+        "text": "Two hikers in the hills below the Hollywood sign.",
+        "width": 648,
+        "height": 432
       }
     ],
-    "note": "Yan Ronghei is a member of Blackice100."
+    "note": "Yan Ronghei is a member of Blackice100.",
+    "worksNote": "Advertising campaigns by Yan Ronghei’s Black100 Vision Studio.",
+    "portrait": "Yan Ronghei, in a black T-shirt, holds up a basketball shoe beside a seated athlete; both give a thumbs up"
   },
   "zh": {
     "switch": "English",
@@ -78,7 +110,8 @@
     "alias": "本名严蓉晖，北京摄影师",
     "intro": [
       "岩熔黑是“黑冰摄影”的创建人之一。这家人像工作室诞生于上世纪九十年代的北京。此后，他从事商业摄影二十余年。",
-      "他上世纪六十年代末出生于北京，从小学习版画。1984年前后，他开始用一台东德产的 PRAKTICA 相机自学摄影。1987年，哥哥送给他一台尼康 F3，价格相当于当时高收入者一年的工资。"
+      "他上世纪六十年代末出生于北京，从小学习版画。1984年前后，他开始用一台东德产的 PRAKTICA 相机自学摄影。1987年，哥哥送给他一台尼康 F3，价格相当于当时高收入者一年的工资。",
+      "2003年，他组建正黑视觉商业摄影机构（Black100 Vision Studio），旗下有多名专业摄影师，拍摄客户包括三星、松下、耐克、李宁、诺基亚和中国联通等。"
     ],
     "quote": "摄影不单纯是灯光、相机、道具，而是拍摄的思想与概念。",
     "quoteBy": "岩熔黑",
@@ -98,51 +131,82 @@
       }
     ],
     "worksTitle": "代表作品",
-    "see": "查看原作",
     "works": [
       {
-        "icon": "glasses",
-        "kind": "广告，1990年代",
-        "name": "摇滚马三立",
-        "text": "相声大师马三立戴上墨镜、穿上铆钉皮衣，以摇滚扮相出现在品牌广告里。",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "li-ning-basics",
+        "kind": "李宁",
+        "name": "道",
+        "text": "奥尼尔在同一片球场上出现三次，黑白画面里只有篮球是红色。",
+        "width": 486,
+        "height": 486
       },
       {
-        "icon": "jeep",
-        "kind": "广告，1995年",
-        "name": "北京吉普2020",
-        "text": "在黄河壶口瀑布，一辆红色吉普停在河岸的岩石上。",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "unicom",
+        "kind": "中国联通",
+        "name": "姚明对姚明",
+        "text": "一个人打满全场。姚明于2003至2006年代言中国联通。",
+        "width": 614,
+        "height": 404
       },
       {
-        "icon": "softbox",
-        "kind": "广告，1990年代",
-        "name": "麦当劳",
-        "text": "他早期从事商业摄影时拍摄的广告。",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "nike",
+        "kind": "耐克",
+        "name": "运动鞋特写",
+        "text": "用彩色灯光拍摄鞋身与鞋底，充满机械感。",
+        "width": 720,
+        "height": 428
       },
       {
-        "icon": "guitar",
-        "kind": "音乐人像",
-        "name": "超载乐队",
-        "text": "北京摇滚乐队“超载”的黑白群像。",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "li-ning-peaks",
+        "kind": "李宁",
+        "name": "争峰",
+        "text": "跑者在群山与云海之上大步飞奔。",
+        "width": 628,
+        "height": 297
       },
       {
-        "icon": "plane",
-        "kind": "时装",
-        "name": "机场男装",
-        "text": "在首都机场实景拍摄，以飞机为背景，雪茄和雨伞为道具，用光硬朗。",
-        "url": "http://new.cphoto.net/chinese/xy/yanronghei/index.htm"
+        "id": "ge-skating",
+        "kind": "GE",
+        "name": "冰上涟漪",
+        "text": "花样滑冰选手脚下泛起水波，为 GE 水净化技术拍摄。",
+        "width": 622,
+        "height": 423
       },
       {
-        "icon": "athlete",
-        "kind": "海报，2008年",
-        "name": "北京残奥会海报",
-        "text": "蒙着眼罩的运动员持球舒展身体，画面上写着“超越·融合·共享”。",
-        "url": "https://qicai.fengniao.com/533/5331539_all.html"
+        "id": "toread",
+        "kind": "探路者",
+        "name": "遇见天堂鸟",
+        "text": "夕阳下的旅人、骏马和草原，户外品牌广告。",
+        "width": 698,
+        "height": 434
+      },
+      {
+        "id": "kappa",
+        "kind": "Kappa",
+        "name": "悬挂的运动鞋",
+        "text": "七只鞋用鞋带悬在色彩鲜艳的马赛克前。",
+        "width": 720,
+        "height": 470
+      },
+      {
+        "id": "wahaha-tea",
+        "kind": "娃哈哈",
+        "name": "“还有谁？”",
+        "text": "古装喜剧场面，为娃哈哈绿茶拍摄。",
+        "width": 718,
+        "height": 490
+      },
+      {
+        "id": "outdoor",
+        "kind": "Outdoor Products",
+        "name": "洛杉矶",
+        "text": "两位徒步者走在好莱坞标志下的山坡上。",
+        "width": 648,
+        "height": 432
       }
     ],
-    "note": "岩熔黑是 Blackice100 的成员。"
+    "note": "岩熔黑是 Blackice100 的成员。",
+    "worksNote": "岩熔黑组建的正黑视觉（Black100 Vision Studio）拍摄的广告作品。",
+    "portrait": "岩熔黑身穿黑色T恤，手托篮球鞋，与坐着的运动员一起竖起大拇指"
   }
 }

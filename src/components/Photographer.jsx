@@ -1,5 +1,4 @@
 import Shape from './Shape.jsx'
-import WorkIcon from './WorkIcon.jsx'
 import content from '../photographer.json'
 import { useLang } from '../site.js'
 
@@ -10,10 +9,7 @@ export default function Photographer() {
   return (
     <article className="translated" lang={zh ? 'zh-CN' : 'en'}>
       <section className="who">
-        <div className="name" lang="zh-CN" aria-hidden="true">
-          <Shape type="blob" className="honey" />
-          <span>岩熔黑</span>
-        </div>
+        <img src="/works/yan-ronghei.webp" alt={t.portrait} width="684" height="607" />
         <div>
           <button className="lang" lang={zh ? 'en' : 'zh-CN'} onClick={switchLang}>
             {t.switch}
@@ -27,14 +23,14 @@ export default function Photographer() {
 
       <section className="works">
         <h2><mark>{t.worksTitle}</mark></h2>
+        <p className="works-note">{t.worksNote}</p>
         <ul>
           {t.works.map((w) => (
-            <li key={w.icon}>
-              <WorkIcon name={w.icon} />
+            <li key={w.id}>
+              <img src={`/works/${w.id}.webp`} alt="" width={w.width} height={w.height} loading="lazy" />
               <p className="kind">{w.kind}</p>
               <h3>{w.name}</h3>
               <p>{w.text}</p>
-              <a href={w.url} aria-label={`${t.see}: ${w.name}`}>{t.see}</a>
             </li>
           ))}
         </ul>

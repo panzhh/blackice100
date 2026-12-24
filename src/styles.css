@@ -164,23 +164,20 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .translated:lang(zh) { line-height: 1.9; }
 .translated:lang(zh) :is(h1, h2, h3, blockquote) { font-family: var(--han); font-weight: 900; line-height: 1.35; }
 .who { overflow: hidden; display: grid; grid-template-columns: 5fr 6fr; gap: 32px 6vw; align-items: center; background: var(--blush); padding: clamp(40px, 5vw, 76px) var(--gutter); }
+.who > img { width: 100%; border: 12px solid var(--honey); }
 .who > div:last-child { display: grid; gap: 18px; justify-items: start; max-width: 38em; }
 .who h1 { color: var(--clay); }
 .lang { min-height: 44px; padding: 4px 18px; border: 0; background: var(--mint); font-weight: 600; }
 .lang:hover { background: var(--honey); }
 .alias { font-size: 20px; font-weight: 600; }
 .member { padding: 14px 18px; background: var(--cream); }
-.name { position: relative; display: grid; place-items: center; min-height: clamp(340px, 42vw, 580px); }
-.name .shape { width: min(100%, 580px); }
-.name span { position: relative; writing-mode: vertical-rl; font: 900 clamp(96px, 12.5vw, 176px)/1 var(--han); letter-spacing: .02em; }
 .works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
 .works h2 { text-align: center; }
 .works ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(20px, 3vw, 40px); max-width: 1240px; margin: 44px auto 0; }
 .works li { display: grid; gap: 8px; align-content: start; justify-items: start; }
-.works svg { width: 100%; padding: 12% 20%; margin-bottom: 8px; background: var(--mint); }
-.works li:nth-child(3n + 2) svg { background: var(--blush); } .works li:nth-child(3n) svg { background: #dcd9b8; }
+.works img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; margin-bottom: 8px; background: #fff; }
+.works-note { text-align: center; margin-top: 12px; }
 .kind { font: 600 15px/1.4 var(--caps); color: var(--clay); }
-.works a { padding-block: 8px; }
 .saying { margin: 0; background: var(--petal); padding: clamp(56px, 7vw, 104px) var(--gutter); text-align: center; }
 .saying blockquote { margin: 0 auto 20px; max-width: 22em; font: 400 clamp(26px, 3.4vw, 44px)/1.35 var(--display); color: var(--clay); text-wrap: balance; }
 
