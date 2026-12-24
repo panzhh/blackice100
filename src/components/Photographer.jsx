@@ -1,24 +1,21 @@
-import { useSearchParams } from 'react-router-dom'
 import Shape from './Shape.jsx'
 import WorkIcon from './WorkIcon.jsx'
 import content from '../photographer.json'
+import { useLang } from '../site.js'
 
 export default function Photographer() {
-  // The language is in the URL, so the Chinese page can be shared: /about/?lang=zh
-  const [params, setParams] = useSearchParams()
-  const lang = params.get('lang') === 'zh' ? 'zh' : 'en'
-  const t = content[lang]
-  const switchLang = () => setParams(lang === 'zh' ? {} : { lang: 'zh' }, { replace: true, preventScrollReset: true })
+  const [zh, switchLang] = useLang()
+  const t = content[zh ? 'zh' : 'en']
 
   return (
-    <article className="person" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+    <article className="translated" lang={zh ? 'zh-CN' : 'en'}>
       <section className="who">
         <div className="name" lang="zh-CN" aria-hidden="true">
           <Shape type="blob" className="honey" />
           <span>岩熔黑</span>
         </div>
         <div>
-          <button lang={lang === 'zh' ? 'en' : 'zh-CN'} onClick={switchLang}>
+          <button className="lang" lang={zh ? 'en' : 'zh-CN'} onClick={switchLang}>
             {t.switch}
           </button>
           <h1>{t.title}</h1>

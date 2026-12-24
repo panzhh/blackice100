@@ -72,7 +72,27 @@
         "Outdoors: parks, gardens, Washington DC and around churches, within 30 miles of the White House",
         "Indoors: your own home or inside a church",
         "Not included: wedding dress and formalwear, or fees for paid venues such as churches, estates and parks"
-      ]
+      ],
+      "zh": {
+        "name": "婚纱摄影",
+        "text": "为两位新人单独安排的婚纱照拍摄，含化妆造型。",
+        "prices": [
+          {
+            "name": "外景",
+            "covers": "拍摄不超过4小时"
+          },
+          {
+            "name": "室内",
+            "covers": "拍摄不超过3小时"
+          }
+        ],
+        "includes": [
+          "含妆造两次，化妆造型和改妆换装约2小时",
+          "外景地点：公园、植物园、华盛顿 DC、教堂周边，以白宫为中心30英里之内",
+          "室内地点：客户自有宅府、教堂内景",
+          "不含婚纱礼服，也不含教堂、庄园、公园等付费场地的费用"
+        ]
+      }
     },
     {
       "id": "wedding-day",
@@ -96,7 +116,24 @@
       ],
       "includes": [
         "Churches, restaurants and hotels across DC, Maryland and Virginia"
-      ]
+      ],
+      "zh": {
+        "name": "婚礼婚庆摄影",
+        "text": "记录婚礼仪式与婚宴，可选图片拍摄或视频拍摄。",
+        "prices": [
+          {
+            "name": "图片拍摄",
+            "covers": "4小时"
+          },
+          {
+            "name": "视频拍摄",
+            "covers": "4小时，两位摄影师双机位"
+          }
+        ],
+        "includes": [
+          "DC、马里兰州和弗吉尼亚州范围内的教堂、饭店和酒店"
+        ]
+      }
     },
     {
       "id": "parties-families",
@@ -115,7 +152,21 @@
         "Anywhere in DC, Maryland and Virginia",
         "Outdoors in a park near you or around your neighborhood",
         "Indoors at home is possible too. Please arrange it with us in advance"
-      ]
+      ],
+      "zh": {
+        "name": "节日派对和家庭合影",
+        "text": "节日派对和家庭合影，上门服务。",
+        "prices": [
+          {
+            "covers": "不超过1小时"
+          }
+        ],
+        "includes": [
+          "服务范围：DC、马里兰州和弗吉尼亚州",
+          "在您家附近的公园或小区外景实拍",
+          "如需在家中室内拍摄，请提前沟通"
+        ]
+      }
     },
     {
       "id": "newborn-children",
@@ -132,7 +183,20 @@
       "includes": [
         "3 to 5 props and looks for newborns",
         "Lighting equipment"
-      ]
+      ],
+      "zh": {
+        "name": "新生儿和儿童摄影",
+        "text": "我们带上道具和灯光器材上门拍摄，宝宝在熟悉的家里就能拍。",
+        "prices": [
+          {
+            "covers": "2小时，上门服务"
+          }
+        ],
+        "includes": [
+          "新生儿含3至5种道具和造型",
+          "含灯光器材"
+        ]
+      }
     },
     {
       "id": "portraits",
@@ -151,7 +215,21 @@
         "Indoors, on the street, or in parks and gardens within 30 miles of the White House",
         "Please do your own makeup and bring your outfits and props",
         "To use the photographer’s studio, add a $200 studio fee"
-      ]
+      ],
+      "zh": {
+        "name": "个人写真",
+        "text": "毕业、人生纪念，或者只是想拍一组自己的照片。",
+        "prices": [
+          {
+            "covers": "2小时以内"
+          }
+        ],
+        "includes": [
+          "地点：室内、街景、公园、植物园等，以白宫为中心30英里之内",
+          "请自行化妆，并自备服装和道具",
+          "如需在摄影师的摄影棚拍摄，另加$200场地费"
+        ]
+      }
     },
     {
       "id": "pets",
@@ -168,7 +246,19 @@
       ],
       "includes": [
         "We come to you, at home or close by"
-      ]
+      ],
+      "zh": {
+        "name": "宠物摄影",
+        "text": "猫猫狗狗都欢迎，在它们熟悉的家里拍摄。",
+        "prices": [
+          {
+            "covers": "不超过2小时"
+          }
+        ],
+        "includes": [
+          "上门服务，在您家中或住家周边拍摄"
+        ]
+      }
     }
   ],
   "series": [
