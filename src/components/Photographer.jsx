@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Shape from './Shape.jsx'
 import content from '../photographer.json'
 import works from '../works.json'
@@ -5,6 +6,7 @@ import { useLang } from '../site.js'
 
 export default function Photographer() {
   const [zh, switchLang] = useLang()
+  const [paused, setPaused] = useState(false)
   const lang = zh ? 'zh' : 'en'
   const t = content[lang]
 
@@ -26,7 +28,8 @@ export default function Photographer() {
       <section className="works">
         <h2><mark>{t.worksTitle}</mark></h2>
         <p className="works-note">{t.worksNote}</p>
-        <ul className="grid wall">
+        <button className="lang motion" onClick={() => setPaused(!paused)}>{paused ? t.play : t.pause}</button>
+        <ul className={paused ? 'grid wall paused' : 'grid wall'}>
           {works.map((w) => (
             <li key={w.id} style={{ '--ratio': w.width / w.height }}>
               <img src={`/works/${w.id}.webp`} alt={w.alt[lang]} width={w.width} height={w.height} loading="lazy" />

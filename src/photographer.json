@@ -27,7 +27,9 @@
     ],
     "worksTitle": "Selected works",
     "worksNote": "Advertising campaigns by Yan Ronghei’s Black100 Vision Studio.",
-    "portrait": "Yan Ronghei, in a black T-shirt, holds up a basketball shoe beside a seated athlete; both give a thumbs up"
+    "portrait": "Yan Ronghei, in a black T-shirt, holds up a basketball shoe beside a seated athlete; both give a thumbs up",
+    "pause": "Pause motion",
+    "play": "Play motion"
   },
   "zh": {
     "switch": "English",
@@ -57,6 +59,8 @@
     ],
     "worksTitle": "代表作品",
     "worksNote": "岩熔黑组建的正黑视觉（Black100 Vision Studio）拍摄的广告作品。",
-    "portrait": "岩熔黑身穿黑色T恤，手托篮球鞋，与坐着的运动员一起竖起大拇指"
+    "portrait": "岩熔黑身穿黑色T恤，手托篮球鞋，与坐着的运动员一起竖起大拇指",
+    "pause": "暂停动画",
+    "play": "播放动画"
   }
 }
