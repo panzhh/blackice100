@@ -170,7 +170,6 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .lang { min-height: 44px; padding: 4px 18px; border: 0; background: var(--mint); font-weight: 600; }
 .lang:hover { background: var(--honey); }
 .alias { font-size: 20px; font-weight: 600; }
-.member { padding: 14px 18px; background: var(--cream); }
 .works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
 .works h2 { text-align: center; }
 .works ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(20px, 3vw, 40px); max-width: 1240px; margin: 44px auto 0; }
