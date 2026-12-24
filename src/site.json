@@ -2,18 +2,6 @@
   "name": "Blackice100",
   "email": "paneddy99@gmail.com",
   "social": [],
-  "strip": [
-    "orchard-bride",
-    "dad-hug",
-    "party-pups",
-    "running-late",
-    "caps-up",
-    "sunny-smile",
-    "under-the-blossom",
-    "first-week",
-    "boxer-grin",
-    "beach-steps"
-  ],
   "values": [
     {
       "name": "Patience",
@@ -26,24 +14,6 @@
     {
       "name": "Honesty",
       "text": "Light editing. You’ll still look like yourselves."
-    }
-  ],
-  "process": [
-    {
-      "name": "Say hello",
-      "text": "Tell me what you’re celebrating, where and roughly when."
-    },
-    {
-      "name": "Make a plan",
-      "text": "We settle the place, time, outfits and price."
-    },
-    {
-      "name": "Have fun",
-      "text": "Turn up as you are. I’ll look after the rest."
-    },
-    {
-      "name": "Get your photos",
-      "text": "Choose your favourites from an online gallery."
     }
   ],
   "services": [
@@ -264,45 +234,31 @@
   "series": [
     {
       "id": "weddings",
-      "name": "Weddings",
-      "cover": "orchard-bride",
-      "service": "wedding-day"
+      "name": "Weddings"
     },
     {
       "id": "newborn",
-      "name": "Newborn",
-      "cover": "swaddled",
-      "service": "newborn-children"
+      "name": "Newborn"
     },
     {
       "id": "hundred-days",
-      "name": "100 days",
-      "cover": "sunny-smile",
-      "service": "newborn-children"
+      "name": "100 days"
     },
     {
       "id": "birthdays",
-      "name": "Birthdays",
-      "cover": "pink-cake",
-      "service": "parties-families"
+      "name": "Birthdays"
     },
     {
       "id": "graduation",
-      "name": "Graduation",
-      "cover": "caps-up",
-      "service": "portraits"
+      "name": "Graduation"
     },
     {
       "id": "pets",
-      "name": "Pets",
-      "cover": "boxer-grin",
-      "service": "pets"
+      "name": "Pets"
     },
     {
       "id": "families",
-      "name": "Families",
-      "cover": "reeds",
-      "service": "parties-families"
+      "name": "Families"
     }
   ],
   "photos": [
