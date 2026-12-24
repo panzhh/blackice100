@@ -115,6 +115,7 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .who h1 { color: var(--clay); }
 .lang { min-height: 44px; padding: 4px 18px; border: 0; background: var(--mint); font-weight: 600; }
 .lang:hover { background: var(--honey); }
+.message { padding: 16px 20px; background: var(--cream); }
 .alias { font-size: 20px; font-weight: 600; }
 .works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
 .works h2 { text-align: center; }
