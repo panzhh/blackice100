@@ -183,8 +183,7 @@
       ],
       "includes": [
         "Indoors, on the street, or in parks and gardens within 30 miles of the White House",
-        "Please do your own makeup and bring your outfits and props",
-        "To use the photographer’s studio, add a $200 studio fee"
+        "Please do your own makeup and bring your outfits and props"
       ],
       "zh": {
         "name": "个人写真",
@@ -196,8 +195,7 @@
         ],
         "includes": [
           "地点：室内、街景、公园、植物园等，以白宫为中心30英里之内",
-          "请自行化妆，并自备服装和道具",
-          "如需在摄影师的摄影棚拍摄，另加$200场地费"
+          "请自行化妆，并自备服装和道具"
         ]
       }
     },
