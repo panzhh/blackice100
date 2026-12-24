@@ -56,7 +56,7 @@ export default function Home() {
         <ul>
           {site.series.map((s) => (
             <li key={s.id}>
-              <Link to={`/services#${s.id}`}>
+              <Link to={`/services#${s.service}`}>
                 <Photo photo={byId(s.cover)} alt="" sizes="(max-width: 700px) 50vw, 25vw" />
                 <span>{s.name}</span>
               </Link>

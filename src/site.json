@@ -35,7 +35,7 @@
     },
     {
       "name": "Make a plan",
-      "text": "We settle the place, time, outfits and a fixed price."
+      "text": "We settle the place, time, outfits and price."
     },
     {
       "name": "Have fun",
@@ -46,83 +46,173 @@
       "text": "Choose your favourites from an online gallery."
     }
   ],
-  "series": [
+  "services": [
     {
-      "id": "weddings",
-      "name": "Weddings",
+      "id": "wedding-portraits",
+      "name": "Wedding portraits",
       "cover": "orchard-bride",
-      "text": "From getting ready to the last dance, photographed as it happens, with a little time set aside for the two of you.",
+      "series": "weddings",
+      "text": "A session for the two of you, separate from the wedding day, with hair and makeup included.",
+      "prices": [
+        {
+          "name": "Outdoors",
+          "price": "$2,500",
+          "covers": "Up to 4 hours of photography",
+          "extra": "$600"
+        },
+        {
+          "name": "Indoors",
+          "price": "$2,000",
+          "covers": "Up to 3 hours of photography",
+          "extra": "$500"
+        }
+      ],
       "includes": [
-        "Ceremony and reception",
-        "Couple and family portraits",
-        "Tea ceremonies and other traditions"
+        "Two hair and makeup looks, with about 2 hours for styling and changing outfits",
+        "Outdoors: parks, gardens, Washington DC and around churches, within 30 miles of the White House",
+        "Indoors: your own home or inside a church",
+        "Not included: wedding dress and formalwear, or fees for paid venues such as churches, estates and parks"
       ]
     },
     {
-      "id": "newborn",
-      "name": "Newborn",
+      "id": "wedding-day",
+      "name": "Wedding day",
+      "cover": "on-the-steps",
+      "series": "weddings",
+      "text": "Your ceremony and celebration, photographed or filmed as it happens.",
+      "prices": [
+        {
+          "name": "Photography",
+          "price": "$1,000",
+          "covers": "4 hours",
+          "extra": "$300"
+        },
+        {
+          "name": "Video",
+          "price": "$1,600",
+          "covers": "4 hours, two camera operators",
+          "extra": "$500"
+        }
+      ],
+      "includes": [
+        "Churches, restaurants and hotels across DC, Maryland and Virginia"
+      ]
+    },
+    {
+      "id": "parties-families",
+      "name": "Parties and families",
+      "cover": "reeds",
+      "series": "families",
+      "text": "Holiday parties and family portraits, and we come to you.",
+      "prices": [
+        {
+          "price": "$500",
+          "covers": "Up to 1 hour",
+          "extra": "$400"
+        }
+      ],
+      "includes": [
+        "Anywhere in DC, Maryland and Virginia",
+        "Outdoors in a park near you or around your neighborhood",
+        "Indoors at home is possible too. Please arrange it with us in advance"
+      ]
+    },
+    {
+      "id": "newborn-children",
+      "name": "Newborns and children",
       "cover": "swaddled",
-      "text": "Calm sessions at home in the first few weeks, while they’re still curled up and sleepy.",
+      "series": "newborn",
+      "text": "We bring the props and lights to your home, so your little one can stay where it’s warm and familiar.",
+      "prices": [
+        {
+          "price": "$800",
+          "covers": "2 hours, at your home"
+        }
+      ],
       "includes": [
-        "At home, at your pace",
-        "Parents and siblings welcome",
-        "Warm, safe and unhurried"
+        "3 to 5 props and looks for newborns",
+        "Lighting equipment"
       ]
     },
     {
-      "id": "hundred-days",
-      "name": "100 days",
-      "cover": "sunny-smile",
-      "text": "A hundred days old is worth a party. By now there are smiles, cheeks and plenty of opinions.",
-      "includes": [
-        "Baby portraits",
-        "Family and grandparents",
-        "Your celebration table and outfits"
-      ]
-    },
-    {
-      "id": "birthdays",
-      "name": "Birthdays",
-      "cover": "pink-cake",
-      "text": "First cakes, big parties and milestone years, including the bit where everyone sings.",
-      "includes": [
-        "Parties at home or a venue",
-        "Cake and candle moments",
-        "Group photos that don’t take all day"
-      ]
-    },
-    {
-      "id": "graduation",
-      "name": "Graduation",
+      "id": "portraits",
+      "name": "Personal portraits",
       "cover": "caps-up",
-      "text": "Cap, gown, proud parents and a walk around the places you’ll miss.",
+      "series": "graduation",
+      "text": "Portraits of you, for a graduation, a milestone or no reason at all.",
+      "prices": [
+        {
+          "price": "$600",
+          "covers": "Up to 2 hours",
+          "extra": "$300"
+        }
+      ],
       "includes": [
-        "On campus or nearby",
-        "Solo, friends and family",
-        "Time for an outfit change"
+        "Indoors, on the street, or in parks and gardens within 30 miles of the White House",
+        "Please do your own makeup and bring your outfits and props",
+        "To use the photographer’s studio, add a $200 studio fee"
       ]
     },
     {
       "id": "pets",
       "name": "Pets",
       "cover": "boxer-grin",
-      "text": "Good dogs, aloof cats and everyone in between. Treats are encouraged.",
+      "series": "pets",
+      "text": "Good dogs, aloof cats and everyone in between, at home where they’re comfortable.",
+      "prices": [
+        {
+          "price": "$600",
+          "covers": "Up to 2 hours",
+          "extra": "$300"
+        }
+      ],
       "includes": [
-        "At home or a favourite walk",
-        "Pets with their people",
-        "Breaks whenever they’re needed"
+        "We come to you, at home or close by"
       ]
+    }
+  ],
+  "series": [
+    {
+      "id": "weddings",
+      "name": "Weddings",
+      "cover": "orchard-bride",
+      "service": "wedding-day"
+    },
+    {
+      "id": "newborn",
+      "name": "Newborn",
+      "cover": "swaddled",
+      "service": "newborn-children"
+    },
+    {
+      "id": "hundred-days",
+      "name": "100 days",
+      "cover": "sunny-smile",
+      "service": "newborn-children"
+    },
+    {
+      "id": "birthdays",
+      "name": "Birthdays",
+      "cover": "pink-cake",
+      "service": "parties-families"
+    },
+    {
+      "id": "graduation",
+      "name": "Graduation",
+      "cover": "caps-up",
+      "service": "portraits"
+    },
+    {
+      "id": "pets",
+      "name": "Pets",
+      "cover": "boxer-grin",
+      "service": "pets"
     },
     {
       "id": "families",
       "name": "Families",
       "cover": "reeds",
-      "text": "Everyone together, outdoors or at home, doing something you’d do anyway.",
-      "includes": [
-        "All ages and generations",
-        "Beach, park or living room",
-        "Together and one by one"
-      ]
+      "service": "parties-families"
     }
   ],
   "photos": [

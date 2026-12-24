@@ -16,7 +16,7 @@ export default function Contact() {
   const [copied, setCopied] = useState('')
   const form = useRef(null)
   useTitle('Contact')
-  const asked = site.series.find((s) => s.id === params.get('kind'))?.name ?? ''
+  const asked = site.services.find((s) => s.id === params.get('kind'))?.name ?? ''
 
   const submit = (e) => {
     e.preventDefault()
@@ -59,7 +59,7 @@ export default function Contact() {
           <label htmlFor="kind">What’s the occasion?</label>
           <select id="kind" name="kind" defaultValue={asked}>
             <option value="">Not sure yet</option>
-            {site.series.map((s) => <option key={s.id}>{s.name}</option>)}
+            {site.services.map((s) => <option key={s.id}>{s.name}</option>)}
             <option>Something else</option>
           </select>
         </div>
