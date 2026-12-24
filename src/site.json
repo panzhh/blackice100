@@ -140,7 +140,7 @@
     },
     {
       "id": "newborn-children",
-      "name": "Newborns and children",
+      "name": "Newborns",
       "cover": "swaddled",
       "series": "newborn",
       "text": "We bring the props and lights to your home, so your little one can stay where it’s warm and familiar.",
@@ -155,7 +155,7 @@
         "Lighting equipment"
       ],
       "zh": {
-        "name": "新生儿和儿童摄影",
+        "name": "新生儿摄影",
         "text": "我们带上道具和灯光器材上门拍摄，宝宝在熟悉的家里就能拍。",
         "prices": [
           {
