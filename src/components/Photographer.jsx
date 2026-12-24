@@ -24,7 +24,7 @@ export default function Photographer() {
           <h1>{t.title}</h1>
           <p className="alias">{t.alias}</p>
           {t.intro.map((p) => <p key={p}>{p}</p>)}
-          <p className="tribute">{t.note}</p>
+          <p className="member">{t.note}</p>
         </div>
       </section>
 

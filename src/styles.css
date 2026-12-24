@@ -164,7 +164,7 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .who button { min-height: 44px; padding: 4px 18px; border: 0; background: var(--mint); font-weight: 600; }
 .who button:hover { background: var(--honey); }
 .alias { font-size: 20px; font-weight: 600; }
-.tribute { padding: 14px 18px; background: var(--cream); }
+.member { padding: 14px 18px; background: var(--cream); }
 .name { position: relative; display: grid; place-items: center; min-height: clamp(340px, 42vw, 580px); }
 .name .shape { width: min(100%, 580px); }
 .name span { position: relative; writing-mode: vertical-rl; font: 900 clamp(96px, 12.5vw, 176px)/1 var(--han); letter-spacing: .02em; }
