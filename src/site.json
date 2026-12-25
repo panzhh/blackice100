@@ -236,6 +236,7 @@
         }
       ],
       "includes": [
+        "Limited to one person",
         "Indoors, on the street, or in parks and gardens within 30 miles of the White House",
         "Please do your own makeup and bring your outfits and props"
       ],
@@ -248,6 +249,7 @@
           }
         ],
         "includes": [
+          "仅限一人拍摄",
           "地点：室内、街景、公园、植物园等，以白宫为中心30英里之内",
           "请自行化妆，并自备服装和道具"
         ]
