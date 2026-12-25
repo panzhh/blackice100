@@ -7,7 +7,7 @@ const staticPages = {
   name: 'static-pages',
   apply: 'build',
   closeBundle() {
-    for (const page of ['gallery', 'services', 'about', 'photographer', 'contact']) {
+    for (const page of ['gallery', 'services', 'about', 'photographer', 'contact', 'cart', 'checkout']) {
       mkdirSync(`dist/${page}`, { recursive: true })
       copyFileSync('dist/index.html', `dist/${page}/index.html`)
     }

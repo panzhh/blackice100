@@ -6,6 +6,8 @@ import Home from './pages/Home.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Services from './pages/Services.jsx'
 import Contact from './pages/Contact.jsx'
+import Cart from './pages/Cart.jsx'
+import Checkout from './pages/Checkout.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -30,6 +32,8 @@ export default function App() {
             <Route key={old} path={old} element={<Navigate replace to={`/${search}`} />} />
           ))}
           <Route path="/contact" element={<Contact />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

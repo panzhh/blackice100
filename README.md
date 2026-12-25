@@ -29,6 +29,17 @@ npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series portraits \
 
 Reusing an `--id` replaces that photo everywhere it appears.
 
+## Booking
+
+Visitors book on the Services page, review the cart at `/cart` and send a request at `/checkout`. Nothing is paid or reserved online: you confirm each request yourself. The rules are under `booking` in `src/site.json`:
+
+- `openDays` (0 is Sunday), `opens` and `closes` (whole hours, Eastern Time)
+- `noticeDays`, `daysAhead` and `gapHours` (travel time between two sessions in one cart)
+- `closedDates`: days you are away or already booked, like `["2027-02-14"]`
+- `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically. While it is empty, checkout opens the visitor's own email app with the order filled in.
+
+Each price has `hours`, the length used for the schedule. Keep it the same as the length written in `covers`, in both languages. `id` identifies the price in saved carts, so don't change it.
+
 ## Contact form
 
 The form writes an email in the visitor's own email app, addressed to `email` in `src/site.json`. Nothing is stored.
