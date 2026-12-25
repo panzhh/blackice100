@@ -243,11 +243,11 @@ input, select, textarea { display: block; width: 100%; min-height: 50px; padding
   .panel { width: 100vw; height: 100dvh; } .panel > div { padding: 20px 18px 0; min-height: 100%; align-content: start; }
   .panel footer { margin-inline: -18px; padding-inline: 18px; align-self: end; } .panel footer .button { padding-inline: 18px; }
   .finish .button { width: 100%; }
-  .home .logo { font-size: 32px; }
+  .home .logo { font-size: 28px; } .home .logo small { font-size: 11px; }
   .values ul { grid-template-columns: minmax(0, 1fr); gap: 28px; } .values li { border: 0; }
   .caps, .button, .arrow { letter-spacing: .09em; }
 }
-@media (max-width: 370px) { .home .logo { font-size: 25px; } .home .logo small { font-size: 10px; } }
+@media (max-width: 400px) { .home .logo { font-size: 23px; } .home .logo small { font-size: 9px; } .cart-link { padding-inline: 0; right: calc(var(--gutter) + 62px); } }
 @media (hover: none) { .grid span { opacity: 1; } }
 @media (hover: none) and (max-width: 640px) { .wall span { padding: 2px 8px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .motion { display: none; } }
