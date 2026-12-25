@@ -130,6 +130,32 @@
       }
     },
     {
+      "id": "couples",
+      "name": "Couples outdoors",
+      "cover": "by-the-lake",
+      "text": "An outdoor photo session for the two of you.",
+      "prices": [
+        {
+          "id": "session",
+          "price": "$1,000",
+          "covers": "3 hours",
+          "extra": "$300",
+          "hours": 3
+        }
+      ],
+      "includes": [],
+      "zh": {
+        "name": "情侣照外景拍摄",
+        "text": "为两个人安排的户外情侣照拍摄。",
+        "prices": [
+          {
+            "covers": "3小时"
+          }
+        ],
+        "includes": []
+      }
+    },
+    {
       "id": "parties-families",
       "name": "Parties and families",
       "cover": "reeds",
@@ -642,6 +668,14 @@
       "width": 1920,
       "height": 1280,
       "credit": "Alvin Balemesa"
+    },
+    {
+      "id": "by-the-lake",
+      "title": "By the lake",
+      "alt": "A couple sitting close together beside a lake at sunset",
+      "width": 1920,
+      "height": 1280,
+      "credit": "freestocks.org"
     }
   ]
 }
