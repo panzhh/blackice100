@@ -4,7 +4,9 @@ import Grid from '../components/Grid.jsx'
 import Lightbox from '../components/Lightbox.jsx'
 
 export default function Gallery() {
-  const { photos, series } = site
+  const { series } = site
+  // Photos without a series are only used on other pages.
+  const photos = site.photos.filter((p) => p.series)
   const [params] = useSearchParams()
   const navigate = useNavigate()
 

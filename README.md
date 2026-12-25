@@ -23,7 +23,7 @@ Services and prices, gallery categories (`series`), email, social links and the 
 Add a photo (it is resized and its metadata removed):
 
 ```sh
-npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series weddings \
+npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series portraits \
   --title "First dance" --alt "A couple dancing under string lights"
 ```
 

@@ -21,7 +21,6 @@
       "id": "wedding-portraits",
       "name": "Wedding portraits",
       "cover": "orchard-bride",
-      "series": "weddings",
       "text": "A session for the two of you, separate from the wedding day, with hair and makeup included.",
       "prices": [
         {
@@ -68,7 +67,6 @@
       "id": "wedding-day",
       "name": "Wedding day",
       "cover": "on-the-steps",
-      "series": "weddings",
       "text": "Your ceremony and celebration, photographed or filmed as it happens.",
       "prices": [
         {
@@ -109,7 +107,6 @@
       "id": "parties-families",
       "name": "Parties and families",
       "cover": "reeds",
-      "series": "families",
       "text": "Holiday parties and family portraits, and we come to you.",
       "prices": [
         {
@@ -142,7 +139,6 @@
       "id": "newborn-children",
       "name": "Newborns",
       "cover": "swaddled",
-      "series": "newborn",
       "text": "We bring the props and lights to your home, so your little one can stay where it’s warm and familiar.",
       "prices": [
         {
@@ -172,7 +168,7 @@
       "id": "portraits",
       "name": "Personal portraits",
       "cover": "caps-up",
-      "series": "graduation",
+      "series": "portraits",
       "text": "Portraits of you, for a graduation, a milestone or no reason at all.",
       "prices": [
         {
@@ -203,7 +199,6 @@
       "id": "pets",
       "name": "Pets",
       "cover": "boxer-grin",
-      "series": "pets",
       "text": "Good dogs, aloof cats and everyone in between, at home where they’re comfortable.",
       "prices": [
         {
@@ -231,38 +226,321 @@
   ],
   "series": [
     {
-      "id": "weddings",
-      "name": "Weddings"
+      "id": "portraits",
+      "name": "Portraits"
     },
     {
-      "id": "newborn",
-      "name": "Newborn"
+      "id": "fashion",
+      "name": "Fashion"
     },
     {
-      "id": "hundred-days",
-      "name": "100 days"
+      "id": "sport",
+      "name": "Sport"
     },
     {
-      "id": "birthdays",
-      "name": "Birthdays"
-    },
-    {
-      "id": "graduation",
-      "name": "Graduation"
-    },
-    {
-      "id": "pets",
-      "name": "Pets"
-    },
-    {
-      "id": "families",
-      "name": "Families"
+      "id": "advertising",
+      "name": "Advertising"
     }
   ],
   "photos": [
     {
+      "id": "silver-spheres",
+      "series": "fashion",
+      "title": "Silver spheres",
+      "alt": "A model in a denim skirt holds up a silver ball on a frozen lake",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "four-rings",
+      "series": "sport",
+      "title": "Four rings",
+      "alt": "A basketball player shows a fist with four championship rings, for Li-Ning",
+      "width": 616,
+      "height": 846
+    },
+    {
+      "id": "black-lace",
+      "series": "portraits",
+      "title": "Black lace",
+      "alt": "A woman with short hair in a black lace top among trees",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "palace-handstand",
+      "series": "sport",
+      "title": "Palace handstand",
+      "alt": "A street basketball player balances on one hand beside a red palace wall",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "milk-and-pearl",
+      "series": "advertising",
+      "title": "Milk and pearl",
+      "alt": "A smiling woman above a splash of milk, for Yili",
+      "width": 916,
+      "height": 1400
+    },
+    {
+      "id": "feathers-and-sky",
+      "series": "fashion",
+      "title": "Feathers and sky",
+      "alt": "Two models in feathered evening gowns under a dramatic sky",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "arms-crossed",
+      "series": "portraits",
+      "title": "Arms crossed",
+      "alt": "A tall basketball player stands with his arms crossed",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "who-else",
+      "series": "advertising",
+      "title": "Who else?",
+      "alt": "Two men in period costume with a bottle of green tea, for Wahaha",
+      "width": 740,
+      "height": 846
+    },
+    {
+      "id": "winter-jump",
+      "series": "advertising",
+      "title": "Winter jump",
+      "alt": "Four friends in winter coats jump hand in hand, for Li-Ning",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "red-glove",
+      "series": "fashion",
+      "title": "Red glove",
+      "alt": "A model rests her chin on a long red glove",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "fighting-spirit",
+      "series": "sport",
+      "title": "Fighting spirit",
+      "alt": "A boxer with wrapped fists in a spray of water, for Septwolves",
+      "width": 1400,
+      "height": 1049
+    },
+    {
+      "id": "swing-over-the-sea",
+      "series": "portraits",
+      "title": "Swing over the sea",
+      "alt": "A woman in a yellow dress on a swing above a turquoise sea",
+      "width": 956,
+      "height": 844
+    },
+    {
+      "id": "light-bulb-on-ice",
+      "series": "advertising",
+      "title": "Light bulb on ice",
+      "alt": "Figure skaters trace the outline of a light bulb, for GE",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "desert-archer",
+      "series": "fashion",
+      "title": "Desert archer",
+      "alt": "A model dressed as an archer in the desert",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "peaks",
+      "series": "sport",
+      "title": "Peaks",
+      "alt": "A runner strides over mountains and a sea of cloud, for Li-Ning",
+      "width": 1240,
+      "height": 589
+    },
+    {
+      "id": "in-profile",
+      "series": "portraits",
+      "title": "In profile",
+      "alt": "Black and white portrait of a man in a dark suit, looking away",
+      "width": 911,
+      "height": 1400
+    },
+    {
+      "id": "flash",
+      "series": "advertising",
+      "title": "Flash",
+      "alt": "A man holds up a flip phone with a bright flash, for Samsung",
+      "width": 617,
+      "height": 848
+    },
+    {
+      "id": "through-the-net",
+      "series": "fashion",
+      "title": "Through the net",
+      "alt": "A woman in a white cardigan looks through a football net",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "the-basics",
+      "series": "sport",
+      "title": "The basics",
+      "alt": "Shaquille O’Neal three times on one court, with a red ball, for Li-Ning",
+      "width": 962,
+      "height": 848
+    },
+    {
+      "id": "city-lights",
+      "series": "portraits",
+      "title": "City lights",
+      "alt": "A man in a checked coat at night with city lights behind him",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "pure-water",
+      "series": "advertising",
+      "title": "Pure water",
+      "alt": "A young man in a white T-shirt holds out a bottle of water, for Wahaha",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "overpass-run",
+      "series": "sport",
+      "title": "Overpass run",
+      "alt": "A runner leaps beside a highway overpass",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "curves",
+      "series": "advertising",
+      "title": "Curves",
+      "alt": "A woman with long hair holds up a small phone, for Samsung",
+      "width": 619,
+      "height": 848
+    },
+    {
+      "id": "on-fur",
+      "series": "fashion",
+      "title": "On fur",
+      "alt": "A model in a satin dress and heeled boots lies on a fur rug",
+      "width": 1236,
+      "height": 846
+    },
+    {
+      "id": "believe-in-yourself",
+      "series": "sport",
+      "title": "Believe in yourself",
+      "alt": "Shane Battier passes a basketball in front of a brick wall, for Peak",
+      "width": 772,
+      "height": 846
+    },
+    {
+      "id": "between-the-shadows",
+      "series": "portraits",
+      "title": "Between the shadows",
+      "alt": "Close-up of a young man’s face in warm light",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "surf-day",
+      "series": "advertising",
+      "title": "Surf day",
+      "alt": "A woman on the beach with a surfer behind her, for Li-Ning",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "tangled",
+      "series": "fashion",
+      "title": "Tangled",
+      "alt": "A model with big curly hair, in black and white with a pink scarf",
+      "width": 1240,
+      "height": 848
+    },
+    {
+      "id": "my-time",
+      "series": "sport",
+      "title": "My time",
+      "alt": "One basketball player appears eight times in a row, for Voit",
+      "width": 1400,
+      "height": 697
+    },
+    {
+      "id": "dragon-jacket",
+      "series": "portraits",
+      "title": "Dragon jacket",
+      "alt": "A smiling man in a brown Chinese jacket holds up two small bottles",
+      "width": 819,
+      "height": 1400
+    },
+    {
+      "id": "ice-cream",
+      "series": "portraits",
+      "title": "Ice cream",
+      "alt": "A woman in a silver dress holds out an ice cream cone",
+      "width": 1043,
+      "height": 1400
+    },
+    {
+      "id": "summit",
+      "series": "advertising",
+      "title": "Summit",
+      "alt": "Two climbers on a snowy ridge under dark clouds",
+      "width": 1400,
+      "height": 925
+    },
+    {
+      "id": "race-team",
+      "series": "fashion",
+      "title": "Race team",
+      "alt": "Seven models in racing jackets with two red cars",
+      "width": 1072,
+      "height": 681
+    },
+    {
+      "id": "taking-the-shot",
+      "series": "sport",
+      "title": "Taking the shot",
+      "alt": "Shane Battier about to shoot a basketball, for Peak",
+      "width": 947,
+      "height": 1400
+    },
+    {
+      "id": "fresh-start",
+      "series": "advertising",
+      "title": "Fresh start",
+      "alt": "A woman touches her cheek inside a ring of water, for a body wash",
+      "width": 947,
+      "height": 1400
+    },
+    {
+      "id": "under-the-lights",
+      "series": "sport",
+      "title": "Under the lights",
+      "alt": "A basketball player in red holds a ball in the dark, for Li-Ning",
+      "width": 871,
+      "height": 1400
+    },
+    {
+      "id": "black-ribbon",
+      "series": "sport",
+      "title": "Black ribbon",
+      "alt": "A footballer kicks up a black ribbon, for Li-Ning",
+      "width": 847,
+      "height": 848
+    },
+    {
       "id": "orchard-bride",
-      "series": "weddings",
       "title": "Bouquet",
       "alt": "A bride in an off-shoulder dress looking down at her bouquet",
       "width": 1920,
@@ -270,44 +548,7 @@
       "credit": "chuttersnap"
     },
     {
-      "id": "running-late",
-      "series": "weddings",
-      "title": "Running late",
-      "alt": "A laughing bride and groom running hand in hand outdoors",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Chiến Phạm"
-    },
-    {
-      "id": "lilac-season",
-      "series": "weddings",
-      "title": "Lilac season",
-      "alt": "A bride seen from behind among blossoming purple trees",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Anne Edgar"
-    },
-    {
-      "id": "white-kimono",
-      "series": "weddings",
-      "title": "White kimono",
-      "alt": "A smiling bride in a white kimono with a flower in her hair",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Alexandre Chambon"
-    },
-    {
-      "id": "golden-hour",
-      "series": "weddings",
-      "title": "Golden hour",
-      "alt": "A bride and groom embracing in a field at sunset",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Brooke Cagle"
-    },
-    {
       "id": "on-the-steps",
-      "series": "weddings",
       "title": "On the steps",
       "alt": "A bride and groom holding hands on stone steps, seen from the waist down",
       "width": 1920,
@@ -315,17 +556,7 @@
       "credit": "Anne Edgar"
     },
     {
-      "id": "by-the-lake",
-      "series": "weddings",
-      "title": "By the lake",
-      "alt": "A couple sitting close together beside a lake at sunset",
-      "width": 1920,
-      "height": 1280,
-      "credit": "freestocks.org"
-    },
-    {
       "id": "swaddled",
-      "series": "newborn",
       "title": "Wide awake",
       "alt": "A newborn wrapped in a knitted blanket looking at the camera",
       "width": 1920,
@@ -333,112 +564,21 @@
       "credit": "Mindy Olson P"
     },
     {
-      "id": "first-week",
-      "series": "newborn",
-      "title": "Big yawn",
-      "alt": "A newborn in a white blanket yawning",
-      "width": 1920,
-      "height": 1272,
-      "credit": "Tim Bish"
-    },
-    {
-      "id": "new-dad",
-      "series": "newborn",
-      "title": "New dad",
-      "alt": "A father cradling a sleeping newborn on a bed",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Andrew Branch"
-    },
-    {
-      "id": "ten-toes",
-      "series": "newborn",
-      "title": "Ten toes",
-      "alt": "The tiny feet of a newborn baby",
-      "width": 1920,
-      "height": 1482,
-      "credit": "Janko Ferlič"
-    },
-    {
       "id": "sunny-smile",
-      "series": "hundred-days",
       "title": "Sunny smile",
       "alt": "A smiling baby in a yellow outfit held on a lap",
       "width": 683,
       "height": 1024
     },
     {
-      "id": "yellow-top",
-      "series": "hundred-days",
-      "title": "Garden explorer",
-      "alt": "A baby in a yellow top leaning over a wooden sandpit",
-      "width": 1920,
-      "height": 1281,
-      "credit": "Alexander Dummer"
-    },
-    {
-      "id": "pink-cake",
-      "series": "birthdays",
-      "title": "Fifteen",
-      "alt": "A pink birthday cake with a number fifteen on top, surrounded by roses",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Hanna Pedroza"
-    },
-    {
-      "id": "turning-three",
-      "series": "birthdays",
-      "title": "Turning three",
-      "alt": "A colourful birthday cake with a lit number three candle",
-      "width": 1920,
-      "height": 1278,
-      "credit": "Annie Spratt"
-    },
-    {
-      "id": "make-a-wish",
-      "series": "birthdays",
-      "title": "Make a wish",
-      "alt": "A woman being handed a cake with lit candles in front of fairy lights",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Sergei Solovev"
-    },
-    {
-      "id": "chocolate-ring",
-      "series": "birthdays",
-      "title": "Chocolate ring",
-      "alt": "A chocolate ring cake with colourful candles",
-      "width": 1920,
-      "height": 2880,
-      "credit": "Markus Spiske"
-    },
-    {
       "id": "caps-up",
-      "series": "graduation",
       "title": "Caps up",
       "alt": "Three graduates in blue gowns throwing their caps in the air",
       "width": 681,
       "height": 1024
     },
     {
-      "id": "the-procession",
-      "series": "graduation",
-      "title": "The procession",
-      "alt": "Graduates in black and red gowns walking in procession",
-      "width": 1024,
-      "height": 683
-    },
-    {
-      "id": "sea-of-caps",
-      "series": "graduation",
-      "title": "Sea of caps",
-      "alt": "A crowd of graduates in blue caps and gold sashes, seen from above",
-      "width": 1024,
-      "height": 682
-    },
-    {
       "id": "boxer-grin",
-      "series": "pets",
       "title": "Good boy",
       "alt": "A boxer dog with its tongue out in long grass",
       "width": 1920,
@@ -446,61 +586,7 @@
       "credit": "Anita Peeples"
     },
     {
-      "id": "party-pups",
-      "series": "pets",
-      "title": "Party pups",
-      "alt": "Two dogs with party hats and paper plates on a pink background",
-      "width": 1024,
-      "height": 683
-    },
-    {
-      "id": "sunday-drive",
-      "series": "pets",
-      "title": "Sunday drive",
-      "alt": "Two shaggy dogs riding in an open-top car",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Tim Mossholder"
-    },
-    {
-      "id": "backlit",
-      "series": "pets",
-      "title": "Backlit",
-      "alt": "A pale golden dog looking at the camera in warm light",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Samantha Scholl"
-    },
-    {
-      "id": "log-walk",
-      "series": "pets",
-      "title": "Log walk",
-      "alt": "A shiba inu balancing on a fallen log in the woods",
-      "width": 1920,
-      "height": 2880,
-      "credit": "Christal Yuen"
-    },
-    {
-      "id": "after-the-swim",
-      "series": "pets",
-      "title": "After the swim",
-      "alt": "A wet golden retriever sitting in a field",
-      "width": 1920,
-      "height": 1181,
-      "credit": "Overture Creations"
-    },
-    {
-      "id": "dad-hug",
-      "series": "families",
-      "title": "Dad hug",
-      "alt": "A bearded father laughing as his daughter hugs him",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Caroline Hernandez"
-    },
-    {
       "id": "reeds",
-      "series": "families",
       "title": "In the reeds",
       "alt": "A mother crouching with her toddler among tall golden reeds",
       "width": 1920,
@@ -508,49 +594,12 @@
       "credit": "Shelby Deeter"
     },
     {
-      "id": "under-the-blossom",
-      "series": "families",
-      "title": "Under the blossom",
-      "alt": "A little girl reaching up to pink cherry blossom",
-      "width": 1920,
-      "height": 2880,
-      "credit": "Karl Fredrickson"
-    },
-    {
-      "id": "beach-steps",
-      "series": "families",
-      "title": "Beach steps",
-      "alt": "A toddler in a striped top held up by a parent on the beach",
-      "width": 1920,
-      "height": 1280,
-      "credit": "David Straight"
-    },
-    {
-      "id": "first-waves",
-      "series": "families",
-      "title": "First waves",
-      "alt": "A family of three holding hands at the edge of the sea",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Natalya Zaritskaya"
-    },
-    {
       "id": "best-seat",
-      "series": "families",
       "title": "Best seat",
       "alt": "A family and their dog sitting together looking out at the beach",
       "width": 1920,
       "height": 1280,
       "credit": "Alvin Balemesa"
-    },
-    {
-      "id": "wagon-ride",
-      "series": "families",
-      "title": "Wagon ride",
-      "alt": "A small child and a dog sharing a garden wagon, in black and white",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Amy Treasure"
     }
   ]
 }

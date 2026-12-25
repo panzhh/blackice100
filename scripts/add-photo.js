@@ -1,5 +1,5 @@
 // Resizes a photo, strips its metadata, and lists it in src/site.json.
-// npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series weddings --title "First dance" --alt "A couple dancing"
+// npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series portraits --title "First dance" --alt "A couple dancing"
 import { readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
