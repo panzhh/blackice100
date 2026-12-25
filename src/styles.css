@@ -97,7 +97,7 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .prices dd { margin: 0; max-width: 15em; }
 .prices strong { display: block; font: 400 40px/1.2 var(--display); color: var(--clay); }
 .prices small { display: block; font-size: 16px; }
-.prices .button { margin-top: 12px; }
+.prices .button { display: flex; margin-top: 12px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
 
 /* About */
