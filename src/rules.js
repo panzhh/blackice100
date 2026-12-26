@@ -30,6 +30,28 @@ export function phoneNumber(typed) {
   return `(${area}) ${exchange}-${line}`
 }
 
+// A tidy email address, or '' if it can't be real.
+export function emailAddress(typed) {
+  const text = typed.normalize('NFKC').trim()
+  const [, name, domain] = /^([\w.%+'-]{1,64})@((?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,24})$/i.exec(text) ?? []
+  if (!name || /^\.|\.$|\.\./.test(name) || /\.con$/i.test(domain)) return ''
+  return `${name}@${domain.toLowerCase()}`
+}
+// The address someone probably meant, for well-known typing mistakes, or ''.
+const TYPOS = {
+  'gmail.com': /^(gmial|gmai|gamil|gmal|gnail|gmaill|gmil|gmali|gemail|gmail)\.(com|con|co|cm|om|comm)$/,
+  'yahoo.com': /^(yaho|yahooo|yhoo|yahho|yahoo)\.(com|con|cm|om|comm)$/,
+  'hotmail.com': /^(hotmial|hotmai|hotmal|hotnail|hotmil|hotmail)\.(com|con|cm|om|comm)$/,
+  'outlook.com': /^(outlok|outloo|outlock|outllok|outlook)\.(com|con|cm|om|comm)$/,
+  'icloud.com': /^(iclod|icoud|iclould|icloud)\.(com|con|cm|om|comm)$/,
+}
+export function suggestEmail(typed) {
+  const [, name, domain] = /^([^\s@]+)@([^\s@]+)$/.exec(typed.trim().toLowerCase()) ?? []
+  if (!name) return ''
+  const meant = Object.keys(TYPOS).find((k) => TYPOS[k].test(domain)) ?? domain.replace(/\.con$/, '.com')
+  return meant !== domain && emailAddress(`${name}@${meant}`)
+}
+
 export function bookingRules(site) {
   const rules = site.booking
   const firstDay = () => addDays(today(), rules.noticeDays)

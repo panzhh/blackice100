@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
 import site, { payWays, useLang, useTitle, wayName } from '../site.js'
-import { code, describe, isBookable, money, phoneNumber, saveCalendar, setCart, total, toPay, useCart, when } from '../booking.js'
+import { code, describe, emailAddress, isBookable, money, phoneNumber, saveCalendar, setCart, suggestEmail, total, toPay, useCart, when } from '../booking.js'
 import Lines from '../components/Lines.jsx'
 
 const { coupons, emailOrders, payUrl, testPercent } = site.booking
@@ -15,6 +15,7 @@ const words = {
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
     testing: (n) => `We’re testing online payment, so you pay only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
+    meant: 'Did you mean', useIt: 'Yes, use it',
     ask: 'Do you have a coupon code?', no: 'No', yes: 'Yes', coupon: '10-digit coupon code', apply: 'Apply', checking: 'Checking…', less: 'Coupon', toPay: 'To pay',
     testCode: 'Internal testing only. This time isn’t booked.', testDone: 'Test order complete',
     applied: (sum) => `Your coupon is applied. You now pay ${sum}.`,
@@ -50,6 +51,7 @@ const words = {
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
     testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
+    meant: '您是不是想输入', useIt: '是，使用这个',
     ask: '您有优惠码吗？', no: '没有', yes: '有', coupon: '10位数字优惠码', apply: '使用', checking: '正在检查…', less: '优惠', toPay: '应付',
     testCode: '仅供内部测试，不会预约此时间。', testDone: '测试订单已完成',
     applied: (sum) => `优惠码已生效，现在只需支付 ${sum}。`,
@@ -89,7 +91,7 @@ const FIELDS = ['name', 'phone', 'email', 'address', 'notes']
 const valid = {
   name: (v) => v,
   phone: phoneNumber,
-  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  email: emailAddress,
   address: (v) => v,
 }
 // Kept until the tab is closed, so going back to the cart or to Stripe and back doesn't lose what was typed.
@@ -120,6 +122,7 @@ export default function Checkout() {
   const sum = toPay(total(cart), coupon)
   const isTest = Boolean(coupon?.price) // For the studio's own testing: nothing is booked.
   const less = coupon?.percent ? `${coupon.percent}%` : money(Math.round((toPay(total(cart)) - sum) * 100) / 100)
+  const [meant, setMeant] = useState(null) // { email, at }: a likely correction, and when it was shown
   const form = useRef(null)
   const title = useRef(null)
   useTitle(t.title)
@@ -192,6 +195,14 @@ export default function Checkout() {
       return
     }
     d.phone = phoneNumber(d.phone)
+    d.email = emailAddress(d.email)
+    // Give the visitor a chance to see the suggested address. Ordering again keeps the one they typed.
+    const better = suggestEmail(d.email)
+    if (better && (meant?.email !== better || Date.now() - meant.at < 1000)) {
+      setMeant({ email: better, at: Date.now() })
+      form.current.elements.email.focus()
+      return
+    }
     // The price changes, so show it before the visitor agrees to pay it.
     if (hasCode && !coupon) return applyCoupon()
     if (way === 'card') return pay(d)
@@ -314,12 +325,30 @@ export default function Checkout() {
     if (phoneNumber(e.target.value)) mark('phone', false)
     else if (e.target.value.replace(/\D/g, '').length >= 10) mark('phone', true)
   }
-  const leavePhone = (e) => {
-    const value = e.target.value.trim()
-    if (!value) return
-    e.target.value = phoneNumber(value) || value
-    keep('phone', e.target.value)
-    mark('phone', !phoneNumber(value))
+  const typeEmail = (e) => {
+    keep('email', e.target.value)
+    setMeant(null)
+    if (emailAddress(e.target.value)) mark('email', false)
+  }
+  const useMeant = () => {
+    form.current.elements.email.value = meant.email
+    keep('email', meant.email)
+    mark('email', false)
+    setMeant(null)
+    form.current.elements.email.focus()
+  }
+  // Checks the phone number or email address when the visitor moves on, and tidies it.
+  const leave = (e) => {
+    const { name, value } = e.target
+    if (!value.trim()) return
+    const tidy = valid[name](value.trim())
+    e.target.value = tidy || value.trim()
+    keep(name, e.target.value)
+    mark(name, !tidy)
+    if (name === 'email') {
+      const better = suggestEmail(value)
+      setMeant((m) => (better ? (m?.email === better ? m : { email: better, at: Date.now() }) : null))
+    }
   }
   const field = (name, props, Tag = 'input') => (
     <div>
@@ -334,6 +363,7 @@ export default function Checkout() {
         {...props}
       />
       {wrong.includes(name) && <p className="error" id={`${name}-error`}>{t.errors[name]}</p>}
+      {name === 'email' && <p className="meant" role="status">{meant && <>{t.meant} <strong>{meant.email}</strong>{zh ? '？' : '?'} <button type="button" className="text" onClick={useMeant}>{t.useIt}</button></>}</p>}
     </div>
   )
   return wrap(t.title, (
@@ -341,8 +371,8 @@ export default function Checkout() {
       <form ref={form} onSubmit={submit} noValidate>
         <h2>{t.details}</h2>
         {field('name', { autoComplete: 'name' })}
-        {field('phone', { type: 'tel', autoComplete: 'tel', placeholder: '(202) 555-0100', onChange: typePhone, onBlur: leavePhone })}
-        {field('email', { type: 'email', autoComplete: 'email' })}
+        {field('phone', { type: 'tel', autoComplete: 'tel', placeholder: '(202) 555-0100', onChange: typePhone, onBlur: leave })}
+        {field('email', { type: 'email', autoComplete: 'email', placeholder: 'name@example.com', onChange: typeEmail, onBlur: leave })}
         {field('address', { autoComplete: 'street-address', placeholder: t.addressHint })}
         {field('notes', { rows: 3, placeholder: t.notesHint }, 'textarea')}
         {coupons && payUrl && (
