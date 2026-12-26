@@ -144,7 +144,9 @@
         }
       ],
       "includes": [
-        "Limited to two people"
+        "Limited to two people",
+        "Outdoors: parks, gardens, Washington DC and around churches, within 30 miles of the White House",
+        "Not included: dresses and formalwear, or fees for paid venues such as churches, estates and parks"
       ],
       "zh": {
         "name": "情侣照外景拍摄",
@@ -155,7 +157,9 @@
           }
         ],
         "includes": [
-          "仅限两人拍摄"
+          "仅限两人拍摄",
+          "外景地点：公园、植物园、华盛顿 DC、教堂周边，以白宫为中心30英里之内",
+          "不含裙装礼服，也不含教堂、庄园、公园等付费场地的费用"
         ]
       }
     },
