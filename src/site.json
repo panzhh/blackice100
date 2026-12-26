@@ -166,7 +166,7 @@
     {
       "id": "parties-families",
       "name": "Parties and families",
-      "cover": "family-portrait",
+      "cover": "autumn-family",
       "text": "Holiday parties and family portraits, and we come to you.",
       "prices": [
         {
@@ -664,11 +664,11 @@
       "credit": "Anita Peeples"
     },
     {
-      "id": "family-portrait",
-      "title": "Family portrait",
-      "alt": "A family of six and their dog posing together outside their home, with a red New Year decoration",
-      "width": 2000,
-      "height": 1455
+      "id": "autumn-family",
+      "title": "Autumn family portrait",
+      "alt": "A smiling family of four under golden autumn trees in front of the White House",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "best-seat",
