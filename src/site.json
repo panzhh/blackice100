@@ -39,7 +39,7 @@
     {
       "id": "parties-families",
       "name": "Parties and families",
-      "cover": "autumn-family",
+      "cover": "city-friends",
       "text": "Holiday parties and family portraits, and we come to you.",
       "prices": [
         {
@@ -529,11 +529,12 @@
       "illustration": true
     },
     {
-      "id": "autumn-family",
-      "title": "Autumn family portrait",
-      "alt": "A smiling family of four under golden autumn trees in front of the White House",
-      "width": 1536,
-      "height": 1024
+      "id": "city-friends",
+      "title": "City friends",
+      "alt": "Four friends in winter jackets sitting together on a city wall, one with a skateboard",
+      "width": 1062,
+      "height": 848,
+      "focus": "65% 50%"
     },
     {
       "id": "winter-hug",
