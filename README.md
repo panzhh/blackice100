@@ -37,7 +37,7 @@ Visitors book on the Services page, review the cart at `/cart` and send a reques
 - `noticeDays`, `daysAhead` and `gapHours` (travel time between two sessions in one cart)
 - `closedDates`: days you are away or already booked, like `["2027-02-14"]`
 - `booked`: single times already booked, like `[{ "date": "2027-02-14", "start": 14, "hours": 2 }]`. Add each confirmed Zelle, Venmo or PayPal booking here; only card payments block their time automatically.
-- `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically: Zelle, Venmo and PayPal orders when they are placed (check yourself that the money arrives), card orders when the customer returns from paying. While it is empty, checkout opens the visitor's own email app with the order filled in.
+- `emailOrders`: `true` emails Zelle, Venmo and PayPal orders to you when they are placed (check yourself that the money arrives); `false` opens the visitor's own email app with the order filled in
 - `zelle` (email or phone), `venmo` (business name without @), `paypal` (email or PayPal.me name): where customers send money. Empty ones are not offered.
 - `payUrl`: the address of the payment server, for cards
 - `testPercent`: while testing, ask for only this percentage of the price and say so at checkout; `0` charges the full price
@@ -57,6 +57,8 @@ The form writes an email in the visitor's own email app, addressed to `email` in
 ## Payments
 
 Card payments go through Stripe Checkout. `payments/` is a small Cloudflare Worker that holds the Stripe key, works out prices from the live `site.json`, and refuses times that are already paid for. Each payment in Stripe shows the order, times and customer details. Refunding a payment in full frees its time again.
+
+The same Worker emails you orders through Resend (https://resend.com), including every card payment. Set `RESEND_KEY` the same way as `STRIPE_KEY`. Until a domain is verified in Resend, `MAIL_TO` must be the address the Resend account was opened with. In Stripe, add a webhook for `checkout.session.completed` to the Worker's address followed by `stripe`, so you are told even if the customer closes the page.
 
 Deploy it from the `payments` folder:
 

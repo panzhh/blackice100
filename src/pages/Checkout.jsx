@@ -3,10 +3,9 @@ import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
 import site, { payWays, useLang, useTitle, wayName } from '../site.js'
 import { code, describe, due, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
-import { DETAILS, sendOrder } from '../orderEmail.js'
 import Lines from '../components/Lines.jsx'
 
-const { formKey, payUrl, testPercent } = site.booking
+const { emailOrders, payUrl, testPercent } = site.booking
 const words = {
   en: {
     switch: '中文', title: 'Checkout', details: 'Your details', name: 'Your name', phone: 'Phone', email: 'Email',
@@ -32,7 +31,7 @@ const words = {
     failed: 'Your order didn’t go through. Please try again, or send it by email.', send: 'Send it by email',
     almost: 'One more step: send the email', almostText: `Your email app should be open with your order filled in. Press send there. If nothing opened, copy the order below and email it to ${site.email}.`,
     again: 'Open the email again', copy: 'Copy order', copied: 'Copied', copyFailed: 'Couldn’t copy. Select the text above instead.', sent: 'I’ve sent it',
-    thanks: 'Thank you! Your request is in.', thanksSent: 'Thank you!', number: 'Order number', reply: (email) => `We’ll write to ${email} to confirm. Your time isn’t final until you hear from us.`,
+    thanksSent: 'Thank you!', number: 'Order number', reply: (email) => `We’ll write to ${email} to confirm. Your time isn’t final until you hear from us.`,
     calendar: 'Add to calendar', requested: 'Requested', home: 'Back to home', subject: (n, name) => `Booking request ${n} from ${name}`,
   },
   zh: {
@@ -59,7 +58,7 @@ const words = {
     failed: '订单没有提交成功。请重试，或通过邮件发送。', send: '通过邮件发送',
     almost: '还差一步：发送邮件', almostText: `您的邮件应用应该已经打开，订单内容已经填好，请点击发送。如果没有打开，请复制下面的内容，发送至 ${site.email}。`,
     again: '重新打开邮件', copy: '复制订单', copied: '已复制', copyFailed: '复制失败，请手动选中上面的文字。', sent: '我已发送',
-    thanks: '谢谢！我们已收到您的预约申请。', thanksSent: '谢谢！', number: '订单号', reply: (email) => `我们会发邮件到 ${email} 与您确认。收到确认后，时间才算最终定下。`,
+    thanksSent: '谢谢！', number: '订单号', reply: (email) => `我们会发邮件到 ${email} 与您确认。收到确认后，时间才算最终定下。`,
     calendar: '添加到日历', requested: '待确认', home: '返回首页', subject: (n, name) => `预约申请 ${n}：${name}`,
   },
 }
@@ -71,6 +70,7 @@ const valid = {
   address: (v) => v,
 }
 // Kept until the tab is closed, so going back to the cart or to Stripe and back doesn't lose what was typed.
+const DETAILS = 'blackice100-details'
 let typed = {}
 try { typed = JSON.parse(sessionStorage.getItem(DETAILS)) ?? {} } catch { /* Nothing saved. */ }
 const keep = (name, value) => {
@@ -158,11 +158,24 @@ export default function Checkout() {
     ].join('\n')
     const o = { ...d, items: cart, way: manual && way, sum, text, subject: t.subject(number, d.name) }
     setOrder(o)
-    if (!formKey) return byEmail(o)
+    if (!emailOrders || !manual) return byEmail(o)
 
     setState('sending')
+    setRefused('')
     try {
-      await sendOrder(o)
+      const res = await fetch(`${payUrl}order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...d, items: cart, total: sum, way, number }),
+        signal: AbortSignal.timeout(20000),
+      })
+      const { sent, error } = await res.json()
+      if (t.refused[error]) {
+        setRefused(error)
+        setState('form')
+        return
+      }
+      if (!sent) throw new Error('not sent')
       finish()
     } catch {
       setState('failed')
@@ -200,7 +213,7 @@ export default function Checkout() {
   }
 
   if (state === 'done') {
-    return wrap(!formKey ? t.thanksSent : order.way ? t.oneStep : t.thanks, (
+    return wrap(emailOrders && order.way ? t.oneStep : t.thanksSent, (
       <div className="done narrow">
         <p>{t.number}: <strong>{number}</strong></p>
         <p>{order.way ? (testPercent ? t.testing(testPercent) : t.paidReply(order.email)) : t.reply(order.email)}</p>
@@ -267,7 +280,7 @@ export default function Checkout() {
           </fieldset>
         )}
         {way && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
-        <p>{way === 'card' ? t.payNext : manual ? t.manualNext(wayName(way, zh)) : <>{t.next}{!formKey && <> {t.byEmail}</>}</>}</p>
+        <p>{way === 'card' ? t.payNext : manual ? t.manualNext(wayName(way, zh)) : <>{t.next} {t.byEmail}</>}</p>
         <button className="button clay" disabled={state === 'sending'}>
           {way === 'card' ? (state === 'sending' ? t.paying : t.pay(money(sum))) : (state === 'sending' ? t.sending : t.place)}
         </button>
