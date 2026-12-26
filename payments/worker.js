@@ -158,9 +158,10 @@ async function tellStudio(s, env) {
   const { description = '', metadata: m = {} } = s.payment_intent ?? {}
   const test = description.startsWith('TEST ') ? 'TEST ' : ''
   const total = money(s.amount_total / 100)
+  const who = { ...m, email: m.email ?? s.customer_details?.email ?? s.customer_email }
   await sendEmail(env, {
-    subject: `${test}Paid by card: order ${s.metadata.order}, ${total}`,
-    who: { ...m, email: m.email ?? s.customer_details?.email },
+    subject: `Paid by ${(who.name ?? who.email).replace(/\s+/g, ' ')}`,
+    who,
     lines: [`${test}Order ${s.metadata.order}`, `${total} was paid by card. The payment is in Stripe.`, '',
       ...Object.keys(m).filter((k) => k.startsWith('booking_')).sort().map((k) => `• ${m[k]}`)],
   }, s.id)
