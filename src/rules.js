@@ -42,12 +42,12 @@ export function bookingRules(site) {
   }
   const total = (cart) => cart.reduce((sum, item) => sum + (describe(item)?.price ?? 0), 0)
 
-  // What the card is charged. While `testPercent` is set, only that share of the price.
+  // What the customer pays now. While `testPercent` is set, only that share of the price.
   const due = (price) => (rules.testPercent ? (price * rules.testPercent) / 100 : price)
 
   const isOpen = (day) => day >= firstDay() && day <= lastDay()
     && rules.openDays.includes(asDate(day).getUTCDay()) && !rules.closedDates.includes(day)
-  const clashes = (day, start, hours, others) => others.some((o) => {
+  const clashes = (day, start, hours, others) => [...(rules.booked ?? []), ...others].some((o) => {
     const length = o.hours ?? describe(o)?.hours
     return length && o.date === day && start < o.start + length + rules.gapHours && o.start < start + hours + rules.gapHours
   })

@@ -6,6 +6,11 @@ import site from './site.json'
 if (import.meta.env.DEV) site.booking.payUrl = site.booking.testPayUrl
 
 export default site
+
+// The ways to pay that are set up, in the order checkout offers them.
+export const payWays = [...['zelle', 'venmo', 'paypal'].filter((way) => site.booking[way]), ...(site.booking.payUrl ? ['card'] : [])]
+export const wayName = (way, zh) => ({ zelle: 'Zelle', venmo: 'Venmo', paypal: 'PayPal' }[way] ?? (zh ? '银行卡' : 'card'))
+export const wayList = (zh) => new Intl.ListFormat(zh ? 'zh-CN' : 'en-US', { type: 'disjunction' }).format(payWays.map((way) => wayName(way, zh)))
 export const byId = (id) => site.photos.find((p) => p.id === id)
 
 export function useTitle(title) {

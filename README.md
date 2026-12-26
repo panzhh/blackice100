@@ -31,14 +31,16 @@ Reusing an `--id` replaces that photo everywhere it appears.
 
 ## Booking
 
-Visitors book on the Services page, review the cart at `/cart` and send a request at `/checkout`. While `payUrl` is empty, nothing is paid online and you confirm each request yourself. With it, visitors pay the full price by card (see Payments). The rules are under `booking` in `src/site.json`:
+Visitors book on the Services page, review the cart at `/cart` and send a request at `/checkout`. Checkout offers each way to pay that is set up: Zelle, Venmo and PayPal payments are sent to you directly and you confirm each one yourself; cards go through Stripe (see Payments). With none set up, nothing is paid online. The rules are under `booking` in `src/site.json`:
 
 - `openDays` (0 is Sunday), `opens` and `closes` (whole hours, Eastern Time)
 - `noticeDays`, `daysAhead` and `gapHours` (travel time between two sessions in one cart)
 - `closedDates`: days you are away or already booked, like `["2027-02-14"]`
+- `booked`: single times already booked, like `[{ "date": "2027-02-14", "start": 14, "hours": 2 }]`. Add each confirmed Zelle, Venmo or PayPal booking here; only card payments block their time automatically.
 - `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically. While it is empty, checkout opens the visitor's own email app with the order filled in.
-- `payUrl`: the address of the payment server
-- `testPercent`: while testing, charge only this percentage of the price and say so at checkout; `0` charges the full price
+- `zelle` (email or phone), `venmo` (business name without @), `paypal` (PayPal.me name): where customers send money. Empty ones are not offered.
+- `payUrl`: the address of the payment server, for cards
+- `testPercent`: while testing, ask for only this percentage of the price and say so at checkout; `0` charges the full price
 
 Each price has `hours`, the length used for the schedule. Keep it the same as the length written in `covers`, in both languages. `id` identifies the price in saved carts, so don't change it.
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
-import site, { useLang, useTitle } from '../site.js'
+import site, { payWays, useLang, useTitle, wayName } from '../site.js'
 import { code, describe, due, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
 import Lines from '../components/Lines.jsx'
 
@@ -14,7 +14,12 @@ const words = {
     errors: { name: 'Please enter your name.', phone: 'Please enter a phone number with at least 7 digits.', email: 'Please enter an email address, like name@example.com.', address: 'Please tell us where the session is.' },
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
-    testing: (n) => `We’re testing online payment, so your card is charged only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
+    testing: (n) => `We’re testing online payment, so you pay only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
+    how: 'How would you like to pay?', card: 'Credit or debit card',
+    manualNext: (way) => `Next, we’ll show you where to send your ${way} payment. Your time is final once your payment arrives and we email you to confirm. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.`,
+    twoSteps: 'Two steps left', step1: '1. Send us your order', step2: (sum, way) => `Pay ${sum} with ${way}`, both: 'I’ve done both',
+    payTo: 'Send to', amount: 'Amount', note: 'Write in the note', open: (way) => `Open ${way}`, by: 'Paying with', test: (n) => `${n}% payment test`,
+    paidReply: (email) => `Once your payment arrives, we’ll write to ${email} to confirm. Your time isn’t final until you hear from us.`,
     pay: (sum) => `Pay ${sum}`, paying: 'Opening secure payment…',
     payNext: 'You’ll pay by card on Stripe’s secure page. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.',
     refused: {
@@ -37,6 +42,11 @@ const words = {
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
     testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
+    how: '选择付款方式', card: '信用卡或借记卡',
+    manualNext: (way) => `下一步会显示 ${way} 收款信息。我们收到付款并发邮件确认后，时间才算最终定下。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。`,
+    twoSteps: '还差两步', step1: '1. 发送订单', step2: (sum, way) => `用 ${way} 支付 ${sum}`, both: '两步都已完成',
+    payTo: '收款账户', amount: '金额', note: '付款备注请填写', open: (way) => `打开 ${way}`, by: '付款方式', test: (n) => `付款测试，仅收 ${n}%`,
+    paidReply: (email) => `收到付款后，我们会发邮件到 ${email} 与您确认。收到确认后，时间才算最终定下。`,
     pay: (sum) => `支付 ${sum}`, paying: '正在打开安全付款页面…',
     payNext: '您将在 Stripe 的安全页面使用银行卡付款。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。',
     refused: {
@@ -79,6 +89,9 @@ export default function Checkout() {
   const [refused, setRefused] = useState('')
   const [order, setOrder] = useState(null)
   const [copied, setCopied] = useState('')
+  const [way, setWay] = useState(payWays.includes(typed.way) ? typed.way : payWays[0])
+  const manual = way && way !== 'card'
+  const sum = due(total(cart))
   const form = useRef(null)
   const title = useRef(null)
   useTitle(t.title)
@@ -110,7 +123,7 @@ export default function Checkout() {
       const res = await fetch(payUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...d, items: cart, total: due(total(cart)), zh }),
+        body: JSON.stringify({ ...d, items: cart, total: sum, zh }),
         signal: AbortSignal.timeout(20000),
       })
       const { url, error } = await res.json()
@@ -133,16 +146,17 @@ export default function Checkout() {
       form.current.elements[bad[0]].focus()
       return
     }
-    if (payUrl) return pay(d)
+    if (way === 'card') return pay(d)
     const colon = zh ? '：' : ': '
     const text = [
       `${t.number}${colon}${number}`, '',
       ...cart.map((item) => `• ${describe(item, zh).name}\n  ${when(item, zh)} (ET)\n  ${money(describe(item).price)}`), '',
-      `${t.total}${colon}${money(total(cart))}`, '',
+      `${t.total}${colon}${money(total(cart))}`,
+      ...(manual ? [`${t.by}${colon}${wayName(way, zh)}, ${money(sum)}${testPercent ? ` (${t.test(testPercent)})` : ''}`] : []), '',
       ...['name', 'phone', 'email', 'address'].map((k) => `${t[k].replace('?', '')}${colon}${d[k]}`),
       ...(d.notes ? ['', d.notes] : []),
     ].join('\n')
-    const o = { ...d, items: cart, text, subject: t.subject(number, d.name) }
+    const o = { ...d, items: cart, way: manual && way, sum, text, subject: t.subject(number, d.name) }
     setOrder(o)
     if (!formKey) return byEmail(o)
 
@@ -171,11 +185,30 @@ export default function Checkout() {
     </div>
   )
 
+  // Where to send a Zelle, Venmo or PayPal payment.
+  const payBox = (step = '') => {
+    const name = wayName(order.way, zh)
+    const to = site.booking[order.way]
+    const link = { venmo: `https://venmo.com/u/${to}`, paypal: `https://paypal.me/${to}/${order.sum.toFixed(2)}USD` }[order.way]
+    return (
+      <section className="pay-to">
+        <h2>{step}{t.step2(money(order.sum), name)}</h2>
+        <dl>
+          <dt>{t.payTo}</dt><dd>{order.way === 'venmo' && '@'}{to}</dd>
+          <dt>{t.amount}</dt><dd>{money(order.sum)}</dd>
+          <dt>{t.note}</dt><dd>{number}</dd>
+        </dl>
+        {link && <a className="button" href={link} target="_blank" rel="noreferrer">{t.open(name)}</a>}
+      </section>
+    )
+  }
+
   if (state === 'done') {
     return wrap(formKey ? t.thanks : t.thanksSent, (
       <div className="done narrow">
         <p>{t.number}: <strong>{number}</strong></p>
-        <p>{t.reply(order.email)}</p>
+        <p>{order.way ? (testPercent ? t.testing(testPercent) : t.paidReply(order.email)) : t.reply(order.email)}</p>
+        {order.way && payBox()}
         <Lines items={order.items} zh={zh} heading="h2" />
         <p className="total">{t.total} <strong>{money(total(order.items))}</strong></p>
         <div className="finish">
@@ -186,15 +219,17 @@ export default function Checkout() {
     ))
   }
   if (state === 'email') {
-    return wrap(t.almost, (
+    return wrap(order.way ? t.twoSteps : t.almost, (
       <div className="done narrow">
+        {order.way && <h2>{t.step1}</h2>}
         <p>{t.almostText}</p>
         <div className="draft"><pre>{order.text}</pre></div>
         <p>
           <button className="text" onClick={() => openEmail(order)}>{t.again}</button>{' · '}
           <button className="text" onClick={copy}>{t.copy}</button> <span role="status">{t[copied]}</span>
         </p>
-        <div className="finish"><button className="button clay" onClick={finish}>{t.sent}</button></div>
+        {order.way && payBox('2. ')}
+        <div className="finish"><button className="button clay" onClick={finish}>{order.way ? t.both : t.sent}</button></div>
       </div>
     ))
   }
@@ -224,10 +259,21 @@ export default function Checkout() {
         {field('email', { type: 'email', autoComplete: 'email' })}
         {field('address', { autoComplete: 'street-address', placeholder: t.addressHint })}
         {field('notes', { rows: 3, placeholder: t.notesHint }, 'textarea')}
-        {payUrl && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
-        <p>{payUrl ? t.payNext : <>{t.next}{!formKey && <> {t.byEmail}</>}</>}</p>
+        {payWays.length > 1 && (
+          <fieldset className="ways">
+            <legend>{t.how}</legend>
+            {payWays.map((w) => (
+              <label key={w}>
+                <input type="radio" name="way" value={w} checked={way === w} onChange={() => { setWay(w); keep('way', w); setRefused('') }} />
+                {w === 'card' ? t.card : wayName(w, zh)}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {way && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
+        <p>{way === 'card' ? t.payNext : manual ? t.manualNext(wayName(way, zh)) : <>{t.next}{!formKey && <> {t.byEmail}</>}</>}</p>
         <button className="button clay" disabled={state === 'sending'}>
-          {payUrl ? (state === 'sending' ? t.paying : t.pay(money(due(total(cart))))) : (state === 'sending' ? t.sending : t.place)}
+          {way === 'card' ? (state === 'sending' ? t.paying : t.pay(money(sum))) : (state === 'sending' ? t.sending : t.place)}
         </button>
         <div role="alert">
           {refused && <p className="error">{t.refused[refused]}{refused === 'taken' && <> <Link to={`/cart${q}`}>{t.edit}</Link></>}</p>}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import site, { byId, useLang, useTitle } from '../site.js'
+import site, { byId, payWays, useLang, useTitle } from '../site.js'
 import Photo from '../components/Photo.jsx'
 import BookingDialog from '../components/BookingDialog.jsx'
 import Shape from '../components/Shape.jsx'
@@ -9,7 +9,7 @@ const words = {
   en: {
     switch: '中文',
     title: 'Services',
-    intro: site.booking.payUrl ? 'Pick a service, choose a time and pay online. Prices are in US dollars.' : 'Pick a service, choose a time and send your request. You pay nothing now. Prices are in US dollars.',
+    intro: payWays.length ? 'Pick a service, choose a time and pay online. Prices are in US dollars.' : 'Pick a service, choose a time and send your request. You pay nothing now. Prices are in US dollars.',
     session: 'Session',
     illustration: 'Illustration',
     extra: (price) => `Extra time ${price} an hour`,
@@ -22,7 +22,7 @@ const words = {
   zh: {
     switch: 'English',
     title: '服务与价格',
-    intro: site.booking.payUrl ? '选择服务和时间，然后在线付款。价格均为美元。' : '选择服务和时间，然后提交预约申请，现在无需付款。价格均为美元。',
+    intro: payWays.length ? '选择服务和时间，然后在线付款。价格均为美元。' : '选择服务和时间，然后提交预约申请，现在无需付款。价格均为美元。',
     session: '报价',
     illustration: '示意图',
     extra: (price) => `加时 ${price}/小时`,
