@@ -231,7 +231,7 @@
     {
       "id": "portraits",
       "name": "Personal portraits",
-      "cover": "pink-skirt",
+      "cover": "palm-grove",
       "series": "portraits",
       "text": "Portraits of you, for a graduation, a milestone or no reason at all.",
       "prices": [
@@ -648,11 +648,11 @@
       "height": 1024
     },
     {
-      "id": "pink-skirt",
-      "title": "Pink skirt",
-      "alt": "A smiling woman twirling in a long pink skirt among palm trees",
+      "id": "palm-grove",
+      "title": "Palm grove",
+      "alt": "A smiling woman in a long pink skirt looking into the sun among palm trees and red flowers",
       "width": 2000,
-      "height": 1875
+      "height": 1823
     },
     {
       "id": "garden-samoyed",
