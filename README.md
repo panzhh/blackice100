@@ -31,12 +31,13 @@ Reusing an `--id` replaces that photo everywhere it appears.
 
 ## Booking
 
-Visitors book on the Services page, review the cart at `/cart` and send a request at `/checkout`. Nothing is paid or reserved online: you confirm each request yourself. The rules are under `booking` in `src/site.json`:
+Visitors book on the Services page, review the cart at `/cart` and send a request at `/checkout`. While `payUrl` is empty, nothing is paid online and you confirm each request yourself. With it, visitors pay the full price by card (see Payments). The rules are under `booking` in `src/site.json`:
 
 - `openDays` (0 is Sunday), `opens` and `closes` (whole hours, Eastern Time)
 - `noticeDays`, `daysAhead` and `gapHours` (travel time between two sessions in one cart)
 - `closedDates`: days you are away or already booked, like `["2027-02-14"]`
 - `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically. While it is empty, checkout opens the visitor's own email app with the order filled in.
+- `payUrl`: the address of the payment server
 
 Each price has `hours`, the length used for the schedule. Keep it the same as the length written in `covers`, in both languages. `id` identifies the price in saved carts, so don't change it.
 
@@ -49,3 +50,17 @@ The form writes an email in the visitor's own email app, addressed to `email` in
 - Replace the placeholder photos (see `CREDITS.md`).
 - Set the real email address and check that the sample wording is true for you.
 # blackice100
+
+## Payments
+
+Card payments go through Stripe Checkout. `payments/` is a small Cloudflare Worker that holds the Stripe key, works out prices from the live `site.json`, and refuses times that are already paid for. Each payment in Stripe shows the order, times and customer details. Refunding a payment in full frees its time again.
+
+Deploy it from the `payments` folder:
+
+```sh
+npx wrangler login
+npx wrangler deploy
+npx wrangler secret put STRIPE_KEY
+```
+
+Use a restricted Stripe key that can write Checkout Sessions and read PaymentIntents and Charges. Never put the key in this repository. Then set `payUrl` to the Worker's address. Price changes need no new deploy; changes to `payments/` or `src/rules.js` do.

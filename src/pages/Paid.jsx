@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import site, { useLang, useTitle } from '../site.js'
+import { money, saveCalendar, setCart, useCart } from '../booking.js'
+import Lines from '../components/Lines.jsx'
+
+const words = {
+  en: {
+    switch: '中文', wait: 'Checking your payment…', thanks: 'Thank you! You’re booked.', number: 'Order number', total: 'Paid',
+    reply: (email) => `Your payment went through. We’ll write to ${email} about your session. If we can’t make your time, we’ll refund you in full.`,
+    calendar: 'Add to calendar', home: 'Back to home',
+    unpaid: 'Your payment isn’t finished', unpaidText: 'You haven’t been charged. Your cart is still here.', back: 'Back to checkout',
+    unsure: 'We couldn’t load your confirmation', unsureText: `If you finished paying, your booking is safe and you don’t need to pay again. Please try again, or write to ${site.email}.`, retry: 'Try again',
+  },
+  zh: {
+    switch: 'English', wait: '正在确认您的付款…', thanks: '谢谢！预约成功。', number: '订单号', total: '已付款',
+    reply: (email) => `付款已成功。我们会发邮件到 ${email} 与您沟通拍摄细节。如果我们无法安排您选的时间，将全额退款。`,
+    calendar: '添加到日历', home: '返回首页',
+    unpaid: '付款尚未完成', unpaidText: '您还没有被扣款，购物车内容仍然保留。', back: '返回结算',
+    unsure: '无法显示您的预约信息', unsureText: `如果您已完成付款，预约已经保存，无需再次付款。请重试，或发邮件至 ${site.email}。`, retry: '重试',
+  },
+}
+
+// Stripe sends the visitor here after paying.
+export default function Paid() {
+  const [zh, switchLang] = useLang()
+  const t = words[zh ? 'zh' : 'en']
+  const q = zh ? '?lang=zh' : ''
+  const session = useSearchParams()[0].get('session')
+  const cart = useCart()
+  const [tries, setTries] = useState(0)
+  const [order, setOrder] = useState(null)
+  const state = !order ? 'wait' : order.failed ? 'unsure' : order.paid ? 'thanks' : 'unpaid'
+  useTitle(t[state])
+
+  useEffect(() => {
+    let stale = false
+    setOrder(null)
+    fetch(`${site.booking.payUrl}?session=${encodeURIComponent(session)}`, { signal: AbortSignal.timeout(20000) })
+      .then(async (res) => ({ ...await res.json(), failed: !res.ok }))
+      .catch(() => ({ failed: true }))
+      .then((o) => { if (!stale) setOrder(o) })
+    return () => { stale = true }
+  }, [session, tries])
+
+  // Only take out what was paid for: something new may have been added since.
+  useEffect(() => {
+    const paid = order?.paid ? order.items.map((o) => o.id) : []
+    if (cart.some((o) => paid.includes(o.id))) setCart(cart.filter((o) => !paid.includes(o.id)))
+  }, [order, cart])
+
+  if (!session || !site.booking.payUrl) return <Navigate replace to={`/cart${q}`} />
+  return (
+    <div className="page translated" lang={zh ? 'zh-CN' : 'en'}>
+      <h1 role="status"><mark>{t[state]}</mark></h1>
+      <button className="lang" lang={zh ? 'en' : 'zh-CN'} onClick={switchLang}>{t.switch}</button>
+      <div className="done narrow">
+        {state === 'thanks' && (
+          <>
+            <p>{t.number}: <strong>{order.number}</strong></p>
+            <p>{t.reply(order.email)}</p>
+            <Lines items={order.items} zh={zh} heading="h2" />
+            <p className="total">{t.total} <strong>{money(order.total)}</strong></p>
+            <div className="finish">
+              <Link className="arrow" to={`/${q}`}>{t.home}</Link>
+              <button className="button" onClick={() => saveCalendar(order.items, { order: order.number, title: site.name, paid: true, zh })}>{t.calendar}</button>
+            </div>
+          </>
+        )}
+        {state === 'unpaid' && (
+          <>
+            <p>{t.unpaidText}</p>
+            <div className="finish"><Link className="button clay" to={`/checkout${q}`}>{t.back}</Link></div>
+          </>
+        )}
+        {state === 'unsure' && (
+          <>
+            <p>{t.unsureText}</p>
+            <div className="finish"><button className="button clay" onClick={() => setTries(tries + 1)}>{t.retry}</button></div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}

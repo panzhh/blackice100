@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
 import site, { useLang, useTitle } from '../site.js'
-import { calendarFile, code, describe, isBookable, money, setCart, total, useCart, when } from '../booking.js'
+import { code, describe, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
 import Lines from '../components/Lines.jsx'
 
-const { formKey } = site.booking
+const { formKey, payUrl } = site.booking
 const words = {
   en: {
     switch: '中文', title: 'Checkout', details: 'Your details', name: 'Your name', phone: 'Phone', email: 'Email',
@@ -14,6 +14,13 @@ const words = {
     errors: { name: 'Please enter your name.', phone: 'Please enter a phone number with at least 7 digits.', email: 'Please enter an email address, like name@example.com.', address: 'Please tell us where the session is.' },
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
+    pay: (sum) => `Pay ${sum}`, paying: 'Opening secure payment…',
+    payNext: 'You’ll pay by card on Stripe’s secure page. If we can’t make your time, we’ll refund you in full.',
+    refused: {
+      taken: 'Someone has just booked one of these times. Please edit your cart and choose another.',
+      price: 'Our prices have just changed. Please refresh this page to see the new total.',
+      other: `We couldn’t open the payment page, and you haven’t been charged. Please try again, or write to ${site.email}.`,
+    },
     byEmail: 'This opens your email app with the order filled in. Press send there to finish.',
     failed: 'Your order didn’t go through. Please try again, or send it by email.', send: 'Send it by email',
     almost: 'One more step: send the email', almostText: `Your email app should be open with your order filled in. Press send there. If nothing opened, copy the order below and email it to ${site.email}.`,
@@ -28,6 +35,13 @@ const words = {
     errors: { name: '请填写您的姓名。', phone: '请填写至少7位数字的电话号码。', email: '请填写正确的邮箱，例如 name@example.com。', address: '请填写拍摄地点。' },
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
+    pay: (sum) => `支付 ${sum}`, paying: '正在打开安全付款页面…',
+    payNext: '您将在 Stripe 的安全页面使用银行卡付款。如果我们无法安排您选的时间，将全额退款。',
+    refused: {
+      taken: '您选的时间刚刚被别人预约了。请修改购物车，另选时间。',
+      price: '我们的价格刚刚有更新，请刷新页面查看新的合计。',
+      other: `无法打开付款页面，您没有被扣款。请重试，或发邮件至 ${site.email}。`,
+    },
     byEmail: '点击后会打开您的邮件应用，订单内容已经填好，请在那里点击发送。',
     failed: '订单没有提交成功。请重试，或通过邮件发送。', send: '通过邮件发送',
     almost: '还差一步：发送邮件', almostText: `您的邮件应用应该已经打开，订单内容已经填好，请点击发送。如果没有打开，请复制下面的内容，发送至 ${site.email}。`,
@@ -43,8 +57,14 @@ const valid = {
   email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
   address: (v) => v,
 }
-// Kept while the site is open, so going back to the cart doesn't lose what was typed.
+// Kept until the tab is closed, so going back to the cart or to Stripe and back doesn't lose what was typed.
+const KEPT = 'blackice100-details'
 let typed = {}
+try { typed = JSON.parse(sessionStorage.getItem(KEPT)) ?? {} } catch { /* Nothing saved. */ }
+const keep = (name, value) => {
+  typed[name] = value
+  try { sessionStorage.setItem(KEPT, JSON.stringify(typed)) } catch { /* Private mode: keep it in memory only. */ }
+}
 
 export default function Checkout() {
   const [zh, switchLang] = useLang()
@@ -54,6 +74,7 @@ export default function Checkout() {
   const [number] = useState(() => code(6))
   const [wrong, setWrong] = useState([])
   const [state, setState] = useState('form') // form, sending, failed, email, done
+  const [refused, setRefused] = useState('')
   const [order, setOrder] = useState(null)
   const [copied, setCopied] = useState('')
   const form = useRef(null)
@@ -66,13 +87,41 @@ export default function Checkout() {
     }
   }, [state])
 
+  // Coming back from Stripe with the back button can restore this page as it was left.
+  useEffect(() => {
+    const back = (e) => { if (e.persisted) setState((s) => (s === 'sending' ? 'form' : s)) }
+    window.addEventListener('pageshow', back)
+    return () => window.removeEventListener('pageshow', back)
+  }, [])
+
   const openEmail = (o) => {
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(o.subject)}&body=${encodeURIComponent(o.text.replaceAll('\n', '\r\n'))}`
   }
   const byEmail = (o) => { setState('email'); openEmail(o) }
   // Show the confirmation first: an empty cart would otherwise send the visitor back to the cart page.
-  const finish = () => { flushSync(() => setState('done')); setCart([]); typed = {} }
+  const finish = () => { flushSync(() => setState('done')); setCart([]); typed = {}; try { sessionStorage.removeItem(KEPT) } catch { /* Private mode. */ } }
 
+  const pay = async (d) => {
+    setState('sending')
+    setRefused('')
+    try {
+      const res = await fetch(payUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...d, items: cart, total: total(cart), zh }),
+        signal: AbortSignal.timeout(20000),
+      })
+      const { url, error } = await res.json()
+      if (url?.startsWith('https://checkout.stripe.com/')) {
+        window.location.assign(url)
+        return
+      }
+      setRefused(t.refused[error] ? error : 'other')
+    } catch {
+      setRefused('other')
+    }
+    setState('form')
+  }
   const submit = async (e) => {
     e.preventDefault()
     const d = Object.fromEntries(FIELDS.map((k) => [k, form.current.elements[k].value.trim()]))
@@ -82,6 +131,7 @@ export default function Checkout() {
       form.current.elements[bad[0]].focus()
       return
     }
+    if (payUrl) return pay(d)
     const colon = zh ? '：' : ': '
     const text = [
       `${t.number}${colon}${number}`, '',
@@ -109,12 +159,7 @@ export default function Checkout() {
     }
   }
   const copy = () => navigator.clipboard.writeText(order.text).then(() => setCopied('copied'), () => setCopied('copyFailed'))
-  const addToCalendar = () => {
-    const url = URL.createObjectURL(new Blob([calendarFile(order.items, { order: number, title: `${site.name} (${t.requested})`, address: order.address, zh })], { type: 'text/calendar' }))
-    const a = Object.assign(document.createElement('a'), { href: url, download: `blackice100-${number}.ics` })
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
+  const addToCalendar = () => saveCalendar(order.items, { order: number, title: `${site.name} (${t.requested})`, address: order.address, zh })
 
   const wrap = (heading, content) => (
     <div className="page translated" lang={zh ? 'zh-CN' : 'en'}>
@@ -160,7 +205,7 @@ export default function Checkout() {
         id={name}
         name={name}
         defaultValue={typed[name]}
-        onChange={(e) => { typed[name] = e.target.value }}
+        onChange={(e) => keep(name, e.target.value)}
         aria-invalid={wrong.includes(name)}
         aria-describedby={wrong.includes(name) ? `${name}-error` : undefined}
         {...props}
@@ -177,9 +222,12 @@ export default function Checkout() {
         {field('email', { type: 'email', autoComplete: 'email' })}
         {field('address', { autoComplete: 'street-address', placeholder: t.addressHint })}
         {field('notes', { rows: 3, placeholder: t.notesHint }, 'textarea')}
-        <p>{t.next}{!formKey && <> {t.byEmail}</>}</p>
-        <button className="button clay" disabled={state === 'sending'}>{state === 'sending' ? t.sending : t.place}</button>
+        <p>{payUrl ? t.payNext : <>{t.next}{!formKey && <> {t.byEmail}</>}</>}</p>
+        <button className="button clay" disabled={state === 'sending'}>
+          {payUrl ? (state === 'sending' ? t.paying : t.pay(money(total(cart)))) : (state === 'sending' ? t.sending : t.place)}
+        </button>
         <div role="alert">
+          {refused && <p className="error">{t.refused[refused]}{refused === 'taken' && <> <Link to={`/cart${q}`}>{t.edit}</Link></>}</p>}
           {state === 'failed' && <p className="error">{t.failed} <button type="button" className="text" onClick={() => byEmail(order)}>{t.send}</button></p>}
         </div>
       </form>

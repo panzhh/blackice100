@@ -18,7 +18,8 @@
     "gapHours": 1,
     "daysAhead": 365,
     "closedDates": [],
-    "formKey": ""
+    "formKey": "",
+    "payUrl": ""
   },
   "values": [
     {
