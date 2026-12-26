@@ -16,6 +16,7 @@ const words = {
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
     testing: (n) => `We’re testing online payment, so you pay only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
     ask: 'Do you have a coupon code?', no: 'No', yes: 'Yes', coupon: '10-digit coupon code', apply: 'Apply', checking: 'Checking…', less: 'Coupon', toPay: 'To pay',
+    testCode: 'Internal testing only: nothing to pay, and this time won’t be booked.', testDone: 'Test order complete',
     applied: (sum) => `Your coupon is applied. You now pay ${sum}.`,
     couponErrors: {
       format: 'Please enter the 10-digit code, or choose No.', coupon: 'This code isn’t right, or it has already been used.',
@@ -50,6 +51,7 @@ const words = {
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
     testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
     ask: '您有优惠码吗？', no: '没有', yes: '有', coupon: '10位数字优惠码', apply: '使用', checking: '正在检查…', less: '优惠', toPay: '应付',
+    testCode: '仅供内部测试：无需付款，也不会预约此时间。', testDone: '测试订单已完成',
     applied: (sum) => `优惠码已生效，现在只需支付 ${sum}。`,
     couponErrors: {
       format: '请输入10位数字优惠码，或选择“没有”。', coupon: '优惠码不正确，或已被使用。',
@@ -110,6 +112,7 @@ export default function Checkout() {
   const [coupon, setCoupon] = useState(null) // { code, percent or amount } once checked
   const [couponState, setCouponState] = useState('') // checking, or what is wrong
   const sum = toPay(total(cart), coupon)
+  const isTest = coupon?.percent === 100 // For the studio's own testing: nothing is paid or booked.
   const form = useRef(null)
   const title = useRef(null)
   useTitle(t.title)
@@ -183,7 +186,7 @@ export default function Checkout() {
     }
     // The price changes, so show it before the visitor agrees to pay it.
     if (hasCode && !coupon) return applyCoupon()
-    if (way === 'card') return pay(d)
+    if (way === 'card' && !isTest) return pay(d)
     const colon = zh ? '：' : ': '
     const text = [
       `${t.number}${colon}${number}`, '',
@@ -194,9 +197,9 @@ export default function Checkout() {
       ...['name', 'phone', 'email', 'address'].map((k) => `${t[k].replace('?', '')}${colon}${d[k]}`),
       ...(d.notes ? ['', d.notes] : []),
     ].join('\n')
-    const o = { ...d, items: cart, way: manual && way, sum, saved: toPay(total(cart)) - sum, text, subject: t.subject(number, d.name) }
+    const o = { ...d, items: cart, way: manual && !isTest && way, test: isTest, sum, saved: toPay(total(cart)) - sum, text, subject: t.subject(number, d.name) }
     setOrder(o)
-    if (!emailOrders || !manual) return byEmail(o)
+    if (!emailOrders || !(manual || isTest)) return byEmail(o)
 
     setState('sending')
     setRefused('')
@@ -213,7 +216,7 @@ export default function Checkout() {
         return
       }
       if (!sent) throw new Error('not sent')
-      finish('topay')
+      finish(isTest ? 'done' : 'topay')
     } catch {
       setState('failed')
     }
@@ -259,9 +262,9 @@ export default function Checkout() {
     ))
   }
   if (state === 'done') {
-    return wrap(order.way ? t.thanksPaid : t.thanksSent, (
+    return wrap(order.test ? t.testDone : order.way ? t.thanksPaid : t.thanksSent, (
       <div className="done narrow">
-        <p>{order.way ? t.soon(order.email) : t.reply(order.email)}</p>
+        {order.test ? <p className="testing">{t.testCode}</p> : <p>{order.way ? t.soon(order.email) : t.reply(order.email)}</p>}
         {order.way && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
         <p>{t.number}: <strong>{number}</strong></p>
         <Lines items={order.items} zh={zh} heading="h2" />
@@ -351,9 +354,9 @@ export default function Checkout() {
           </fieldset>
         )}
         {way && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
-        <p>{way === 'card' ? t.payNext : manual ? t.manualNext(wayName(way, zh)) : <>{t.next} {t.byEmail}</>}</p>
+        <p>{isTest ? t.testCode : way === 'card' ? t.payNext : manual ? t.manualNext(wayName(way, zh)) : <>{t.next} {t.byEmail}</>}</p>
         <button className="button clay" disabled={state === 'sending'}>
-          {way === 'card' ? (state === 'sending' ? t.paying : t.pay(money(sum))) : (state === 'sending' ? t.sending : t.place)}
+          {way === 'card' && !isTest ? (state === 'sending' ? t.paying : t.pay(money(sum))) : (state === 'sending' ? t.sending : t.place)}
         </button>
         <div role="alert">
           {refused && <p className="error">{t.refused[refused]}{refused === 'taken' && <> <Link to={`/cart${q}`}>{t.edit}</Link></>}</p>}

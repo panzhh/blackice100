@@ -1,6 +1,7 @@
 // Coupon codes, kept in a private Cloudflare database (never in this repository).
 //   node scripts/coupons.js add 5 '$50'     five new codes for $50 off
 //   node scripts/coupons.js add 1 20%       one new code for 20% off
+//   node scripts/coupons.js add 1 100%      a code for your own testing: it keeps working, and its orders are not booked
 //   node scripts/coupons.js list            every code, and the order that used it
 //   node scripts/coupons.js restore CODE    make a used code work again
 //   node scripts/coupons.js remove CODE     delete a code
@@ -22,7 +23,7 @@ if (what === 'add') {
   const [, dollars, percent] = /^(?:\$(\d+)|(\d+)%)$/.exec(b ?? '') ?? []
   if (!Number.isInteger(count) || count < 1 || count > 200) stop('How many codes? Choose 1 to 200.')
   // The cheapest service is $499, so an order can never become free.
-  if (!(dollars > 0 && dollars <= 400) && !(percent > 0 && percent <= 90)) stop('The discount must be like $50 (at most $400) or 20% (at most 90%).')
+  if (!(dollars > 0 && dollars <= 400) && !(percent > 0 && (percent <= 90 || percent === '100'))) stop('The discount must be like $50 (at most $400) or 20% (at most 90%, or 100% for testing).')
   const codes = Array.from({ length: count }, () => String(randomInt(1e9, 1e10)))
   run(`INSERT INTO coupons (code, percent, amount) VALUES ${codes.map((c) => `('${c}', ${percent ?? 'NULL'}, ${dollars ?? 'NULL'})`).join(', ')}`)
   console.log(codes.map((c) => `${c}  ${b} off`).join('\n'))

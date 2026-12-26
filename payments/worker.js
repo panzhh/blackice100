@@ -5,6 +5,7 @@
 //   POST /coupon      { code } -> { percent } or { amount }: what an unused coupon code takes off
 //   POST /stripe      Stripe calls this when a card payment is finished, so the studio is emailed
 // Orders may carry a `coupon` code. Codes live in the DB database and work once (see scripts/coupons.js).
+// A 100% code is for the studio's own testing: it keeps working, and its orders go to /order, take no money and book nothing.
 // It holds the Stripe and Resend keys and works out prices itself from the website's own site.json.
 // Paid bookings are remembered by Stripe: each payment carries `day_2027-02-14: "9-11"` for its hours.
 import { bookingRules, code, money } from '../src/rules.js'
@@ -79,6 +80,7 @@ async function check(order, env) {
 
 async function checkout(order, origin, env) {
   const { site, who, items, rules: { describe, toPay, total, when }, coupon, sum, less } = await check(order, env)
+  if (isTest(coupon)) throw new Refused('coupon')
   if (coupon) await freeCoupon(coupon, env)
   const zh = order.zh === true
   const number = code(6)
@@ -131,6 +133,7 @@ async function checkout(order, origin, env) {
   return { url: session.url }
 }
 
+const isTest = (coupon) => coupon?.percent === 100
 async function findCoupon(code, env, order) {
   const row = /^\d{10}$/.test(code) && await env.DB.prepare('SELECT * FROM coupons WHERE code = ?').bind(String(code)).first()
   if (!row || (row.used_by && row.used_by !== order)) throw new Refused('coupon')
@@ -165,9 +168,18 @@ async function paidHours(days, env) {
 }
 
 async function placeOrder(order, env) {
-  const way = Object.hasOwn(WAYS, order?.way ?? '') && WAYS[order.way]
+  const way = order?.way === 'card' ? 'card' : Object.hasOwn(WAYS, order?.way ?? '') && WAYS[order.way]
   if (!way || !/^[A-Z2-9]{6}$/.test(order.number)) throw new Refused('details')
   const { site, who, items, rules: { describe, when }, coupon, sum, less } = await check(order, env)
+  const bookings = items.map((item) => `• ${describe(item).name}, ${when(item)} (ET), ${money(describe(item).price)}`)
+  if (isTest(coupon)) {
+    await sendEmail(env, {
+      subject: `INTERNAL TESTING ONLY: order ${order.number}`,
+      who,
+      lines: ['INTERNAL TESTING ONLY', 'This is not a real booking. Nothing was paid, and the time is not blocked.', '', `Order ${order.number}, chosen way to pay: ${way}`, ...bookings, less],
+    })
+    return { sent: true }
+  }
   if (!site.booking[order.way]) throw new Refused('details')
   const fresh = coupon && !coupon.used_by
   if (fresh) {
@@ -179,7 +191,7 @@ async function placeOrder(order, env) {
     subject: `${test}New order ${order.number}: ${way}, ${money(sum)}`,
     who,
     lines: [`${test}Order ${order.number}`, `The customer was asked to send ${money(sum)} with ${way}, with ${order.number} in the note.`, `Check that the money arrived in ${way}, then email the customer to confirm.`, '',
-      ...items.map((item) => `• ${describe(item).name}, ${when(item)} (ET), ${money(describe(item).price)}`), ...(less ? [less] : [])],
+      ...bookings, ...(less ? [less] : [])],
   }).catch(async (e) => {
     // The order didn't go through, so the code must still work.
     if (fresh) await env.DB.prepare('UPDATE coupons SET used_by = NULL, used_at = NULL WHERE code = ? AND used_by = ?').bind(coupon.code, order.number).run()
