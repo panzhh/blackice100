@@ -166,7 +166,7 @@
     {
       "id": "parties-families",
       "name": "Parties and families",
-      "cover": "reeds",
+      "cover": "family-portrait",
       "text": "Holiday parties and family portraits, and we come to you.",
       "prices": [
         {
@@ -664,12 +664,11 @@
       "credit": "Anita Peeples"
     },
     {
-      "id": "reeds",
-      "title": "In the reeds",
-      "alt": "A mother crouching with her toddler among tall golden reeds",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Shelby Deeter"
+      "id": "family-portrait",
+      "title": "Family portrait",
+      "alt": "A family of six and their dog posing together outside their home, with a red New Year decoration",
+      "width": 2000,
+      "height": 1455
     },
     {
       "id": "best-seat",
