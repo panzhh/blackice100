@@ -38,6 +38,7 @@ Visitors book on the Services page, review the cart at `/cart` and send a reques
 - `closedDates`: days you are away or already booked, like `["2027-02-14"]`
 - `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically. While it is empty, checkout opens the visitor's own email app with the order filled in.
 - `payUrl`: the address of the payment server
+- `testPercent`: while testing, charge only this percentage of the price and say so at checkout; `0` charges the full price
 
 Each price has `hours`, the length used for the schedule. Keep it the same as the length written in `covers`, in both languages. `id` identifies the price in saved carts, so don't change it.
 

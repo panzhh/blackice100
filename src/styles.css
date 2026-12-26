@@ -248,3 +248,4 @@ input, select, textarea { display: block; width: 100%; min-height: 50px; padding
 @media (hover: none) { .grid span { opacity: 1; } }
 @media (hover: none) and (max-width: 640px) { .wall span { padding: 2px 8px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .motion { display: none; } }
+.testing { padding: 14px 18px; background: var(--honey); }

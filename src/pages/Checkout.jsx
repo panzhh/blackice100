@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
 import site, { useLang, useTitle } from '../site.js'
-import { code, describe, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
+import { code, describe, due, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
 import Lines from '../components/Lines.jsx'
 
-const { formKey, payUrl } = site.booking
+const { formKey, payUrl, testPercent } = site.booking
 const words = {
   en: {
     switch: '中文', title: 'Checkout', details: 'Your details', name: 'Your name', phone: 'Phone', email: 'Email',
@@ -14,6 +14,7 @@ const words = {
     errors: { name: 'Please enter your name.', phone: 'Please enter a phone number with at least 7 digits.', email: 'Please enter an email address, like name@example.com.', address: 'Please tell us where the session is.' },
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
+    testing: (n) => `We’re testing online payment, so your card is charged only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
     pay: (sum) => `Pay ${sum}`, paying: 'Opening secure payment…',
     payNext: 'You’ll pay by card on Stripe’s secure page. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.',
     refused: {
@@ -35,6 +36,7 @@ const words = {
     errors: { name: '请填写您的姓名。', phone: '请填写至少7位数字的电话号码。', email: '请填写正确的邮箱，例如 name@example.com。', address: '请填写拍摄地点。' },
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
+    testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
     pay: (sum) => `支付 ${sum}`, paying: '正在打开安全付款页面…',
     payNext: '您将在 Stripe 的安全页面使用银行卡付款。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。',
     refused: {
@@ -108,7 +110,7 @@ export default function Checkout() {
       const res = await fetch(payUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...d, items: cart, total: total(cart), zh }),
+        body: JSON.stringify({ ...d, items: cart, total: due(total(cart)), zh }),
         signal: AbortSignal.timeout(20000),
       })
       const { url, error } = await res.json()
@@ -222,9 +224,10 @@ export default function Checkout() {
         {field('email', { type: 'email', autoComplete: 'email' })}
         {field('address', { autoComplete: 'street-address', placeholder: t.addressHint })}
         {field('notes', { rows: 3, placeholder: t.notesHint }, 'textarea')}
+        {payUrl && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
         <p>{payUrl ? t.payNext : <>{t.next}{!formKey && <> {t.byEmail}</>}</>}</p>
         <button className="button clay" disabled={state === 'sending'}>
-          {payUrl ? (state === 'sending' ? t.paying : t.pay(money(total(cart)))) : (state === 'sending' ? t.sending : t.place)}
+          {payUrl ? (state === 'sending' ? t.paying : t.pay(money(due(total(cart))))) : (state === 'sending' ? t.sending : t.place)}
         </button>
         <div role="alert">
           {refused && <p className="error">{t.refused[refused]}{refused === 'taken' && <> <Link to={`/cart${q}`}>{t.edit}</Link></>}</p>}

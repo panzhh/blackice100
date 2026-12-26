@@ -20,6 +20,7 @@
     "closedDates": [],
     "formKey": "",
     "payUrl": "https://blackice100-payments.blackice100.workers.dev/",
+    "testPercent": 1,
     "testPayUrl": "https://blackice100-payments-test.blackice100.workers.dev/"
   },
   "services": [

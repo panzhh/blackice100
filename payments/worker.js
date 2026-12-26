@@ -32,7 +32,7 @@ async function checkout(order, origin, env) {
   const res = await fetch(`${env.SITE}?t=${Date.now()}`)
   if (!res.ok) throw new Error(`site.json: ${res.status}`)
   const site = await res.json()
-  const { describe, isBookable, total, when } = bookingRules(site)
+  const { describe, due, isBookable, total, when } = bookingRules(site)
 
   const text = (key, max) => (typeof order?.[key] === 'string' ? order[key].trim().slice(0, max) : '')
   const who = { name: text('name', 200), phone: text('phone', 50), email: text('email', 200), address: text('address', 500), notes: text('notes', 500) }
@@ -45,7 +45,7 @@ async function checkout(order, origin, env) {
   }
   if (new Set(items.map((o) => o.id)).size !== items.length) throw new Refused('cart')
   // The visitor must pay exactly what the page showed them.
-  if (total(items) !== order.total) throw new Refused('price')
+  if (due(total(items)) !== order.total) throw new Refused('price')
   if (!items.every((item) => isBookable(item, items))) throw new Refused('taken')
   const taken = await paidHours([...new Set(items.map((o) => o.date))], env)
   if (!items.every((item) => isBookable(item, [...items, ...taken]))) throw new Refused('taken')
@@ -69,11 +69,11 @@ async function checkout(order, origin, env) {
       quantity: 1,
       price_data: {
         currency: 'usd',
-        unit_amount: Math.round(describe(item).price * 100),
+        unit_amount: Math.round(due(describe(item).price) * 100),
         product_data: { name: describe(item, zh).name, description: `${when(item, zh)} (ET)` },
       },
     })),
-    custom_text: { submit: { message: zh ? '拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。' : 'You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.' } },
+    custom_text: { submit: { message: site.booking.testPercent ? (zh ? '在线付款测试中，本次付款不构成正式预约。' : 'We’re testing online payment. This isn’t a confirmed booking.') : zh ? '拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。' : 'You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.' } },
     // Half an hour is the shortest Stripe allows; the extra minute covers slow clocks.
     expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
     success_url: `${origin}/paid/?session={CHECKOUT_SESSION_ID}${lang}`,
@@ -82,7 +82,7 @@ async function checkout(order, origin, env) {
     metadata: { order: number, ...Object.fromEntries(items.map((item, i) => [`item_${i + 1}`, JSON.stringify(item)])) },
     // What the studio sees in Stripe for each payment.
     payment_intent_data: {
-      description: `Order ${number}: ${Object.values(booked).join('; ')}`.slice(0, 900),
+      description: `${site.booking.testPercent ? 'TEST ' : ''}Order ${number}: ${Object.values(booked).join('; ')}`.slice(0, 900),
       receipt_email: who.email,
       metadata: { order: number, ...booked, ...who, ...days },
     },

@@ -7,7 +7,7 @@ const addDays = (day, n) => new Date(asDate(day).getTime() + n * 864e5).toISOStr
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date())
 
 const amount = (price) => Number(price.replace(/[^\d.]/g, ''))
-export const money = (n) => `$${n.toLocaleString('en-US')}`
+export const money = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`
 export const monthName = (month, zh) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(asDate(`${month}-01`))
 export const dayName = (day, zh, weekday = 'short') => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { weekday, month: zh ? 'long' : 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(asDate(day))
 export const weekdays = (zh) => Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { weekday: zh ? 'narrow' : 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + i))))
@@ -42,6 +42,9 @@ export function bookingRules(site) {
   }
   const total = (cart) => cart.reduce((sum, item) => sum + (describe(item)?.price ?? 0), 0)
 
+  // What the card is charged. While `testPercent` is set, only that share of the price.
+  const due = (price) => (rules.testPercent ? (price * rules.testPercent) / 100 : price)
+
   const isOpen = (day) => day >= firstDay() && day <= lastDay()
     && rules.openDays.includes(asDate(day).getUTCDay()) && !rules.closedDates.includes(day)
   const clashes = (day, start, hours, others) => others.some((o) => {
@@ -65,5 +68,5 @@ export function bookingRules(site) {
   }
   const when = (item, zh) => `${dayName(item.date, zh)}${zh ? ' ' : ', '}${hourName(item.start, zh)}–${hourName(item.start + describe(item).hours, zh)}`
 
-  return { firstDay, lastDay, describe, total, startTimes, hasFreeTime, isBookable, when }
+  return { firstDay, lastDay, describe, total, due, startTimes, hasFreeTime, isBookable, when }
 }
