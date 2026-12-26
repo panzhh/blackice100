@@ -266,7 +266,7 @@
     {
       "id": "pets",
       "name": "Pets",
-      "cover": "boxer-grin",
+      "cover": "garden-samoyed",
       "text": "Good dogs, aloof cats and everyone in between, at home where they’re comfortable.",
       "prices": [
         {
@@ -653,6 +653,13 @@
       "alt": "A smiling woman twirling in a long pink skirt among palm trees",
       "width": 2000,
       "height": 1875
+    },
+    {
+      "id": "garden-samoyed",
+      "title": "Garden Samoyed",
+      "alt": "A smiling white Samoyed in a blue bow tie lying on the grass beside pink hydrangeas",
+      "width": 1348,
+      "height": 1086
     },
     {
       "id": "boxer-grin",
