@@ -108,7 +108,7 @@
     {
       "id": "newborn-children",
       "name": "Newborns",
-      "cover": "little-one",
+      "cover": "sleepy-bear",
       "text": "We bring the props and lights to your home, so your little one can stay where it’s warm and familiar.",
       "prices": [
         {
@@ -505,11 +505,12 @@
       "credit": "Anne Edgar"
     },
     {
-      "id": "little-one",
-      "title": "Little one",
-      "alt": "A baby in a blue striped outfit lying on a soft blanket with hands clasped",
-      "width": 2000,
-      "height": 1331
+      "id": "sleepy-bear",
+      "title": "Sleepy bear",
+      "alt": "A newborn in a knitted bear hat asleep on a soft blanket beside a teddy bear",
+      "width": 1290,
+      "height": 1024,
+      "illustration": true
     },
     {
       "id": "palm-grove",
