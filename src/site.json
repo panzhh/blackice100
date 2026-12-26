@@ -164,40 +164,6 @@
       }
     },
     {
-      "id": "parties-families",
-      "name": "Parties and families",
-      "cover": "autumn-family",
-      "text": "Holiday parties and family portraits, and we come to you.",
-      "prices": [
-        {
-          "id": "session",
-          "price": "$499",
-          "covers": "Up to 1 hour",
-          "extra": "$300",
-          "hours": 1
-        }
-      ],
-      "includes": [
-        "Anywhere in DC, Maryland and Virginia",
-        "Outdoors in a park near you or around your neighborhood",
-        "Indoors at home is possible too. Please arrange it with us in advance"
-      ],
-      "zh": {
-        "name": "节日派对和家庭合影",
-        "text": "节日派对和家庭合影，上门服务。",
-        "prices": [
-          {
-            "covers": "不超过1小时"
-          }
-        ],
-        "includes": [
-          "服务范围：DC、马里兰州和弗吉尼亚州",
-          "在您家附近的公园或小区外景实拍",
-          "如需在家中室内拍摄，请提前沟通"
-        ]
-      }
-    },
-    {
       "id": "newborn-children",
       "name": "Newborns",
       "cover": "little-one",
@@ -260,6 +226,40 @@
           "仅限一人拍摄",
           "地点：室内、街景、公园、植物园等，以白宫为中心30英里之内",
           "请自行化妆，并自备服装和道具"
+        ]
+      }
+    },
+    {
+      "id": "parties-families",
+      "name": "Parties and families",
+      "cover": "autumn-family",
+      "text": "Holiday parties and family portraits, and we come to you.",
+      "prices": [
+        {
+          "id": "session",
+          "price": "$499",
+          "covers": "Up to 1 hour",
+          "extra": "$300",
+          "hours": 1
+        }
+      ],
+      "includes": [
+        "Anywhere in DC, Maryland and Virginia",
+        "Outdoors in a park near you or around your neighborhood",
+        "Indoors at home is possible too. Please arrange it with us in advance"
+      ],
+      "zh": {
+        "name": "节日派对和家庭合影",
+        "text": "节日派对和家庭合影，上门服务。",
+        "prices": [
+          {
+            "covers": "不超过1小时"
+          }
+        ],
+        "includes": [
+          "服务范围：DC、马里兰州和弗吉尼亚州",
+          "在您家附近的公园或小区外景实拍",
+          "如需在家中室内拍摄，请提前沟通"
         ]
       }
     },
