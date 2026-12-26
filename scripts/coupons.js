@@ -4,21 +4,19 @@
 //   node scripts/coupons.js list            every code, and the order that used it
 //   node scripts/coupons.js restore CODE    make a used code work again
 //   node scripts/coupons.js remove CODE     delete a code
-// Add --test at the end for the database used by the local preview.
+// The local preview has no coupon database, so codes can only be tried on the live website.
 import { execFileSync } from 'node:child_process'
 import { randomInt } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
-const args = process.argv.slice(2).filter((a) => a !== '--test')
-const test = process.argv.includes('--test')
 const stop = (why) => { console.error(why); process.exit(1) }
 function run(sql) {
-  const out = execFileSync('npx', ['--yes', 'wrangler', 'd1', 'execute', 'DB', '--remote', '--json', '--config', 'payments/wrangler.jsonc', `--env=${test ? 'test' : ''}`, '--command', sql],
+  const out = execFileSync('npx', ['--yes', 'wrangler', 'd1', 'execute', 'DB', '--remote', '--json', '--config', 'payments/wrangler.jsonc', '--env=', '--command', sql],
     { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', env: { ...process.env, WRANGLER_HIDE_BANNER: 'true', WRANGLER_SEND_METRICS: 'false' } })
   return JSON.parse(out)[0]
 }
 
-const [what, a, b] = args
+const [what, a, b] = process.argv.slice(2)
 if (what === 'add') {
   const count = Number(a)
   const [, dollars, percent] = /^(?:\$(\d+)|(\d+)%)$/.exec(b ?? '') ?? []
