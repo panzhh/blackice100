@@ -24,7 +24,7 @@
     "venmo": "",
     "paypal": "happyprogramming.us@gmail.com",
     "payUrl": "https://blackice100-payments.blackice100.workers.dev/",
-    "testPercent": 1,
+    "testPercent": 0,
     "testPayUrl": "https://blackice100-payments-test.blackice100.workers.dev/"
   },
   "services": [
