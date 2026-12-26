@@ -11,6 +11,7 @@ const words = {
     title: 'Services',
     intro: 'Pick a service, choose a time and send your request. You pay nothing now. Prices are in US dollars.',
     session: 'Session',
+    illustration: 'Illustration',
     extra: (price) => `Extra time ${price} an hour`,
     book: 'Book',
     ask: 'Ask about this',
@@ -23,6 +24,7 @@ const words = {
     title: '服务与价格',
     intro: '选择服务和时间，然后提交预约申请，现在无需付款。价格均为美元。',
     session: '报价',
+    illustration: '示意图',
     extra: (price) => `加时 ${price}/小时`,
     book: '预约',
     ask: '咨询',
@@ -50,7 +52,10 @@ export default function Services() {
       </div>
       {(zh ? site.services.map(inChinese) : site.services).map((s) => (
         <section key={s.id} id={s.id} className="service">
-          <Photo photo={byId(s.cover)} sizes="(max-width: 800px) 90vw, 45vw" />
+          <figure>
+            <Photo photo={byId(s.cover)} sizes="(max-width: 800px) 90vw, 45vw" />
+            {byId(s.cover).illustration && <figcaption>{t.illustration}</figcaption>}
+          </figure>
           <div>
             <h2>{s.name}</h2>
             <p>{s.text}</p>
