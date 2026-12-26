@@ -306,10 +306,6 @@
     {
       "id": "sport",
       "name": "Sport"
-    },
-    {
-      "id": "advertising",
-      "name": "Advertising"
     }
   ],
   "photos": [
@@ -346,14 +342,6 @@
       "height": 848
     },
     {
-      "id": "milk-and-pearl",
-      "series": "advertising",
-      "title": "Milk and pearl",
-      "alt": "A smiling woman above a splash of milk, for Yili",
-      "width": 916,
-      "height": 1400
-    },
-    {
       "id": "feathers-and-sky",
       "series": "fashion",
       "title": "Feathers and sky",
@@ -370,36 +358,12 @@
       "height": 848
     },
     {
-      "id": "who-else",
-      "series": "advertising",
-      "title": "Who else?",
-      "alt": "Two men in period costume with a bottle of green tea, for Wahaha",
-      "width": 740,
-      "height": 846
-    },
-    {
-      "id": "winter-jump",
-      "series": "advertising",
-      "title": "Winter jump",
-      "alt": "Four friends in winter coats jump hand in hand, for Li-Ning",
-      "width": 1240,
-      "height": 848
-    },
-    {
       "id": "red-glove",
       "series": "fashion",
       "title": "Red glove",
       "alt": "A model rests her chin on a long red glove",
       "width": 1240,
       "height": 848
-    },
-    {
-      "id": "fighting-spirit",
-      "series": "sport",
-      "title": "Fighting spirit",
-      "alt": "A boxer with wrapped fists in a spray of water, for Septwolves",
-      "width": 1400,
-      "height": 1049
     },
     {
       "id": "swing-over-the-sea",
@@ -410,28 +374,12 @@
       "height": 844
     },
     {
-      "id": "light-bulb-on-ice",
-      "series": "advertising",
-      "title": "Light bulb on ice",
-      "alt": "Figure skaters trace the outline of a light bulb, for GE",
-      "width": 1240,
-      "height": 848
-    },
-    {
       "id": "desert-archer",
       "series": "fashion",
       "title": "Desert archer",
       "alt": "A model dressed as an archer in the desert",
       "width": 1240,
       "height": 848
-    },
-    {
-      "id": "peaks",
-      "series": "sport",
-      "title": "Peaks",
-      "alt": "A runner strides over mountains and a sea of cloud, for Li-Ning",
-      "width": 1240,
-      "height": 589
     },
     {
       "id": "in-profile",
@@ -442,27 +390,11 @@
       "height": 1400
     },
     {
-      "id": "flash",
-      "series": "advertising",
-      "title": "Flash",
-      "alt": "A man holds up a flip phone with a bright flash, for Samsung",
-      "width": 617,
-      "height": 848
-    },
-    {
       "id": "through-the-net",
       "series": "fashion",
       "title": "Through the net",
       "alt": "A woman in a white cardigan looks through a football net",
       "width": 1240,
-      "height": 848
-    },
-    {
-      "id": "the-basics",
-      "series": "sport",
-      "title": "The basics",
-      "alt": "Shaquille O’Neal three times on one court, with a red ball, for Li-Ning",
-      "width": 962,
       "height": 848
     },
     {
@@ -474,27 +406,11 @@
       "height": 848
     },
     {
-      "id": "pure-water",
-      "series": "advertising",
-      "title": "Pure water",
-      "alt": "A young man in a white T-shirt holds out a bottle of water, for Wahaha",
-      "width": 1240,
-      "height": 848
-    },
-    {
       "id": "overpass-run",
       "series": "sport",
       "title": "Overpass run",
       "alt": "A runner leaps beside a highway overpass",
       "width": 1240,
-      "height": 848
-    },
-    {
-      "id": "curves",
-      "series": "advertising",
-      "title": "Curves",
-      "alt": "A woman with long hair holds up a small phone, for Samsung",
-      "width": 619,
       "height": 848
     },
     {
@@ -518,14 +434,6 @@
       "series": "portraits",
       "title": "Between the shadows",
       "alt": "Close-up of a young man’s face in warm light",
-      "width": 1240,
-      "height": 848
-    },
-    {
-      "id": "surf-day",
-      "series": "advertising",
-      "title": "Surf day",
-      "alt": "A woman on the beach with a surfer behind her, for Li-Ning",
       "width": 1240,
       "height": 848
     },
@@ -562,14 +470,6 @@
       "height": 1400
     },
     {
-      "id": "summit",
-      "series": "advertising",
-      "title": "Summit",
-      "alt": "Two climbers on a snowy ridge under dark clouds",
-      "width": 1400,
-      "height": 925
-    },
-    {
       "id": "race-team",
       "series": "fashion",
       "title": "Race team",
@@ -582,14 +482,6 @@
       "series": "sport",
       "title": "Taking the shot",
       "alt": "Shane Battier about to shoot a basketball, for Peak",
-      "width": 947,
-      "height": 1400
-    },
-    {
-      "id": "fresh-start",
-      "series": "advertising",
-      "title": "Fresh start",
-      "alt": "A woman touches her cheek inside a ring of water, for a body wash",
       "width": 947,
       "height": 1400
     },
@@ -608,14 +500,6 @@
       "alt": "A footballer kicks up a black ribbon, for Li-Ning",
       "width": 847,
       "height": 848
-    },
-    {
-      "id": "ripples-on-ice",
-      "series": "advertising",
-      "title": "Ripples on ice",
-      "alt": "Figure skaters leave ripples of water on the ice, for GE",
-      "width": 828,
-      "height": 562
     },
     {
       "id": "orchard-bride",
