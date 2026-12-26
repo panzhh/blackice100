@@ -50,7 +50,8 @@ export function bookingRules(site) {
   const due = (price) => (rules.testPercent ? (price * rules.testPercent) / 100 : price)
 
   // The same with a coupon ({ percent } or { amount }) taken off first, to the cent.
-  const toPay = (price, coupon) => Math.round(due(coupon?.percent ? price * (1 - coupon.percent / 100) : price - (coupon?.amount ?? 0)) * 100) / 100
+  // A test code ({ price }) replaces the price.
+  const toPay = (price, coupon) => coupon?.price ?? Math.round(due(coupon?.percent ? price * (1 - coupon.percent / 100) : price - (coupon?.amount ?? 0)) * 100) / 100
 
   const isOpen = (day) => day >= firstDay() && day <= lastDay()
     && rules.openDays.includes(asDate(day).getUTCDay()) && !rules.closedDates.includes(day)

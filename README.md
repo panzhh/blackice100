@@ -39,7 +39,7 @@ Visitors book on the Services page, review the cart at `/cart` and send a reques
 - `booked`: single times already booked, like `[{ "date": "2027-02-14", "start": 14.5, "hours": 2 }]` for 2:30 pm. Add each confirmed Zelle, Venmo or PayPal booking here; only card payments block their time automatically.
 - `emailOrders`: `true` emails Zelle, Venmo and PayPal orders to you when they are placed (check yourself that the money arrives); `false` opens the visitor's own email app with the order filled in
 - `zelle` (email or phone), `venmo` (business name without @), `paypal` (email or PayPal.me name): where customers send money. Empty ones are not offered.
-- `coupons`: `true` asks for a coupon code at checkout. Each code works once and is made with `node scripts/coupons.js add 5 '$50'` (see that file for listing and restoring codes). A Zelle, Venmo or PayPal order uses up its code when it is placed; restore the code if the money never arrives. A 100% code is for your own testing: it can be used again and again, and its orders are emailed as INTERNAL TESTING ONLY, with nothing paid or booked.
+- `coupons`: `true` asks for a coupon code at checkout. Each code works once and is made with `node scripts/coupons.js add 5 '$50'` (see that file for listing and restoring codes). A Zelle, Venmo or PayPal order uses up its code when it is placed; restore the code if the money never arrives. A `test` code is for your own testing: any order costs a real $0.50, the code can be used again and again, and its orders are emailed as INTERNAL TESTING ONLY with nothing booked.
 - `payUrl`: the address of the payment server, for cards
 - `testPercent`: while testing, ask for only this percentage of the price and say so at checkout; `0` charges the full price
 
