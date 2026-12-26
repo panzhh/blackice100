@@ -139,7 +139,7 @@
     {
       "id": "couples",
       "name": "Couples outdoors",
-      "cover": "winter-hug",
+      "cover": "park-walk",
       "text": "An outdoor photo session for the two of you.",
       "prices": [
         {
@@ -537,12 +537,11 @@
       "focus": "65% 50%"
     },
     {
-      "id": "winter-hug",
-      "title": "Winter hug",
-      "alt": "A smiling couple in winter coats hugging outdoors in the snow",
-      "width": 2000,
-      "height": 1333,
-      "credit": "freestocks.org"
+      "id": "park-walk",
+      "title": "Park walk",
+      "alt": "A couple in outdoor jackets walking side by side along a sunny, leafy path",
+      "width": 960,
+      "height": 730
     }
   ]
 }
