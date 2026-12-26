@@ -50,7 +50,7 @@ export function saveItem(item) {
 
 // Calendar file. Times are written in UTC so every calendar app shows the right moment.
 function utc(day, hour) {
-  const guess = new Date(`${day}T${String(hour).padStart(2, '0')}:00:00Z`)
+  const guess = new Date(Date.parse(`${day}T00:00:00Z`) + hour * 36e5)
   const local = new Date(`${guess.toLocaleString('sv-SE', { timeZone: ZONE }).replace(' ', 'T')}Z`)
   return new Date(2 * guess - local).toISOString().replace(/[-:]|\.\d+/g, '')
 }

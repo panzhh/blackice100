@@ -1,7 +1,7 @@
 // Booking rules with no browser code, shared by the website and the payment server (payments/).
 export const ZONE = 'America/New_York'
 
-// Dates are 'YYYY-MM-DD' and times are whole hours, always in Eastern Time.
+// Dates are 'YYYY-MM-DD' and times are hours, always in Eastern Time: 9.5 is 9:30 am.
 export const asDate = (day) => new Date(`${day}T12:00:00Z`)
 const addDays = (day, n) => new Date(asDate(day).getTime() + n * 864e5).toISOString().slice(0, 10)
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date())
@@ -11,7 +11,11 @@ export const money = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigit
 export const monthName = (month, zh) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(asDate(`${month}-01`))
 export const dayName = (day, zh, weekday = 'short') => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { weekday, month: zh ? 'long' : 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(asDate(day))
 export const weekdays = (zh) => Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', { weekday: zh ? 'narrow' : 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + i))))
-export const hourName = (h, zh) => (zh ? `${h}:00` : `${h % 12 || 12}:00 ${h < 12 ? 'am' : 'pm'}`)
+export const hourName = (time, zh) => {
+  const h = Math.floor(time)
+  const min = String(Math.round((time - h) * 60)).padStart(2, '0')
+  return zh ? `${h}:${min}` : `${h % 12 || 12}:${min} ${h < 12 ? 'am' : 'pm'}`
+}
 export const code = (length) => Array.from(crypto.getRandomValues(new Uint8Array(length)), (n) => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n % 31]).join('')
 
 export function bookingRules(site) {
@@ -52,10 +56,10 @@ export function bookingRules(site) {
     return length && o.date === day && start < o.start + length + rules.gapHours && o.start < start + hours + rules.gapHours
   })
 
-  // Start times that day, with `free: false` where another booking in the cart is too close.
+  // Start times that day, every half hour, with `free: false` where another booking in the cart is too close.
   function startTimes(day, hours, others) {
     if (!isOpen(day)) return []
-    return Array.from({ length: Math.max(0, openHours - hours + 1) }, (_, i) => rules.opens + i)
+    return Array.from({ length: Math.max(0, (openHours - hours) * 2 + 1) }, (_, i) => rules.opens + i / 2)
       .map((start) => ({ start, free: !clashes(day, start, hours, others) }))
   }
   const hasFreeTime = (day, hours, others) => startTimes(day, hours, others).some((s) => s.free)

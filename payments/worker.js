@@ -53,7 +53,7 @@ async function check(order, env) {
   const items = order.items.map((o, i) => ({ id: String(o?.id ?? i).slice(0, 20), service: o?.service, option: o?.option, date: o?.date, start: o?.start, extra: o?.extra ?? 0 }))
   for (const item of items) {
     const d = describe(item)
-    if (!d || !DAY.test(item.date) || !Number.isInteger(item.start) || !Number.isInteger(item.extra) || item.extra < 0 || item.extra > d.maxExtra) throw new Refused('cart')
+    if (!d || !DAY.test(item.date) || typeof item.start !== 'number' || !Number.isInteger(item.extra) || item.extra < 0 || item.extra > d.maxExtra) throw new Refused('cart')
   }
   if (new Set(items.map((o) => o.id)).size !== items.length) throw new Refused('cart')
   // The visitor must pay exactly what the page showed them.

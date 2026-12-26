@@ -33,10 +33,10 @@ Reusing an `--id` replaces that photo everywhere it appears.
 
 Visitors book on the Services page, review the cart at `/cart` and send a request at `/checkout`. Checkout offers each way to pay that is set up: Zelle, Venmo and PayPal payments are sent to you directly and you confirm each one yourself; cards go through Stripe (see Payments). With none set up, nothing is paid online. The rules are under `booking` in `src/site.json`:
 
-- `openDays` (0 is Sunday), `opens` and `closes` (whole hours, Eastern Time)
+- `openDays` (0 is Sunday), `opens` and `closes` (whole hours, Eastern Time); sessions can start every half hour
 - `noticeDays`, `daysAhead` and `gapHours` (travel time between two sessions in one cart)
 - `closedDates`: days you are away or already booked, like `["2027-02-14"]`
-- `booked`: single times already booked, like `[{ "date": "2027-02-14", "start": 14, "hours": 2 }]`. Add each confirmed Zelle, Venmo or PayPal booking here; only card payments block their time automatically.
+- `booked`: single times already booked, like `[{ "date": "2027-02-14", "start": 14.5, "hours": 2 }]` for 2:30 pm. Add each confirmed Zelle, Venmo or PayPal booking here; only card payments block their time automatically.
 - `emailOrders`: `true` emails Zelle, Venmo and PayPal orders to you when they are placed (check yourself that the money arrives); `false` opens the visitor's own email app with the order filled in
 - `zelle` (email or phone), `venmo` (business name without @), `paypal` (email or PayPal.me name): where customers send money. Empty ones are not offered.
 - `payUrl`: the address of the payment server, for cards
