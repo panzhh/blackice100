@@ -10,21 +10,22 @@
     "message": "I’ve been a professional photographer for more than thirty years. I’ve photographed campaigns for many brands, well-known actors and sports stars, and shot the main promotional images for the 2008 Olympic and Paralympic Games. With that experience and body of work behind me, I’ll be sure to show you at your most beautiful!",
     "quote": "Photography isn’t simply lights, cameras and props. It’s the thinking and the idea behind the picture.",
     "quoteBy": "Yan Ronghei, translated from Chinese",
-    "beliefTitle": "What he values",
-    "beliefs": [
+    "valuesTitle": "What we value",
+    "values": [
       {
         "name": "Craft",
-        "text": "He admires people who do one small thing well and aren’t distracted by the noise around them."
+        "text": "We put our care into one small thing at a time. Our editing is light, so you’ll still look like yourselves."
       },
       {
-        "name": "Openness",
-        "text": "He calls digital photography “democratic”, because a camera no longer depends on your job or your family’s money."
+        "name": "Patience",
+        "text": "Babies set the schedule. We feed, change and nap as needed."
       },
       {
         "name": "Enjoyment",
-        "text": "In his classes, taking pictures should be relaxed and happy, for the photographer and the model."
+        "text": "Taking pictures should be relaxed and happy. Games work better than “say cheese”, for grown-ups too."
       }
     ],
+    "contact": "Get in touch",
     "worksTitle": "Selected works",
     "worksNote": "Advertising campaigns by Yan Ronghei’s Black100 Vision Studio.",
     "portrait": "Yan Ronghei, in a black T-shirt, holds up a basketball shoe beside a seated athlete; both give a thumbs up",
@@ -42,21 +43,22 @@
     "message": "我从事职业摄影三十多年了，拍过众多品牌广告，著名演员和体育明星，做过2008年奥运会、残奥会主形象宣传图片拍摄，有着丰富经验和优秀作品，一定会呈现一个美丽的你！",
     "quote": "摄影不单纯是灯光、相机、道具，而是拍摄的思想与概念。",
     "quoteBy": "岩熔黑",
-    "beliefTitle": "他看重什么",
-    "beliefs": [
+    "valuesTitle": "我们看重什么",
+    "values": [
       {
         "name": "匠人气质",
-        "text": "他欣赏专心做好一件小事、不为周围的浮躁所动的人。"
+        "text": "专心做好每一件小事。后期只做轻微修饰，照片里的您依然是您自己。"
       },
       {
-        "name": "摄影的民主",
-        "text": "他把数码带来的变化称为“民主”：能不能拿起相机，不再取决于工作单位和家境。"
+        "name": "耐心",
+        "text": "拍摄时间跟着宝宝走，喂奶、换尿布、小睡都不着急。"
       },
       {
         "name": "享受拍摄",
-        "text": "在他的课程里，拍照应当轻松快乐，摄影师和模特都能乐在其中。"
+        "text": "拍照应当轻松快乐。玩游戏比喊“茄子”更管用，大人也一样。"
       }
     ],
+    "contact": "联系我们",
     "worksTitle": "代表作品",
     "worksNote": "岩熔黑组建的正黑视觉（Black100 Vision Studio）拍摄的广告作品。",
     "portrait": "岩熔黑身穿黑色T恤，手托篮球鞋，与坐着的运动员一起竖起大拇指",

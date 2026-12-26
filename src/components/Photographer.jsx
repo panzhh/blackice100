@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Shape from './Shape.jsx'
 import content from '../photographer.json'
 import works from '../works.json'
@@ -46,8 +47,9 @@ export default function Photographer() {
 
       <section className="values">
         <Shape type="flower" className="honey v1" />
-        <h2>{t.beliefTitle}</h2>
-        <ul>{t.beliefs.map((b) => <li key={b.name}><h3>{b.name}</h3><p>{b.text}</p></li>)}</ul>
+        <h2>{t.valuesTitle}</h2>
+        <ul>{t.values.map((v) => <li key={v.name}><h3>{v.name}</h3><p>{v.text}</p></li>)}</ul>
+        <Link className="button clay" to={`/contact${zh ? '?lang=zh' : ''}`}>{t.contact}</Link>
       </section>
     </article>
   )

@@ -21,20 +21,6 @@
     "formKey": "",
     "payUrl": ""
   },
-  "values": [
-    {
-      "name": "Patience",
-      "text": "Babies set the schedule. We feed, change and nap as needed."
-    },
-    {
-      "name": "Play",
-      "text": "Games work better than “say cheese”, for grown-ups too."
-    },
-    {
-      "name": "Honesty",
-      "text": "Light editing. You’ll still look like yourselves."
-    }
-  ],
   "services": [
     {
       "id": "parties-families",
