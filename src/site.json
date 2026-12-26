@@ -143,7 +143,9 @@
           "hours": 3
         }
       ],
-      "includes": [],
+      "includes": [
+        "Limited to two people"
+      ],
       "zh": {
         "name": "情侣照外景拍摄",
         "text": "为两个人安排的户外情侣照拍摄。",
@@ -152,7 +154,9 @@
             "covers": "3小时"
           }
         ],
-        "includes": []
+        "includes": [
+          "仅限两人拍摄"
+        ]
       }
     },
     {
