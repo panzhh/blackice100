@@ -6,7 +6,4 @@ These photographs are stand-ins released as CC0 or public domain. They are not t
 | --- | --- | --- | --- |
 | orchard-bride | chuttersnap | CC0 | https://commons.wikimedia.org/wiki/File:Bride_with_a_diverse_bouquet_(Unsplash).jpg |
 | on-the-steps | Anne Edgar | CC0 | https://commons.wikimedia.org/wiki/File:Newlyweds_legs_on_stairs_Cambridge_Mill_(Unsplash).jpg |
-| sunny-smile | Not stated | CC0 | https://www.rawpixel.com/image/8759407/baby-smiles-net-distribution |
-| boxer-grin | Anita Peeples | CC0 | https://commons.wikimedia.org/wiki/File:Ottawa_dog_(Unsplash).jpg |
-| best-seat | Alvin Balemesa | CC0 | https://commons.wikimedia.org/wiki/File:Family_at_Cottesloe_beach_(Unsplash).jpg |
 | winter-hug | freestocks.org | CC0 | https://commons.wikimedia.org/wiki/File:Hugging_in_the_winter_(Unsplash).jpg |

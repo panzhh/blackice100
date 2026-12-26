@@ -512,13 +512,6 @@
       "height": 1331
     },
     {
-      "id": "sunny-smile",
-      "title": "Sunny smile",
-      "alt": "A smiling baby in a yellow outfit held on a lap",
-      "width": 683,
-      "height": 1024
-    },
-    {
       "id": "palm-grove",
       "title": "Palm grove",
       "alt": "A smiling woman in a long pink skirt looking into the sun among palm trees and red flowers",
@@ -534,27 +527,11 @@
       "illustration": true
     },
     {
-      "id": "boxer-grin",
-      "title": "Good boy",
-      "alt": "A boxer dog with its tongue out in long grass",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Anita Peeples"
-    },
-    {
       "id": "autumn-family",
       "title": "Autumn family portrait",
       "alt": "A smiling family of four under golden autumn trees in front of the White House",
       "width": 1536,
       "height": 1024
-    },
-    {
-      "id": "best-seat",
-      "title": "Best seat",
-      "alt": "A family and their dog sitting together looking out at the beach",
-      "width": 1920,
-      "height": 1280,
-      "credit": "Alvin Balemesa"
     },
     {
       "id": "winter-hug",
