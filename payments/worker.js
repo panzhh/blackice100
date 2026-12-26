@@ -63,6 +63,7 @@ async function checkout(order, origin, env) {
     mode: 'payment',
     allowed_payment_method_types: ['card'],
     locale: zh ? 'zh' : 'en',
+    branding_settings: { display_name: site.name },
     customer_email: who.email,
     line_items: items.map((item) => ({
       quantity: 1,
