@@ -22,7 +22,7 @@
     "formKey": "",
     "zelle": "happyprogramming.us@gmail.com",
     "venmo": "",
-    "paypal": "",
+    "paypal": "happyprogramming.us@gmail.com",
     "payUrl": "https://blackice100-payments.blackice100.workers.dev/",
     "testPercent": 1,
     "testPayUrl": "https://blackice100-payments-test.blackice100.workers.dev/"

@@ -189,7 +189,9 @@ export default function Checkout() {
   const payBox = (step = '') => {
     const name = wayName(order.way, zh)
     const to = site.booking[order.way]
-    const link = { venmo: `https://venmo.com/u/${to}`, paypal: `https://paypal.me/${to}/${order.sum.toFixed(2)}USD` }[order.way]
+    // A PayPal.me name opens with the amount filled in; an email address has to be typed into PayPal's send page.
+    const paypal = to.includes('@') ? 'https://www.paypal.com/myaccount/transfer/homepage' : `https://paypal.me/${to}/${order.sum.toFixed(2)}USD`
+    const link = { venmo: `https://venmo.com/u/${to}`, paypal }[order.way]
     return (
       <section className="pay-to">
         <h2>{step}{t.step2(money(order.sum), name)}</h2>
