@@ -15,7 +15,7 @@ const words = {
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
     pay: (sum) => `Pay ${sum}`, paying: 'Opening secure payment…',
-    payNext: 'You’ll pay by card on Stripe’s secure page. If we can’t make your time, we’ll refund you in full.',
+    payNext: 'You’ll pay by card on Stripe’s secure page. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.',
     refused: {
       taken: 'Someone has just booked one of these times. Please edit your cart and choose another.',
       price: 'Our prices have just changed. Please refresh this page to see the new total.',
@@ -36,7 +36,7 @@ const words = {
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
     pay: (sum) => `支付 ${sum}`, paying: '正在打开安全付款页面…',
-    payNext: '您将在 Stripe 的安全页面使用银行卡付款。如果我们无法安排您选的时间，将全额退款。',
+    payNext: '您将在 Stripe 的安全页面使用银行卡付款。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。',
     refused: {
       taken: '您选的时间刚刚被别人预约了。请修改购物车，另选时间。',
       price: '我们的价格刚刚有更新，请刷新页面查看新的合计。',

@@ -7,14 +7,14 @@ import Lines from '../components/Lines.jsx'
 const words = {
   en: {
     switch: '中文', wait: 'Checking your payment…', thanks: 'Thank you! You’re booked.', number: 'Order number', total: 'Paid',
-    reply: (email) => `Your payment went through. We’ll write to ${email} about your session. If we can’t make your time, we’ll refund you in full.`,
+    reply: (email) => `Your payment went through. We’ll write to ${email} about your session. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.`,
     calendar: 'Add to calendar', home: 'Back to home',
     unpaid: 'Your payment isn’t finished', unpaidText: 'You haven’t been charged. Your cart is still here.', back: 'Back to checkout',
     unsure: 'We couldn’t load your confirmation', unsureText: `If you finished paying, your booking is safe and you don’t need to pay again. Please try again, or write to ${site.email}.`, retry: 'Try again',
   },
   zh: {
     switch: 'English', wait: '正在确认您的付款…', thanks: '谢谢！预约成功。', number: '订单号', total: '已付款',
-    reply: (email) => `付款已成功。我们会发邮件到 ${email} 与您沟通拍摄细节。如果我们无法安排您选的时间，将全额退款。`,
+    reply: (email) => `付款已成功。我们会发邮件到 ${email} 与您沟通拍摄细节。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。`,
     calendar: '添加到日历', home: '返回首页',
     unpaid: '付款尚未完成', unpaidText: '您还没有被扣款，购物车内容仍然保留。', back: '返回结算',
     unsure: '无法显示您的预约信息', unsureText: `如果您已完成付款，预约已经保存，无需再次付款。请重试，或发邮件至 ${site.email}。`, retry: '重试',

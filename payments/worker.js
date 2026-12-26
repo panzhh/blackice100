@@ -72,7 +72,7 @@ async function checkout(order, origin, env) {
         product_data: { name: describe(item, zh).name, description: `${when(item, zh)} (ET)` },
       },
     })),
-    custom_text: { submit: { message: zh ? '如果我们无法安排您选的时间，将全额退款。' : 'If we can’t make your time, we’ll refund you in full.' } },
+    custom_text: { submit: { message: zh ? '拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。' : 'You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.' } },
     // Half an hour is the shortest Stripe allows; the extra minute covers slow clocks.
     expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
     success_url: `${origin}/paid/?session={CHECKOUT_SESSION_ID}${lang}`,

@@ -10,14 +10,14 @@ const words = {
     switch: '中文', title: 'Your cart', empty: 'Your cart is empty.', browse: 'See services and prices',
     edit: 'Edit', remove: 'Remove', removed: (name) => `Removed: ${name}`, undo: 'Undo',
     old: 'This time is no longer available. Please edit it to choose another.', total: 'Total',
-    note: site.booking.payUrl ? 'You pay by card at checkout. If we can’t make your time, we’ll refund you in full.' : 'You pay nothing now. We confirm every time by email first.', another: 'Add another service', checkout: 'Checkout',
+    note: site.booking.payUrl ? 'You pay by card at checkout. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.' : 'You pay nothing now. We confirm every time by email first.', another: 'Add another service', checkout: 'Checkout',
     fix: 'Please fix the session marked above before checking out.',
   },
   zh: {
     switch: 'English', title: '购物车', empty: '购物车是空的。', browse: '查看服务与价格',
     edit: '修改', remove: '删除', removed: (name) => `已删除：${name}`, undo: '撤销',
     old: '这个时间已不可预约，请点击“修改”重新选择。', total: '合计',
-    note: site.booking.payUrl ? '结算时使用银行卡付款。如果我们无法安排您选的时间，将全额退款。' : '现在无需付款。我们会先通过邮件与您确认时间。', another: '继续添加服务', checkout: '去结算',
+    note: site.booking.payUrl ? '结算时使用银行卡付款。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。' : '现在无需付款。我们会先通过邮件与您确认时间。', another: '继续添加服务', checkout: '去结算',
     fix: '请先修改上面标出的拍摄时间，再去结算。',
   },
 }
