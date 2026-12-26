@@ -19,7 +19,7 @@
     "daysAhead": 365,
     "closedDates": [],
     "booked": [],
-    "emailOrders": false,
+    "emailOrders": true,
     "zelle": "happyprogramming.us@gmail.com",
     "venmo": "",
     "paypal": "happyprogramming.us@gmail.com",
