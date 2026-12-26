@@ -231,7 +231,7 @@
     {
       "id": "portraits",
       "name": "Personal portraits",
-      "cover": "caps-up",
+      "cover": "pink-skirt",
       "series": "portraits",
       "text": "Portraits of you, for a graduation, a milestone or no reason at all.",
       "prices": [
@@ -648,11 +648,11 @@
       "height": 1024
     },
     {
-      "id": "caps-up",
-      "title": "Caps up",
-      "alt": "Three graduates in blue gowns throwing their caps in the air",
-      "width": 681,
-      "height": 1024
+      "id": "pink-skirt",
+      "title": "Pink skirt",
+      "alt": "A smiling woman twirling in a long pink skirt among palm trees",
+      "width": 2000,
+      "height": 1875
     },
     {
       "id": "boxer-grin",
