@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import site from './site.js'
 import { ZONE, asDate, bookingRules, code } from './rules.js'
 
-export { code, dayName, hourName, money, monthName, weekdays } from './rules.js'
+export { code, dayName, hourName, money, monthName, phoneNumber, weekdays } from './rules.js'
 export const { firstDay, lastDay, describe, total, toPay, startTimes, hasFreeTime, isBookable, when } = bookingRules(site)
 
 // Weeks start on Sunday. Blank cells come first so that day 1 falls under its weekday.

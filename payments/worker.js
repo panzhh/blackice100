@@ -8,7 +8,7 @@
 // A test code sets a tiny price for the studio's own testing: it keeps working, and its orders book nothing.
 // It holds the Stripe and Resend keys and works out prices itself from the website's own site.json.
 // Paid bookings are remembered by Stripe: each payment carries `day_2027-02-14: "9-11"` for its hours.
-import { bookingRules, code, money } from '../src/rules.js'
+import { bookingRules, code, money, phoneNumber } from '../src/rules.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const WAYS = { zelle: 'Zelle', venmo: 'Venmo', paypal: 'PayPal' }
@@ -57,7 +57,7 @@ async function check(order, env) {
   const { describe, isBookable, total, toPay } = rules
 
   const text = (key, max) => (typeof order?.[key] === 'string' ? order[key].trim().slice(0, max) : '')
-  const who = { name: text('name', 200), phone: text('phone', 50), email: text('email', 200), address: text('address', 500), notes: text('notes', 500) }
+  const who = { name: text('name', 200), phone: phoneNumber(text('phone', 50)), email: text('email', 200), address: text('address', 500), notes: text('notes', 500) }
   if (!who.name || !who.phone || !who.address || !EMAIL.test(who.email)) throw new Refused('details')
   if (!Array.isArray(order.items) || !order.items.length || order.items.length > 10) throw new Refused('cart')
   const items = order.items.map((o, i) => ({ id: String(o?.id ?? i).slice(0, 20), service: o?.service, option: o?.option, date: o?.date, start: o?.start, extra: o?.extra ?? 0 }))
