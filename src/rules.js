@@ -18,12 +18,12 @@ export const hourName = (time, zh) => {
 }
 export const code = (length) => Array.from(crypto.getRandomValues(new Uint8Array(length)), (n) => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n % 31]).join('')
 
-// A tidy phone number, or '' if it can't be real. Numbers outside the US and Canada need + and the country code.
+// A tidy US phone number, or '' if it can't be one. (Canada shares the same kind of number, so those pass too.)
 export function phoneNumber(typed) {
   const text = typed.normalize('NFKC').trim()
   if (!/^\+?[\d\s().-]+$/.test(text)) return ''
   const digits = text.replace(/\D/g, '')
-  if (text.startsWith('+') && digits[0] !== '1') return /^[2-9]\d{7,14}$/.test(digits) && !/^(\d)\1+$/.test(digits) ? `+${digits}` : ''
+  if (text.startsWith('+') && digits[0] !== '1') return ''
   // Area code and exchange start with 2 to 9, and never end in 11 (like 911).
   const [, area, exchange, line] = /^1?([2-9]\d\d)([2-9]\d\d)(\d{4})$/.exec(digits) ?? []
   if (!area || area.endsWith('11') || exchange.endsWith('11') || /^(\d)\1+$/.test(area + exchange + line)) return ''
