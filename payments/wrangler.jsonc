@@ -7,7 +7,6 @@
   "vars": {
     "SITE": "https://blackice100.com/site.json",
     "ORIGINS": "https://blackice100.com http://localhost:5173"
-  },
-  // Set with: npx wrangler secret put STRIPE_KEY
-  "secrets": { "required": ["STRIPE_KEY"] }
+  }
+  // The Stripe key is a secret, set with: npx wrangler secret put STRIPE_KEY
 }
