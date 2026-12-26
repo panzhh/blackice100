@@ -138,7 +138,7 @@
     {
       "id": "couples",
       "name": "Couples outdoors",
-      "cover": "by-the-lake",
+      "cover": "winter-hug",
       "text": "An outdoor photo session for the two of you.",
       "prices": [
         {
@@ -686,11 +686,11 @@
       "credit": "Alvin Balemesa"
     },
     {
-      "id": "by-the-lake",
-      "title": "By the lake",
-      "alt": "A couple sitting close together beside a lake at sunset",
-      "width": 1920,
-      "height": 1280,
+      "id": "winter-hug",
+      "title": "Winter hug",
+      "alt": "A smiling couple in winter coats hugging outdoors in the snow",
+      "width": 2000,
+      "height": 1333,
       "credit": "freestocks.org"
     }
   ]
