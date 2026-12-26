@@ -53,7 +53,7 @@ export default function Services() {
       {(zh ? site.services.map(inChinese) : site.services).map((s) => (
         <section key={s.id} id={s.id} className="service">
           <figure>
-            <Photo photo={byId(s.cover)} sizes="(max-width: 800px) 90vw, 45vw" />
+            <Photo photo={byId(s.cover)} sizes="(max-width: 800px) 90vw, 45vw" style={{ objectPosition: byId(s.cover).focus }} />
             {byId(s.cover).illustration && <figcaption>{t.illustration}</figcaption>}
           </figure>
           <div>

@@ -73,7 +73,7 @@
     {
       "id": "portraits",
       "name": "Personal portraits",
-      "cover": "palm-grove",
+      "cover": "deep-in-thought",
       "text": "Portraits of you, for a graduation, a milestone or no reason at all.",
       "prices": [
         {
@@ -513,11 +513,12 @@
       "illustration": true
     },
     {
-      "id": "palm-grove",
-      "title": "Palm grove",
-      "alt": "A smiling woman in a long pink skirt looking into the sun among palm trees and red flowers",
-      "width": 2000,
-      "height": 1823
+      "id": "deep-in-thought",
+      "title": "Deep in thought",
+      "alt": "Black and white close-up of a young man looking into the light, his hand at his mouth",
+      "width": 1240,
+      "height": 848,
+      "focus": "75% 50%"
     },
     {
       "id": "garden-samoyed",
