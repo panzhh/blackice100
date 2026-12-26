@@ -2,7 +2,9 @@
 //   POST /            { items, total, name, phone, email, address, notes, zh } -> { url } of Stripe's payment page
 //   GET  /?session=ID -> { paid, number, email, total, items }
 //   POST /order       { ...the same, number, way } -> { sent }: a Zelle, Venmo or PayPal order, emailed to the studio
+//   POST /coupon      { code } -> { percent } or { amount }: what an unused coupon code takes off
 //   POST /stripe      Stripe calls this when a card payment is finished, so the studio is emailed
+// Orders may carry a `coupon` code. Codes live in the DB database and work once (see scripts/coupons.js).
 // It holds the Stripe and Resend keys and works out prices itself from the website's own site.json.
 // Paid bookings are remembered by Stripe: each payment carries `day_2027-02-14: "9-11"` for its hours.
 import { bookingRules, code, money } from '../src/rules.js'
@@ -23,12 +25,19 @@ export default {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { headers })
       if (request.method === 'GET') return reply(await receipt(new URL(request.url).searchParams.get('session') ?? '', env, ctx))
-      if (request.method === 'POST' && path === '/order') {
-        const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '' })
-        if (!success) return reply({ error: 'busy' }, 429)
-        return reply(await placeOrder(await request.json().catch(() => null), env))
+      if (request.method === 'POST') {
+        const body = await request.json().catch(() => null)
+        // Also stops anyone from guessing coupon codes.
+        if (path !== '/' || body?.coupon) {
+          const { success } = await env.LIMIT.limit({ key: `${path} ${request.headers.get('CF-Connecting-IP')}` })
+          if (!success) return reply({ error: 'busy' }, 429)
+        }
+        if (path === '/coupon') {
+          const { percent, amount } = await findCoupon(body?.code, env)
+          return reply(percent ? { percent } : { amount })
+        }
+        return reply(path === '/order' ? await placeOrder(body, env) : await checkout(body, origin, env))
       }
-      if (request.method === 'POST') return reply(await checkout(await request.json().catch(() => null), origin, env))
       return reply({ error: 'method' }, 405)
     } catch (e) {
       if (e instanceof Refused) return reply({ error: e.message }, 409)
@@ -44,7 +53,7 @@ async function check(order, env) {
   if (!res.ok) throw new Error(`site.json: ${res.status}`)
   const site = await res.json()
   const rules = bookingRules(site)
-  const { describe, due, isBookable, total } = rules
+  const { describe, isBookable, total, toPay } = rules
 
   const text = (key, max) => (typeof order?.[key] === 'string' ? order[key].trim().slice(0, max) : '')
   const who = { name: text('name', 200), phone: text('phone', 50), email: text('email', 200), address: text('address', 500), notes: text('notes', 500) }
@@ -56,16 +65,21 @@ async function check(order, env) {
     if (!d || !DAY.test(item.date) || typeof item.start !== 'number' || !Number.isInteger(item.extra) || item.extra < 0 || item.extra > d.maxExtra) throw new Refused('cart')
   }
   if (new Set(items.map((o) => o.id)).size !== items.length) throw new Refused('cart')
+  // A repeated Zelle, Venmo or PayPal order may use its own coupon again.
+  const coupon = order.coupon ? await findCoupon(order.coupon, env, order.way && order.number) : null
   // The visitor must pay exactly what the page showed them.
-  if (due(total(items)) !== order.total) throw new Refused('price')
+  const sum = toPay(total(items), coupon)
+  if (sum !== order.total) throw new Refused('price')
   if (!items.every((item) => isBookable(item, items))) throw new Refused('taken')
   const taken = await paidHours([...new Set(items.map((o) => o.date))], env)
   if (!items.every((item) => isBookable(item, [...items, ...taken]))) throw new Refused('taken')
-  return { site, who, items, rules }
+  const less = coupon && `Coupon ${coupon.code}: ${coupon.percent ? `${coupon.percent}%` : money(coupon.amount)} off ${money(total(items))}`
+  return { site, who, items, rules, coupon, sum, less }
 }
 
 async function checkout(order, origin, env) {
-  const { site, who, items, rules: { describe, due, when } } = await check(order, env)
+  const { site, who, items, rules: { describe, toPay, total, when }, coupon, sum, less } = await check(order, env)
+  if (coupon) await freeCoupon(coupon, env)
   const zh = order.zh === true
   const number = code(6)
   const days = {}
@@ -75,18 +89,21 @@ async function checkout(order, origin, env) {
   }
   const booked = Object.fromEntries(items.map((item, i) => [`booking_${i + 1}`, `${describe(item).name}, ${when(item)} (ET)`]))
   const lang = zh ? '&lang=zh' : ''
+  // Each booking carries its share of the coupon; the last one takes the odd cent.
+  const cents = items.map((item) => Math.round(sum * 100 * describe(item).price / total(items)))
+  cents[cents.length - 1] += Math.round(sum * 100) - cents.reduce((a, b) => a + b, 0)
   const session = await stripe('checkout/sessions', env, {
     mode: 'payment',
     allowed_payment_method_types: ['card'],
     locale: zh ? 'zh' : 'en',
     branding_settings: { display_name: site.name },
     customer_email: who.email,
-    line_items: items.map((item) => ({
+    line_items: items.map((item, i) => ({
       quantity: 1,
       price_data: {
         currency: 'usd',
-        unit_amount: Math.round(due(describe(item).price) * 100),
-        product_data: { name: describe(item, zh).name, description: `${when(item, zh)} (ET)` },
+        unit_amount: cents[i],
+        product_data: { name: describe(item, zh).name, description: `${when(item, zh)} (ET)${coupon ? (zh ? '，已使用优惠码' : ', coupon applied') : ''}` },
       },
     })),
     custom_text: { submit: { message: site.booking.testPercent ? (zh ? '在线付款测试中，本次付款不构成正式预约。' : 'We’re testing online payment. This isn’t a confirmed booking.') : zh ? '拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。' : 'You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.' } },
@@ -95,16 +112,41 @@ async function checkout(order, origin, env) {
     success_url: `${origin}/paid/?session={CHECKOUT_SESSION_ID}${lang}`,
     cancel_url: `${origin}/checkout/${zh ? '?lang=zh' : ''}`,
     client_reference_id: number,
-    metadata: { order: number, ...Object.fromEntries(items.map((item, i) => [`item_${i + 1}`, JSON.stringify(item)])) },
+    metadata: { order: number, ...(coupon && { coupon: coupon.code, saved: Math.round((toPay(total(items)) - sum) * 100) / 100 }), ...Object.fromEntries(items.map((item, i) => [`item_${i + 1}`, JSON.stringify(item)])) },
     // What the studio sees in Stripe for each payment.
     payment_intent_data: {
       description: `${site.booking.testPercent ? 'TEST ' : ''}Order ${number}: ${Object.values(booked).join('; ')}`.slice(0, 900),
       receipt_email: who.email,
-      metadata: { order: number, ...booked, ...who, ...days },
+      metadata: { order: number, ...booked, ...who, ...days, ...(less && { coupon: less }) },
     },
   })
+  if (coupon) {
+    const { meta } = await env.DB.prepare('UPDATE coupons SET session = ? WHERE code = ? AND used_by IS NULL AND session IS ?').bind(session.id, coupon.code, coupon.session).run()
+    // Someone else used the code in the same moment.
+    if (!meta.changes) {
+      await stripe(`checkout/sessions/${session.id}/expire`, env, {})
+      throw new Refused('coupon')
+    }
+  }
   return { url: session.url }
 }
+
+async function findCoupon(code, env, order) {
+  const row = /^\d{10}$/.test(code) && await env.DB.prepare('SELECT * FROM coupons WHERE code = ?').bind(String(code)).first()
+  if (!row || (row.used_by && row.used_by !== order)) throw new Refused('coupon')
+  return row
+}
+// A code can be on one unfinished Stripe page at a time: using it again closes the earlier page.
+async function freeCoupon({ code, session }, env) {
+  if (!session) return
+  const { status, metadata } = await stripe(`checkout/sessions/${session}`, env)
+  if (status === 'open') await stripe(`checkout/sessions/${session}/expire`, env, {})
+  if (status === 'complete') {
+    await useCoupon(code, metadata.order, env)
+    throw new Refused('coupon')
+  }
+}
+const useCoupon = (code, order, env) => env.DB.prepare('UPDATE coupons SET used_by = ?, used_at = ? WHERE code = ? AND used_by IS NULL').bind(order, new Date().toISOString().slice(0, 10), code).run()
 
 // Hours already paid for on these days. Refunded payments free their time again.
 async function paidHours(days, env) {
@@ -125,14 +167,23 @@ async function paidHours(days, env) {
 async function placeOrder(order, env) {
   const way = Object.hasOwn(WAYS, order?.way ?? '') && WAYS[order.way]
   if (!way || !/^[A-Z2-9]{6}$/.test(order.number)) throw new Refused('details')
-  const { site, who, items, rules: { describe, due, total, when } } = await check(order, env)
+  const { site, who, items, rules: { describe, when }, coupon, sum, less } = await check(order, env)
   if (!site.booking[order.way]) throw new Refused('details')
+  const fresh = coupon && !coupon.used_by
+  if (fresh) {
+    await freeCoupon(coupon, env)
+    if (!(await useCoupon(coupon.code, order.number, env)).meta.changes) throw new Refused('coupon')
+  }
   const test = site.booking.testPercent ? 'TEST ' : ''
   await sendEmail(env, {
-    subject: `${test}New order ${order.number}: ${way}, ${money(due(total(items)))}`,
+    subject: `${test}New order ${order.number}: ${way}, ${money(sum)}`,
     who,
-    lines: [`${test}Order ${order.number}`, `The customer was asked to send ${money(due(total(items)))} with ${way}, with ${order.number} in the note.`, `Check that the money arrived in ${way}, then email the customer to confirm.`, '',
-      ...items.map((item) => `• ${describe(item).name}, ${when(item)} (ET), ${money(describe(item).price)}`)],
+    lines: [`${test}Order ${order.number}`, `The customer was asked to send ${money(sum)} with ${way}, with ${order.number} in the note.`, `Check that the money arrived in ${way}, then email the customer to confirm.`, '',
+      ...items.map((item) => `• ${describe(item).name}, ${when(item)} (ET), ${money(describe(item).price)}`), ...(less ? [less] : [])],
+  }).catch(async (e) => {
+    // The order didn't go through, so the code must still work.
+    if (fresh) await env.DB.prepare('UPDATE coupons SET used_by = NULL, used_at = NULL WHERE code = ? AND used_by = ?').bind(coupon.code, order.number).run()
+    throw e
   })
   return { sent: true }
 }
@@ -163,7 +214,7 @@ async function tellStudio(s, env) {
     subject: `Paid by ${(who.name ?? who.email).replace(/\s+/g, ' ')}`,
     who,
     lines: [`${test}Order ${s.metadata.order}`, `${total} was paid by card. The payment is in Stripe.`, '',
-      ...Object.keys(m).filter((k) => k.startsWith('booking_')).sort().map((k) => `• ${m[k]}`)],
+      ...Object.keys(m).filter((k) => k.startsWith('booking_')).sort().map((k) => `• ${m[k]}`), ...(m.coupon ? [m.coupon] : [])],
   }, s.id)
 }
 
@@ -184,7 +235,7 @@ async function receipt(id, env, ctx) {
   const s = await stripe(`checkout/sessions/${id}`, env, null, { expand: ['payment_intent'] })
   if (s.payment_status !== 'paid') return { paid: false }
   // The customer's page doesn't wait for the email, and still works if it fails.
-  const told = tellStudio(s, env)
+  const told = Promise.all([s.metadata.coupon && useCoupon(s.metadata.coupon, s.metadata.order, env), tellStudio(s, env)])
   if (ctx) ctx.waitUntil(told.catch((e) => console.error(e)))
   else await told
   return {
@@ -192,6 +243,7 @@ async function receipt(id, env, ctx) {
     number: s.metadata.order,
     email: s.customer_details?.email ?? s.customer_email,
     total: s.amount_total / 100,
+    saved: Number(s.metadata.saved ?? 0),
     items: Object.keys(s.metadata).filter((k) => k.startsWith('item_')).map((k) => JSON.parse(s.metadata[k])),
   }
 }

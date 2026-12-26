@@ -49,6 +49,9 @@ export function bookingRules(site) {
   // What the customer pays now. While `testPercent` is set, only that share of the price.
   const due = (price) => (rules.testPercent ? (price * rules.testPercent) / 100 : price)
 
+  // The same with a coupon ({ percent } or { amount }) taken off first, to the cent.
+  const toPay = (price, coupon) => Math.round(due(coupon?.percent ? price * (1 - coupon.percent / 100) : price - (coupon?.amount ?? 0)) * 100) / 100
+
   const isOpen = (day) => day >= firstDay() && day <= lastDay()
     && rules.openDays.includes(asDate(day).getUTCDay()) && !rules.closedDates.includes(day)
   const clashes = (day, start, hours, others) => [...(rules.booked ?? []), ...others].some((o) => {
@@ -72,5 +75,5 @@ export function bookingRules(site) {
   }
   const when = (item, zh) => `${dayName(item.date, zh)}${zh ? ' ' : ', '}${hourName(item.start, zh)}–${hourName(item.start + describe(item).hours, zh)}`
 
-  return { firstDay, lastDay, describe, total, due, startTimes, hasFreeTime, isBookable, when }
+  return { firstDay, lastDay, describe, total, toPay, startTimes, hasFreeTime, isBookable, when }
 }

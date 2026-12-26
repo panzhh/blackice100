@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
 import site, { payWays, useLang, useTitle, wayName } from '../site.js'
-import { code, describe, due, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
+import { code, describe, isBookable, money, saveCalendar, setCart, total, toPay, useCart, when } from '../booking.js'
 import Lines from '../components/Lines.jsx'
 
-const { emailOrders, payUrl, testPercent } = site.booking
+const { coupons, emailOrders, payUrl, testPercent } = site.booking
 const words = {
   en: {
     switch: '中文', title: 'Checkout', details: 'Your details', name: 'Your name', phone: 'Phone', email: 'Email',
@@ -15,6 +15,12 @@ const words = {
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
     testing: (n) => `We’re testing online payment, so you pay only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
+    ask: 'Do you have a coupon code?', no: 'No', yes: 'Yes', coupon: '10-digit coupon code', apply: 'Apply', checking: 'Checking…', less: 'Coupon', toPay: 'To pay',
+    applied: (sum) => `Your coupon is applied. You now pay ${sum}.`,
+    couponErrors: {
+      format: 'Please enter the 10-digit code, or choose No.', coupon: 'This code isn’t right, or it has already been used.',
+      busy: 'Too many tries. Please wait a minute and try again.', other: 'We couldn’t check your code. Please try again.',
+    },
     how: 'How would you like to pay?', card: 'Credit or debit card',
     manualNext: (way) => `Next, we’ll show you where to send your ${way} payment. Your time is final once your payment arrives and we email you to confirm. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.`,
     oneStep: 'Last step: send your payment', twoSteps: 'Two steps left', step1: '1. Send us your order', step2: (sum, way) => `Pay ${sum} with ${way}`, both: 'I’ve done both',
@@ -43,6 +49,12 @@ const words = {
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
     testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
+    ask: '您有优惠码吗？', no: '没有', yes: '有', coupon: '10位数字优惠码', apply: '使用', checking: '正在检查…', less: '优惠', toPay: '应付',
+    applied: (sum) => `优惠码已生效，现在只需支付 ${sum}。`,
+    couponErrors: {
+      format: '请输入10位数字优惠码，或选择“没有”。', coupon: '优惠码不正确，或已被使用。',
+      busy: '尝试次数过多，请一分钟后再试。', other: '暂时无法检查优惠码，请重试。',
+    },
     how: '选择付款方式', card: '信用卡或借记卡',
     manualNext: (way) => `下一步会显示 ${way} 收款信息。我们收到付款并发邮件确认后，时间才算最终定下。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。`,
     oneStep: '最后一步：付款', twoSteps: '还差两步', step1: '1. 发送订单', step2: (sum, way) => `用 ${way} 支付 ${sum}`, both: '两步都已完成',
@@ -64,6 +76,7 @@ const words = {
     calendar: '添加到日历', requested: '待确认', home: '返回首页', subject: (n, name) => `预约申请 ${n}：${name}`,
   },
 }
+const off = (c) => (c.percent ? `${c.percent}%` : money(c.amount))
 const FIELDS = ['name', 'phone', 'email', 'address', 'notes']
 const valid = {
   name: (v) => v,
@@ -93,7 +106,10 @@ export default function Checkout() {
   const [copied, setCopied] = useState('')
   const [way, setWay] = useState(payWays.includes(typed.way) ? typed.way : payWays[0])
   const manual = way && way !== 'card'
-  const sum = due(total(cart))
+  const [hasCode, setHasCode] = useState(Boolean(typed.coupon))
+  const [coupon, setCoupon] = useState(null) // { code, percent or amount } once checked
+  const [couponState, setCouponState] = useState('') // checking, or what is wrong
+  const sum = toPay(total(cart), coupon)
   const form = useRef(null)
   const title = useRef(null)
   useTitle(t.title)
@@ -118,22 +134,39 @@ export default function Checkout() {
   // Show the confirmation first: an empty cart would otherwise send the visitor back to the cart page.
   const finish = (next) => { flushSync(() => setState(next)); setCart([]); typed = {}; try { sessionStorage.removeItem(DETAILS) } catch { /* Private mode. */ } }
 
+  const post = async (path, body) => {
+    const res = await fetch(payUrl + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) })
+    return res.json()
+  }
+  const badCoupon = (why) => {
+    setCoupon(null)
+    setCouponState(why)
+    form.current.elements.coupon?.focus()
+  }
+  const applyCoupon = async () => {
+    const digits = form.current.elements.coupon.value.replace(/\D/g, '')
+    if (digits.length !== 10) return badCoupon('format')
+    setCouponState('checking')
+    try {
+      const { error, ...off } = await post('coupon', { code: digits })
+      if (error) return badCoupon(t.couponErrors[error] ? error : 'other')
+      setCoupon({ code: digits, ...off })
+      setCouponState('')
+    } catch {
+      badCoupon('other')
+    }
+  }
   const pay = async (d) => {
     setState('sending')
     setRefused('')
     try {
-      const res = await fetch(payUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...d, items: cart, total: sum, zh }),
-        signal: AbortSignal.timeout(20000),
-      })
-      const { url, error } = await res.json()
+      const { url, error } = await post('', { ...d, items: cart, total: sum, coupon: coupon?.code, zh })
       if (url?.startsWith('https://checkout.stripe.com/')) {
         window.location.assign(url)
         return
       }
-      setRefused(t.refused[error] ? error : 'other')
+      if (error === 'coupon' || (coupon && error === 'busy')) badCoupon(error)
+      else setRefused(t.refused[error] ? error : 'other')
     } catch {
       setRefused('other')
     }
@@ -148,30 +181,32 @@ export default function Checkout() {
       form.current.elements[bad[0]].focus()
       return
     }
+    // The price changes, so show it before the visitor agrees to pay it.
+    if (hasCode && !coupon) return applyCoupon()
     if (way === 'card') return pay(d)
     const colon = zh ? '：' : ': '
     const text = [
       `${t.number}${colon}${number}`, '',
       ...cart.map((item) => `• ${describe(item, zh).name}\n  ${when(item, zh)} (ET)\n  ${money(describe(item).price)}`), '',
       `${t.total}${colon}${money(total(cart))}`,
+      ...(coupon ? [`${t.less}${colon}${coupon.code}, ${off(coupon)}`] : []),
       ...(manual ? [`${t.by}${colon}${wayName(way, zh)}, ${money(sum)}${testPercent ? ` (${t.test(testPercent)})` : ''}`] : []), '',
       ...['name', 'phone', 'email', 'address'].map((k) => `${t[k].replace('?', '')}${colon}${d[k]}`),
       ...(d.notes ? ['', d.notes] : []),
     ].join('\n')
-    const o = { ...d, items: cart, way: manual && way, sum, text, subject: t.subject(number, d.name) }
+    const o = { ...d, items: cart, way: manual && way, sum, saved: toPay(total(cart)) - sum, text, subject: t.subject(number, d.name) }
     setOrder(o)
     if (!emailOrders || !manual) return byEmail(o)
 
     setState('sending')
     setRefused('')
     try {
-      const res = await fetch(`${payUrl}order`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...d, items: cart, total: sum, way, number }),
-        signal: AbortSignal.timeout(20000),
-      })
-      const { sent, error } = await res.json()
+      const { sent, error } = await post('order', { ...d, items: cart, total: sum, coupon: coupon?.code, way, number })
+      if (error === 'coupon') {
+        badCoupon(error)
+        setState('form')
+        return
+      }
       if (t.refused[error]) {
         setRefused(error)
         setState('form')
@@ -231,6 +266,7 @@ export default function Checkout() {
         <p>{t.number}: <strong>{number}</strong></p>
         <Lines items={order.items} zh={zh} heading="h2" />
         <p className="total">{t.total} <strong>{money(total(order.items))}</strong></p>
+        {order.saved > 0 && <p>{t.less}: <strong>−{money(Math.round(order.saved * 100) / 100)}</strong></p>}
         {order.way && <p>{t.by}: <strong>{wayName(order.way, zh)}, {money(order.sum)}</strong></p>}
         <p>{t.address.replace('?', '')}: <strong>{order.address}</strong></p>
         <div className="finish">
@@ -281,6 +317,28 @@ export default function Checkout() {
         {field('email', { type: 'email', autoComplete: 'email' })}
         {field('address', { autoComplete: 'street-address', placeholder: t.addressHint })}
         {field('notes', { rows: 3, placeholder: t.notesHint }, 'textarea')}
+        {coupons && payUrl && (
+          <fieldset className="ways coupon">
+            <legend>{t.ask}</legend>
+            {[false, true].map((yes) => (
+              <label key={String(yes)}>
+                <input type="radio" name="hasCode" checked={hasCode === yes} onChange={() => { setHasCode(yes); setCoupon(null); setCouponState(''); if (!yes) keep('coupon', '') }} />
+                {yes ? t.yes : t.no}
+              </label>
+            ))}
+            {hasCode && (
+              <div className="code">
+                <input
+                  name="coupon" aria-label={t.coupon} placeholder={t.coupon} inputMode="numeric" autoComplete="off" maxLength={16} defaultValue={typed.coupon}
+                  aria-invalid={Boolean(t.couponErrors[couponState])} aria-describedby="coupon-status"
+                  onChange={(e) => { keep('coupon', e.target.value); setCoupon(null); setCouponState('') }}
+                />
+                <button type="button" className="button" disabled={couponState === 'checking' || Boolean(coupon)} onClick={applyCoupon}>{couponState === 'checking' ? t.checking : t.apply}</button>
+              </div>
+            )}
+            <p id="coupon-status" role="status" className={t.couponErrors[couponState] ? 'error' : undefined}>{coupon ? t.applied(money(sum)) : t.couponErrors[couponState]}</p>
+          </fieldset>
+        )}
         {payWays.length > 1 && (
           <fieldset className="ways">
             <legend>{t.how}</legend>
@@ -305,7 +363,13 @@ export default function Checkout() {
       <aside>
         <h2>{t.summary}</h2>
         <Lines items={cart} zh={zh} />
-        <p className="total">{t.total} <strong>{money(total(cart))}</strong></p>
+        {coupon ? (
+          <div className="sums">
+            <p>{t.total} <span>{money(total(cart))}</span></p>
+            <p>{t.less} <span>−{off(coupon)}</span></p>
+            <p className="total">{t.toPay} <strong>{money(sum)}</strong></p>
+          </div>
+        ) : <p className="total">{t.total} <strong>{money(total(cart))}</strong></p>}
         <Link to={`/cart${q}`}>{t.edit}</Link>
       </aside>
     </div>
