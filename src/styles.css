@@ -148,8 +148,8 @@ form > div { width: 100%; }
 label { display: block; margin-bottom: 6px; }
 input, select, textarea { display: block; width: 100%; min-height: 50px; padding: 11px 14px; border: 1px solid #857d8a; border-radius: 0; background: #fff; }
 ::placeholder { color: #6f6874; opacity: 1; }
-[aria-invalid='true'] { border: 2px solid var(--clay); }
-.error { color: #9c3d1c; margin-top: 4px; }
+[aria-invalid='true'] { border: 2px solid #b3261e; background: #fdecea; }
+.error { color: #b3261e; margin-top: 4px; }
 .draft { padding: 24px; background: var(--mint); }
 .draft pre { margin: 14px 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 

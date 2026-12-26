@@ -11,7 +11,7 @@ const words = {
     switch: '中文', title: 'Checkout', details: 'Your details', name: 'Your name', phone: 'Phone', email: 'Email',
     address: 'Where is the session?', addressHint: 'An address, or just the area for now', notes: 'Anything we should know? (optional)',
     notesHint: 'For example: ages, outfits, or different places for each session',
-    errors: { name: 'Please enter your name.', phone: 'Please enter a US phone number with 10 digits, like 202 555 0100.', email: 'Please enter an email address, like name@example.com.', address: 'Please tell us where the session is.' },
+    errors: { name: 'Please enter your name.', phone: 'Please enter a US phone number with 10 digits, like (202) 555-0100.', email: 'Please enter an email address, like name@example.com.', address: 'Please tell us where the session is.' },
     summary: 'Your order', edit: 'Edit cart', total: 'Total', place: 'Place order', sending: 'Sending…',
     next: 'You pay nothing now. We’ll email you to confirm the time and arrange payment.',
     testing: (n) => `We’re testing online payment, so you pay only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
@@ -46,7 +46,7 @@ const words = {
     switch: 'English', title: '结算', details: '您的信息', name: '您的姓名', phone: '电话', email: '邮箱',
     address: '拍摄地点', addressHint: '详细地址，或先写大概区域', notes: '还有什么需要我们知道？（选填）',
     notesHint: '例如：年龄、服装，或每次拍摄的不同地点',
-    errors: { name: '请填写您的姓名。', phone: '请填写10位数字的美国电话号码，例如 202 555 0100。', email: '请填写正确的邮箱，例如 name@example.com。', address: '请填写拍摄地点。' },
+    errors: { name: '请填写您的姓名。', phone: '请填写10位数字的美国电话号码，例如 (202) 555-0100。', email: '请填写正确的邮箱，例如 name@example.com。', address: '请填写拍摄地点。' },
     summary: '您的订单', edit: '修改购物车', total: '合计', place: '提交订单', sending: '正在提交…',
     next: '现在无需付款。我们会通过邮件与您确认时间并安排付款。',
     testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
@@ -77,6 +77,13 @@ const words = {
     thanksSent: '谢谢！', number: '订单号', reply: (email) => `我们会发邮件到 ${email} 与您确认。收到确认后，时间才算最终定下。`,
     calendar: '添加到日历', requested: '待确认', home: '返回首页', subject: (n, name) => `预约申请 ${n}：${name}`,
   },
+}
+// Shows a US number as (202) 555-0100 while it is typed. Anything else is left as it is, to be marked wrong.
+function formatPhone(text) {
+  if (/[^\d\s().+-]/.test(text) || /^\s*\+(?!1|$)/.test(text)) return text
+  const d = text.replace(/\D/g, '').replace(/^1(?=\d)/, '')
+  if (d.length < 4 || d.length > 10) return d.length > 10 ? text : text.startsWith('+') ? text : d
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}${d.length > 6 ? `-${d.slice(6)}` : ''}`
 }
 const FIELDS = ['name', 'phone', 'email', 'address', 'notes']
 const valid = {
@@ -297,6 +304,23 @@ export default function Checkout() {
   }
   if (!cart.length || !cart.every((item) => isBookable(item, cart))) return <Navigate replace to={`/cart${q}`} />
 
+  const mark = (name, bad) => setWrong((w) => (bad === w.includes(name) ? w : bad ? [...w, name] : w.filter((k) => k !== name)))
+  const typePhone = (e) => {
+    const { value, selectionStart } = e.target
+    // Leave the text alone while someone deletes or corrects the middle of it.
+    if (value.length > (typed.phone ?? '').length && selectionStart === value.length) e.target.value = formatPhone(value)
+    keep('phone', e.target.value)
+    // Red as soon as the number is complete but wrong; back to normal as soon as it is right.
+    if (phoneNumber(e.target.value)) mark('phone', false)
+    else if (e.target.value.replace(/\D/g, '').length >= 10) mark('phone', true)
+  }
+  const leavePhone = (e) => {
+    const value = e.target.value.trim()
+    if (!value) return
+    e.target.value = phoneNumber(value) || value
+    keep('phone', e.target.value)
+    mark('phone', !phoneNumber(value))
+  }
   const field = (name, props, Tag = 'input') => (
     <div>
       <label htmlFor={name}>{t[name]}</label>
@@ -317,7 +341,7 @@ export default function Checkout() {
       <form ref={form} onSubmit={submit} noValidate>
         <h2>{t.details}</h2>
         {field('name', { autoComplete: 'name' })}
-        {field('phone', { type: 'tel', autoComplete: 'tel' })}
+        {field('phone', { type: 'tel', autoComplete: 'tel', placeholder: '(202) 555-0100', onChange: typePhone, onBlur: leavePhone })}
         {field('email', { type: 'email', autoComplete: 'email' })}
         {field('address', { autoComplete: 'street-address', placeholder: t.addressHint })}
         {field('notes', { rows: 3, placeholder: t.notesHint }, 'textarea')}
