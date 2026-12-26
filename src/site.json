@@ -19,7 +19,7 @@
     "daysAhead": 365,
     "closedDates": [],
     "formKey": "",
-    "payUrl": "https://blackice100-payments.blackice100.workers.dev/",
+    "payUrl": "https://blackice100-payments-test.blackice100.workers.dev/",
     "testPayUrl": "https://blackice100-payments-test.blackice100.workers.dev/"
   },
   "services": [
