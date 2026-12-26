@@ -6,7 +6,6 @@ These photographs are stand-ins released as CC0 or public domain. They are not t
 | --- | --- | --- | --- |
 | orchard-bride | chuttersnap | CC0 | https://commons.wikimedia.org/wiki/File:Bride_with_a_diverse_bouquet_(Unsplash).jpg |
 | on-the-steps | Anne Edgar | CC0 | https://commons.wikimedia.org/wiki/File:Newlyweds_legs_on_stairs_Cambridge_Mill_(Unsplash).jpg |
-| swaddled | Mindy Olson P | CC0 | https://commons.wikimedia.org/wiki/File:Newborn_Baby_(Unsplash).jpg |
 | sunny-smile | Not stated | CC0 | https://www.rawpixel.com/image/8759407/baby-smiles-net-distribution |
 | caps-up | Not stated | CC0 | https://www.rawpixel.com/image/5919805/photo-image-public-domain-people-student |
 | boxer-grin | Anita Peeples | CC0 | https://commons.wikimedia.org/wiki/File:Ottawa_dog_(Unsplash).jpg |

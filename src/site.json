@@ -200,7 +200,7 @@
     {
       "id": "newborn-children",
       "name": "Newborns",
-      "cover": "swaddled",
+      "cover": "little-one",
       "text": "We bring the props and lights to your home, so your little one can stay where it’s warm and familiar.",
       "prices": [
         {
@@ -634,12 +634,11 @@
       "credit": "Anne Edgar"
     },
     {
-      "id": "swaddled",
-      "title": "Wide awake",
-      "alt": "A newborn wrapped in a knitted blanket looking at the camera",
-      "width": 1920,
-      "height": 1372,
-      "credit": "Mindy Olson P"
+      "id": "little-one",
+      "title": "Little one",
+      "alt": "A baby in a blue striped outfit lying on a soft blanket with hands clasped",
+      "width": 2000,
+      "height": 1331
     },
     {
       "id": "sunny-smile",
