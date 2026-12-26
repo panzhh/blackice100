@@ -8,12 +8,12 @@
     "SITE": "https://blackice100.com/site.json",
     "ORIGINS": "https://blackice100.com"
   },
-  // A copy with a Stripe test key, used by the local preview, and by the website while payUrl points to it: add --env test to any command.
+  // A copy with a Stripe test key, used only by the local preview: add --env test to any command.
   "env": {
     "test": {
       "vars": {
         "SITE": "https://blackice100.com/site.json",
-        "ORIGINS": "https://blackice100.com http://localhost:5173"
+        "ORIGINS": "http://localhost:5173"
       }
     }
   }
