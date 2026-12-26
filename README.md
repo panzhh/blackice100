@@ -37,7 +37,7 @@ Visitors book on the Services page, review the cart at `/cart` and send a reques
 - `noticeDays`, `daysAhead` and `gapHours` (travel time between two sessions in one cart)
 - `closedDates`: days you are away or already booked, like `["2027-02-14"]`
 - `booked`: single times already booked, like `[{ "date": "2027-02-14", "start": 14, "hours": 2 }]`. Add each confirmed Zelle, Venmo or PayPal booking here; only card payments block their time automatically.
-- `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically. While it is empty, checkout opens the visitor's own email app with the order filled in.
+- `formKey`: a Web3Forms access key (https://web3forms.com). With it, orders are emailed to you automatically: Zelle, Venmo and PayPal orders when they are placed (check yourself that the money arrives), card orders when the customer returns from paying. While it is empty, checkout opens the visitor's own email app with the order filled in.
 - `zelle` (email or phone), `venmo` (business name without @), `paypal` (email or PayPal.me name): where customers send money. Empty ones are not offered.
 - `payUrl`: the address of the payment server, for cards
 - `testPercent`: while testing, ask for only this percentage of the price and say so at checkout; `0` charges the full price

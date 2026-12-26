@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import site, { useLang, useTitle } from '../site.js'
-import { money, saveCalendar, setCart, useCart } from '../booking.js'
+import { describe, money, saveCalendar, setCart, useCart, when } from '../booking.js'
+import { DETAILS, sendOrder } from '../orderEmail.js'
 import Lines from '../components/Lines.jsx'
 
 const words = {
@@ -21,6 +22,31 @@ const words = {
     unpaid: '付款尚未完成', unpaidText: '您还没有被扣款，购物车内容仍然保留。', back: '返回结算',
     unsure: '无法显示您的预约信息', unsureText: `如果您已完成付款，预约已经保存，无需再次付款。请重试，或发邮件至 ${site.email}。`, retry: '重试',
   },
+}
+
+// Tells the studio about a card payment, once. The payment itself is always recorded in Stripe.
+const told = new Set()
+async function tellStudio(session, order) {
+  const flag = `blackice100-told-${session}`
+  if (!site.booking.formKey || told.has(session)) return
+  told.add(session)
+  let typed = {}
+  try {
+    if (localStorage.getItem(flag)) return
+    typed = JSON.parse(sessionStorage.getItem(DETAILS)) ?? {}
+  } catch { /* Private mode. */ }
+  const test = site.booking.testPercent ? 'TEST ' : ''
+  const text = [
+    `${test}Order ${order.number}: ${money(order.total)} paid by card`, '',
+    ...order.items.map((item) => `• ${describe(item)?.name}\n  ${when(item)} (ET)\n  ${money(describe(item)?.price ?? 0)}`), '',
+    `Email: ${order.email}`,
+    ...[['Name', 'name'], ['Phone', 'phone'], ['Where', 'address'], ['Notes', 'notes']].filter(([, k]) => typed[k]).map(([label, k]) => `${label}: ${typed[k]}`),
+    '', `The payment is in Stripe under order ${order.number}.`,
+  ].join('\n')
+  try {
+    await sendOrder({ subject: `${test}Paid by card: order ${order.number}`, name: typed.name || order.email, email: order.email, text })
+    localStorage.setItem(flag, '1')
+  } catch { told.delete(session) }
 }
 
 // Stripe sends the visitor here after paying.
@@ -44,6 +70,8 @@ export default function Paid() {
       .then((o) => { if (!stale) setOrder(o) })
     return () => { stale = true }
   }, [session, tries])
+
+  useEffect(() => { if (order?.paid) tellStudio(session, order) }, [order, session])
 
   // Only take out what was paid for: something new may have been added since.
   useEffect(() => {

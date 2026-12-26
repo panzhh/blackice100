@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router-dom'
 import site, { payWays, useLang, useTitle, wayName } from '../site.js'
 import { code, describe, due, isBookable, money, saveCalendar, setCart, total, useCart, when } from '../booking.js'
+import { DETAILS, sendOrder } from '../orderEmail.js'
 import Lines from '../components/Lines.jsx'
 
 const { formKey, payUrl, testPercent } = site.booking
@@ -17,7 +18,7 @@ const words = {
     testing: (n) => `We’re testing online payment, so you pay only ${n}% of the price. This isn’t a confirmed booking. To book a real session, write to ${site.email}.`,
     how: 'How would you like to pay?', card: 'Credit or debit card',
     manualNext: (way) => `Next, we’ll show you where to send your ${way} payment. Your time is final once your payment arrives and we email you to confirm. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.`,
-    twoSteps: 'Two steps left', step1: '1. Send us your order', step2: (sum, way) => `Pay ${sum} with ${way}`, both: 'I’ve done both',
+    oneStep: 'Last step: send your payment', twoSteps: 'Two steps left', step1: '1. Send us your order', step2: (sum, way) => `Pay ${sum} with ${way}`, both: 'I’ve done both',
     payTo: 'Send to', amount: 'Amount', note: 'Write in the note', open: (way) => `Open ${way}`, by: 'Paying with', test: (n) => `${n}% payment test`,
     paidReply: (email) => `Once your payment arrives, we’ll write to ${email} to confirm. Your time isn’t final until you hear from us.`,
     pay: (sum) => `Pay ${sum}`, paying: 'Opening secure payment…',
@@ -44,7 +45,7 @@ const words = {
     testing: (n) => `在线付款正在测试中，只会收取价格的 ${n}%，不构成正式预约。如需正式预约，请发邮件至 ${site.email}。`,
     how: '选择付款方式', card: '信用卡或借记卡',
     manualNext: (way) => `下一步会显示 ${way} 收款信息。我们收到付款并发邮件确认后，时间才算最终定下。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。`,
-    twoSteps: '还差两步', step1: '1. 发送订单', step2: (sum, way) => `用 ${way} 支付 ${sum}`, both: '两步都已完成',
+    oneStep: '最后一步：付款', twoSteps: '还差两步', step1: '1. 发送订单', step2: (sum, way) => `用 ${way} 支付 ${sum}`, both: '两步都已完成',
     payTo: '收款账户', amount: '金额', note: '付款备注请填写', open: (way) => `打开 ${way}`, by: '付款方式', test: (n) => `付款测试，仅收 ${n}%`,
     paidReply: (email) => `收到付款后，我们会发邮件到 ${email} 与您确认。收到确认后，时间才算最终定下。`,
     pay: (sum) => `支付 ${sum}`, paying: '正在打开安全付款页面…',
@@ -70,12 +71,11 @@ const valid = {
   address: (v) => v,
 }
 // Kept until the tab is closed, so going back to the cart or to Stripe and back doesn't lose what was typed.
-const KEPT = 'blackice100-details'
 let typed = {}
-try { typed = JSON.parse(sessionStorage.getItem(KEPT)) ?? {} } catch { /* Nothing saved. */ }
+try { typed = JSON.parse(sessionStorage.getItem(DETAILS)) ?? {} } catch { /* Nothing saved. */ }
 const keep = (name, value) => {
   typed[name] = value
-  try { sessionStorage.setItem(KEPT, JSON.stringify(typed)) } catch { /* Private mode: keep it in memory only. */ }
+  try { sessionStorage.setItem(DETAILS, JSON.stringify(typed)) } catch { /* Private mode: keep it in memory only. */ }
 }
 
 export default function Checkout() {
@@ -114,7 +114,7 @@ export default function Checkout() {
   }
   const byEmail = (o) => { setState('email'); openEmail(o) }
   // Show the confirmation first: an empty cart would otherwise send the visitor back to the cart page.
-  const finish = () => { flushSync(() => setState('done')); setCart([]); typed = {}; try { sessionStorage.removeItem(KEPT) } catch { /* Private mode. */ } }
+  const finish = () => { flushSync(() => setState('done')); setCart([]); typed = {}; try { sessionStorage.removeItem(DETAILS) } catch { /* Private mode. */ } }
 
   const pay = async (d) => {
     setState('sending')
@@ -162,13 +162,7 @@ export default function Checkout() {
 
     setState('sending')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: formKey, subject: o.subject, from_name: site.name, name: d.name, email: d.email, message: text }),
-        signal: AbortSignal.timeout(20000),
-      })
-      if (!res.ok || !(await res.json()).success) throw new Error('not accepted')
+      await sendOrder(o)
       finish()
     } catch {
       setState('failed')
@@ -206,7 +200,7 @@ export default function Checkout() {
   }
 
   if (state === 'done') {
-    return wrap(formKey ? t.thanks : t.thanksSent, (
+    return wrap(!formKey ? t.thanksSent : order.way ? t.oneStep : t.thanks, (
       <div className="done narrow">
         <p>{t.number}: <strong>{number}</strong></p>
         <p>{order.way ? (testPercent ? t.testing(testPercent) : t.paidReply(order.email)) : t.reply(order.email)}</p>
