@@ -248,7 +248,7 @@ input, select, textarea { display: block; width: 100%; min-height: 50px; padding
 @media (hover: none) { .grid span { opacity: 1; } }
 @media (hover: none) and (max-width: 640px) { .wall span { padding: 2px 8px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .motion { display: none; } }
-.testing { padding: 14px 18px; background: var(--honey); }
+.testing { overflow-wrap: anywhere; padding: 14px 18px; background: var(--honey); }
 .ways { width: 100%; margin: 0; padding: 0; border: 0; }
 .ways legend { padding: 0 0 10px; font: 400 26px/1.2 var(--display); }
 .ways label { display: flex; align-items: center; gap: 14px; min-height: 52px; margin: 0 0 -1px; padding: 10px 16px; border: 1px solid #857d8a; background: #fff; font: inherit; letter-spacing: 0; text-transform: none; cursor: pointer; }

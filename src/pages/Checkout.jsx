@@ -19,7 +19,8 @@ const words = {
     manualNext: (way) => `Next, we’ll show you where to send your ${way} payment. Your time is final once your payment arrives and we email you to confirm. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.`,
     oneStep: 'Last step: send your payment', twoSteps: 'Two steps left', step1: '1. Send us your order', step2: (sum, way) => `Pay ${sum} with ${way}`, both: 'I’ve done both',
     payTo: 'Send to', amount: 'Amount', note: 'Write in the note', open: (way) => `Open ${way}`, by: 'Paying with', test: (n) => `${n}% payment test`,
-    paidReply: (email) => `Once your payment arrives, we’ll write to ${email} to confirm. Your time isn’t final until you hear from us.`,
+    placed: 'We have your order. Please send your payment now to complete it.', paidIt: 'I’ve sent the payment',
+    thanksPaid: 'Thank you for your payment!', soon: (email) => `We’ll check that your payment has arrived, and someone from our team will write to ${email} shortly to help you. Your time is final once we confirm it.`,
     pay: (sum) => `Pay ${sum}`, paying: 'Opening secure payment…',
     payNext: 'You’ll pay by card on Stripe’s secure page. You can cancel for a full refund up to 7 days before your session. If we can’t make your time, we’ll also refund you in full.',
     refused: {
@@ -46,7 +47,8 @@ const words = {
     manualNext: (way) => `下一步会显示 ${way} 收款信息。我们收到付款并发邮件确认后，时间才算最终定下。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。`,
     oneStep: '最后一步：付款', twoSteps: '还差两步', step1: '1. 发送订单', step2: (sum, way) => `用 ${way} 支付 ${sum}`, both: '两步都已完成',
     payTo: '收款账户', amount: '金额', note: '付款备注请填写', open: (way) => `打开 ${way}`, by: '付款方式', test: (n) => `付款测试，仅收 ${n}%`,
-    paidReply: (email) => `收到付款后，我们会发邮件到 ${email} 与您确认。收到确认后，时间才算最终定下。`,
+    placed: '我们已收到您的订单，请现在付款以完成预约。', paidIt: '我已付款',
+    thanksPaid: '感谢您的付款！', soon: (email) => `我们会核实付款是否到账，工作人员很快会发邮件到 ${email} 为您服务。收到我们的确认后，时间才算最终定下。`,
     pay: (sum) => `支付 ${sum}`, paying: '正在打开安全付款页面…',
     payNext: '您将在 Stripe 的安全页面使用银行卡付款。拍摄前7天及更早取消，可全额退款。如果我们无法安排您选的时间，也将全额退款。',
     refused: {
@@ -85,7 +87,7 @@ export default function Checkout() {
   const cart = useCart()
   const [number] = useState(() => code(6))
   const [wrong, setWrong] = useState([])
-  const [state, setState] = useState('form') // form, sending, failed, email, done
+  const [state, setState] = useState('form') // form, sending, failed, email, topay, done
   const [refused, setRefused] = useState('')
   const [order, setOrder] = useState(null)
   const [copied, setCopied] = useState('')
@@ -96,7 +98,7 @@ export default function Checkout() {
   const title = useRef(null)
   useTitle(t.title)
   useEffect(() => {
-    if (state === 'email' || state === 'done') {
+    if (['email', 'topay', 'done'].includes(state)) {
       window.scrollTo(0, 0)
       title.current.focus({ preventScroll: true })
     }
@@ -114,7 +116,7 @@ export default function Checkout() {
   }
   const byEmail = (o) => { setState('email'); openEmail(o) }
   // Show the confirmation first: an empty cart would otherwise send the visitor back to the cart page.
-  const finish = () => { flushSync(() => setState('done')); setCart([]); typed = {}; try { sessionStorage.removeItem(DETAILS) } catch { /* Private mode. */ } }
+  const finish = (next) => { flushSync(() => setState(next)); setCart([]); typed = {}; try { sessionStorage.removeItem(DETAILS) } catch { /* Private mode. */ } }
 
   const pay = async (d) => {
     setState('sending')
@@ -176,7 +178,7 @@ export default function Checkout() {
         return
       }
       if (!sent) throw new Error('not sent')
-      finish()
+      finish('topay')
     } catch {
       setState('failed')
     }
@@ -212,14 +214,25 @@ export default function Checkout() {
     )
   }
 
-  if (state === 'done') {
-    return wrap(emailOrders && order.way ? t.oneStep : t.thanksSent, (
+  if (state === 'topay') {
+    return wrap(t.oneStep, (
       <div className="done narrow">
+        <p>{t.placed}</p>
+        {payBox()}
+        <div className="finish"><button className="button clay" onClick={() => setState('done')}>{t.paidIt}</button></div>
+      </div>
+    ))
+  }
+  if (state === 'done') {
+    return wrap(order.way ? t.thanksPaid : t.thanksSent, (
+      <div className="done narrow">
+        <p>{order.way ? t.soon(order.email) : t.reply(order.email)}</p>
+        {order.way && testPercent > 0 && <p className="testing">{t.testing(testPercent)}</p>}
         <p>{t.number}: <strong>{number}</strong></p>
-        <p>{order.way ? (testPercent ? t.testing(testPercent) : t.paidReply(order.email)) : t.reply(order.email)}</p>
-        {order.way && payBox()}
         <Lines items={order.items} zh={zh} heading="h2" />
         <p className="total">{t.total} <strong>{money(total(order.items))}</strong></p>
+        {order.way && <p>{t.by}: <strong>{wayName(order.way, zh)}, {money(order.sum)}</strong></p>}
+        <p>{t.address.replace('?', '')}: <strong>{order.address}</strong></p>
         <div className="finish">
           <Link className="arrow" to={`/${q}`}>{t.home}</Link>
           <button className="button" onClick={addToCalendar}>{t.calendar}</button>
@@ -238,7 +251,7 @@ export default function Checkout() {
           <button className="text" onClick={copy}>{t.copy}</button> <span role="status">{t[copied]}</span>
         </p>
         {order.way && payBox('2. ')}
-        <div className="finish"><button className="button clay" onClick={finish}>{order.way ? t.both : t.sent}</button></div>
+        <div className="finish"><button className="button clay" onClick={() => finish('done')}>{order.way ? t.both : t.sent}</button></div>
       </div>
     ))
   }
