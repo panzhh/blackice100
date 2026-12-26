@@ -18,12 +18,12 @@ To look at the built site without Node.js: `python3 -m http.server 8000 -d dist`
 
 ## Change the content
 
-Services and prices, gallery categories (`series`), email, social links and the photo list are in `src/site.json`. Each service has its Chinese wording under `zh`; prices are shared by both languages. Social links look like `{"name": "Instagram", "url": "https://..."}`. The photographer introduction on the home page (English and Chinese) is in `src/photographer.json`; the rest of that page is in `src/pages/Home.jsx`. Colours and fonts are at the top of `src/styles.css`.
+Services and prices, email, social links and the photo list are in `src/site.json`. Each service has its Chinese wording under `zh`; prices are shared by both languages. Social links look like `{"name": "Instagram", "url": "https://..."}`. The photographer introduction on the home page (English and Chinese) is in `src/photographer.json`; the rest of that page is in `src/pages/Home.jsx`. Colours and fonts are at the top of `src/styles.css`.
 
-Add a photo (it is resized and its metadata removed):
+Add a photo to the gallery (it is resized and its metadata removed):
 
 ```sh
-npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance --series portraits \
+npm run add-photo -- ~/shoot/IMG_1.jpg --id first-dance \
   --title "First dance" --alt "A couple dancing under string lights"
 ```
 

@@ -72,7 +72,7 @@ export default function Services() {
             {s.includes.length > 0 && <ul>{s.includes.map((x) => <li key={x}>{x}</li>)}</ul>}
             <p className="actions">
               <Link className="arrow" to={`/contact?kind=${s.id}${zh ? '&lang=zh' : ''}`} aria-label={t.askName(s.name)}>{t.ask}</Link>
-              {s.series && <Link className="arrow" to={`/gallery?series=${s.series}`} aria-label={t.seeName(s.name)}>{t.see}</Link>}
+              {s.gallery && <Link className="arrow" to="/gallery" aria-label={t.seeName(s.name)}>{t.see}</Link>}
             </p>
           </div>
         </section>

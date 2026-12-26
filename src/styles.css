@@ -68,10 +68,7 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 /* Gallery */
 .page { position: relative; padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(56px, 8vw, 110px); background: var(--cream); }
 .page h1 { text-align: center; }
-.filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 36px; }
-.filter a { padding: 9px 14px; text-decoration: none; }
-.filter a:hover { background: var(--blush); }
-.filter a[aria-current] { background: var(--olive); color: #fff; }
+.gallery h1 { margin-bottom: 36px; }
 .grid { display: flex; flex-wrap: wrap; gap: 14px; }
 /* The cap stops a photo left alone on the last row from filling it. */
 .grid li { --base: calc(var(--ratio) * max(180px, 18vw)); flex: var(--ratio) 1 var(--base); max-width: calc(var(--base) * 1.7); }

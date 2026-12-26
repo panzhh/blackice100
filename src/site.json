@@ -73,7 +73,6 @@
       "id": "portraits",
       "name": "Personal portraits",
       "cover": "palm-grove",
-      "series": "portraits",
       "text": "Portraits of you, for a graduation, a milestone or no reason at all.",
       "prices": [
         {
@@ -102,7 +101,8 @@
           "地点：室内、街景、公园、植物园等，以白宫为中心30英里之内",
           "请自行化妆，并自备服装和道具"
         ]
-      }
+      },
+      "gallery": true
     },
     {
       "id": "newborn-children",
@@ -294,24 +294,10 @@
       }
     }
   ],
-  "series": [
-    {
-      "id": "portraits",
-      "name": "Portraits"
-    },
-    {
-      "id": "fashion",
-      "name": "Fashion"
-    },
-    {
-      "id": "sport",
-      "name": "Sport"
-    }
-  ],
   "photos": [
     {
       "id": "silver-spheres",
-      "series": "fashion",
+      "gallery": true,
       "title": "Silver spheres",
       "alt": "A model in a denim skirt holds up a silver ball on a frozen lake",
       "width": 1240,
@@ -319,7 +305,7 @@
     },
     {
       "id": "four-rings",
-      "series": "sport",
+      "gallery": true,
       "title": "Four rings",
       "alt": "A basketball player shows a fist with four championship rings, for Li-Ning",
       "width": 616,
@@ -327,7 +313,7 @@
     },
     {
       "id": "black-lace",
-      "series": "portraits",
+      "gallery": true,
       "title": "Black lace",
       "alt": "A woman with short hair in a black lace top among trees",
       "width": 1240,
@@ -335,7 +321,7 @@
     },
     {
       "id": "palace-handstand",
-      "series": "sport",
+      "gallery": true,
       "title": "Palace handstand",
       "alt": "A street basketball player balances on one hand beside a red palace wall",
       "width": 1240,
@@ -343,7 +329,7 @@
     },
     {
       "id": "feathers-and-sky",
-      "series": "fashion",
+      "gallery": true,
       "title": "Feathers and sky",
       "alt": "Two models in feathered evening gowns under a dramatic sky",
       "width": 1240,
@@ -351,7 +337,7 @@
     },
     {
       "id": "arms-crossed",
-      "series": "portraits",
+      "gallery": true,
       "title": "Arms crossed",
       "alt": "A tall basketball player stands with his arms crossed",
       "width": 1240,
@@ -359,7 +345,7 @@
     },
     {
       "id": "red-glove",
-      "series": "fashion",
+      "gallery": true,
       "title": "Red glove",
       "alt": "A model rests her chin on a long red glove",
       "width": 1240,
@@ -367,7 +353,7 @@
     },
     {
       "id": "swing-over-the-sea",
-      "series": "portraits",
+      "gallery": true,
       "title": "Swing over the sea",
       "alt": "A woman in a yellow dress on a swing above a turquoise sea",
       "width": 956,
@@ -375,7 +361,7 @@
     },
     {
       "id": "desert-archer",
-      "series": "fashion",
+      "gallery": true,
       "title": "Desert archer",
       "alt": "A model dressed as an archer in the desert",
       "width": 1240,
@@ -383,7 +369,7 @@
     },
     {
       "id": "in-profile",
-      "series": "portraits",
+      "gallery": true,
       "title": "In profile",
       "alt": "Black and white portrait of a man in a dark suit, looking away",
       "width": 911,
@@ -391,7 +377,7 @@
     },
     {
       "id": "through-the-net",
-      "series": "fashion",
+      "gallery": true,
       "title": "Through the net",
       "alt": "A woman in a white cardigan looks through a football net",
       "width": 1240,
@@ -399,7 +385,7 @@
     },
     {
       "id": "city-lights",
-      "series": "portraits",
+      "gallery": true,
       "title": "City lights",
       "alt": "A man in a checked coat at night with city lights behind him",
       "width": 1240,
@@ -407,7 +393,7 @@
     },
     {
       "id": "overpass-run",
-      "series": "sport",
+      "gallery": true,
       "title": "Overpass run",
       "alt": "A runner leaps beside a highway overpass",
       "width": 1240,
@@ -415,7 +401,7 @@
     },
     {
       "id": "on-fur",
-      "series": "fashion",
+      "gallery": true,
       "title": "On fur",
       "alt": "A model in a satin dress and heeled boots lies on a fur rug",
       "width": 1236,
@@ -423,7 +409,7 @@
     },
     {
       "id": "believe-in-yourself",
-      "series": "sport",
+      "gallery": true,
       "title": "Believe in yourself",
       "alt": "Shane Battier passes a basketball in front of a brick wall, for Peak",
       "width": 772,
@@ -431,7 +417,7 @@
     },
     {
       "id": "between-the-shadows",
-      "series": "portraits",
+      "gallery": true,
       "title": "Between the shadows",
       "alt": "Close-up of a young man’s face in warm light",
       "width": 1240,
@@ -439,7 +425,7 @@
     },
     {
       "id": "tangled",
-      "series": "fashion",
+      "gallery": true,
       "title": "Tangled",
       "alt": "A model with big curly hair, in black and white with a pink scarf",
       "width": 1240,
@@ -447,7 +433,7 @@
     },
     {
       "id": "my-time",
-      "series": "sport",
+      "gallery": true,
       "title": "My time",
       "alt": "One basketball player appears eight times in a row, for Voit",
       "width": 1400,
@@ -455,7 +441,7 @@
     },
     {
       "id": "dragon-jacket",
-      "series": "portraits",
+      "gallery": true,
       "title": "Dragon jacket",
       "alt": "A smiling man in a brown Chinese jacket holds up two small bottles",
       "width": 819,
@@ -463,7 +449,7 @@
     },
     {
       "id": "ice-cream",
-      "series": "portraits",
+      "gallery": true,
       "title": "Ice cream",
       "alt": "A woman in a silver dress holds out an ice cream cone",
       "width": 1043,
@@ -471,7 +457,7 @@
     },
     {
       "id": "race-team",
-      "series": "fashion",
+      "gallery": true,
       "title": "Race team",
       "alt": "Seven models in racing jackets with two red cars",
       "width": 1072,
@@ -479,7 +465,7 @@
     },
     {
       "id": "taking-the-shot",
-      "series": "sport",
+      "gallery": true,
       "title": "Taking the shot",
       "alt": "Shane Battier about to shoot a basketball, for Peak",
       "width": 947,
@@ -487,7 +473,7 @@
     },
     {
       "id": "under-the-lights",
-      "series": "sport",
+      "gallery": true,
       "title": "Under the lights",
       "alt": "A basketball player in red holds a ball in the dark, for Li-Ning",
       "width": 871,
@@ -495,7 +481,7 @@
     },
     {
       "id": "black-ribbon",
-      "series": "sport",
+      "gallery": true,
       "title": "Black ribbon",
       "alt": "A footballer kicks up a black ribbon, for Li-Ning",
       "width": 847,
