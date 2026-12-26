@@ -6,7 +6,16 @@
   "observability": { "enabled": true },
   "vars": {
     "SITE": "https://blackice100.com/site.json",
-    "ORIGINS": "https://blackice100.com http://localhost:5173"
+    "ORIGINS": "https://blackice100.com"
+  },
+  // A copy with a Stripe test key, used only by the local preview: add --env test to any command.
+  "env": {
+    "test": {
+      "vars": {
+        "SITE": "https://blackice100.com/site.json",
+        "ORIGINS": "http://localhost:5173"
+      }
+    }
   }
   // The Stripe key is a secret, set with: npx wrangler secret put STRIPE_KEY
 }

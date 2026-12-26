@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import site from './site.json'
 
+// The local preview (npm run dev) must never take real money.
+if (import.meta.env.DEV) site.booking.payUrl = site.booking.testPayUrl
+
 export default site
 export const byId = (id) => site.photos.find((p) => p.id === id)
 

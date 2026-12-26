@@ -63,4 +63,8 @@ npx wrangler deploy
 npx wrangler secret put STRIPE_KEY
 ```
 
-Use a restricted Stripe key that can write Checkout Sessions and read PaymentIntents and Charges. Never put the key in this repository. Then set `payUrl` to the Worker's address. Price changes need no new deploy; changes to `payments/` or `src/rules.js` do.
+Use a restricted Stripe key that can write Checkout Sessions and read PaymentIntents and Charges. Never put the key in this repository. Then set `payUrl` to the Worker's address.
+
+The local preview uses a second Worker with a Stripe test key, at `testPayUrl`, so it never takes real money. Add `--env test` to the commands above to change it.
+
+Price changes need no new deploy; changes to `payments/` or `src/rules.js` do.
