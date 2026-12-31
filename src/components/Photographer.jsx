@@ -27,6 +27,7 @@ export default function Photographer() {
       </section>
 
       <section className="works">
+        <img className="studio" src="/works/black100-logo.webp" alt={t.logo} width="444" height="880" loading="lazy" />
         <h2><mark>{t.worksTitle}</mark></h2>
         <p className="works-note">{t.worksNote}</p>
         <button className="lang motion" onClick={() => setPaused(!paused)}>{paused ? t.play : t.pause}</button>
