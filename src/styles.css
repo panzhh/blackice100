@@ -119,7 +119,7 @@ mark { color: inherit; background: linear-gradient(transparent 58%, var(--blush)
 .message { padding: 16px 20px; background: var(--cream); }
 .alias { font-size: 20px; font-weight: 600; }
 .works { background: var(--cream); padding: clamp(56px, 7vw, 104px) var(--gutter); }
-.studio { display: block; width: 84px; height: auto; margin: 0 auto 28px; border: 1px solid #000; }
+.studio { display: block; width: 84px; height: auto; margin: 72px auto; border: 1px solid #000; }
 .works h2 { text-align: center; }
 /* Adverts in roomy rows, capped in size because the files are small. */
 .wall { max-width: 1240px; margin: 56px auto 0; gap: clamp(14px, 2.2vw, 30px); }

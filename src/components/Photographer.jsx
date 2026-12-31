@@ -27,7 +27,6 @@ export default function Photographer() {
       </section>
 
       <section className="works">
-        <img className="studio" src="/works/black100-logo.webp" alt={t.logo} width="444" height="880" loading="lazy" />
         <h2><mark>{t.worksTitle}</mark></h2>
         <p className="works-note">{t.worksNote}</p>
         <button className="lang motion" onClick={() => setPaused(!paused)}>{paused ? t.play : t.pause}</button>
@@ -52,6 +51,8 @@ export default function Photographer() {
         <ul>{t.values.map((v) => <li key={v.name}><h3>{v.name}</h3><p>{v.text}</p></li>)}</ul>
         <Link className="button clay" to={`/contact${zh ? '?lang=zh' : ''}`}>{t.contact}</Link>
       </section>
+
+      <img className="studio" src="/works/black100-logo.webp" alt={t.logo} width="444" height="880" loading="lazy" />
     </article>
   )
 }
